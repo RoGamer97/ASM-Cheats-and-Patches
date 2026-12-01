@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Trick Chaining (Multi Air Tricking like Mario Kart World)
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # Allow tricking in halfpipes and while in a trick
 # NTSC-U 8056F2FC

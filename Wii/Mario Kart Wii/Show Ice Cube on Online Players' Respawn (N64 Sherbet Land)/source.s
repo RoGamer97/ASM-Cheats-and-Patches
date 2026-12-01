@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Show Ice Cube on Online Players' Respawn (N64 Sherbet Land)
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8069115C
 # PAL 806955E4

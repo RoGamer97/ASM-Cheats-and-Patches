@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Set Item Boxes Respawn Times in KMP
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 80814DA4
 # PAL 808288B8

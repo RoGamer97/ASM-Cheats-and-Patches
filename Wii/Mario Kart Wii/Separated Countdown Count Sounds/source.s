@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Plays different SFXs for each individual countdown number
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 80835D50
 # PAL 808577E0

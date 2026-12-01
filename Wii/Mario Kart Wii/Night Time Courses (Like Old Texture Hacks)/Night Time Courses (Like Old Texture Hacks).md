@@ -1,5 +1,8 @@
-## Night Time Courses (Like Texture Hacks)
+## Night Time Courses (Like Old Texture Hacks)
 
+This code makes all day/sunset/storm courses be at night time, as if texture hacks were used. It's a throwback of 2010s~ night course textures but with codes.
+
+Courses that are night by default and closed ones (no view to time, for example, Funky Stadium) will not be changed, having normal appearance.
 
 <details>
 <summary>NTSC-U</summary>

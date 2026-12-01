@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Cancel Friend Room Joining by Pressing B
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8062DD78
 # PAL 805DD85C

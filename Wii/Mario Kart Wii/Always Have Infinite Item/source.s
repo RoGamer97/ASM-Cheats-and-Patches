@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Always Have Item
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
 # Local Player Only
@@ -53,6 +53,7 @@
 .set DESIRED_ITEM, ITEMSLOT_STAR # Change to the item you want (Star as placeholder)
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 mr r28, r3
 
@@ -136,6 +137,7 @@ lhz r5, 0x2C (r28) # Original instruction
 .set ITEMSLOT_NONE, 0x14
 
 .set ITEMSLOT_STATE_STOPPED, 0
+
 
 mr r28, r3
 

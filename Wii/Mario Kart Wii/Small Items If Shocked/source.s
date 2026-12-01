@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Small Items If Shocked
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8079678C
 # PAL 8079F798
@@ -23,6 +23,8 @@
 
 .set ITEMSLOT_THUNDER_CLOUD, 0xE
 
+.set KARTFLAGS_NET_RECV, 1 << 3 # 8
+
 
 
 lwz r12, 4 (r29)
@@ -39,8 +41,8 @@ lwz r12, 0 (r12)
 lwz r11, 4 (r12)
 
 lwz r12, 0x14 (r11)
-andi. r12, r12, 8
-bne end # Net receive kart
+andi. r12, r12, KARTFLAGS_NET_RECV
+bne end
 
 lwz r12, 0xC (r11)
 andi. r12, r12, 0x80

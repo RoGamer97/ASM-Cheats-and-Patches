@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Fix Emitted Bob-ombs (Idle) Not Exploding Offline
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8079E164
 # PAL 807A7170

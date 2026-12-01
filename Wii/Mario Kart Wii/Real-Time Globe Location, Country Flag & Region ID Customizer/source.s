@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Real-Time Globe Location, Country Flag & Region ID Customizer
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
 # This line is made by Vega. It forces the flag to appear even if flag setting is set to "Not Display"

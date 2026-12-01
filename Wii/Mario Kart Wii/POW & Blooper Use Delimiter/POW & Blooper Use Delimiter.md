@@ -1,6 +1,10 @@
 ## POW & Blooper Use Delimiter
 
-TODO
+Allows multiple POWs and Bloopers to be active at once, instead of limiting each to one.
+
+This code does not allow you to obtain multiple POWs or Bloopers from item boxes. The amount of active POWs and Bloopers is determined by each item's limit, which can be increased using codes that modify these limits (Not included).
+
+The online receive delay is also removed, allowing you to see other players' POWs and Bloopers without any delay.
 
 <details>
 <summary>NTSC-U</summary>

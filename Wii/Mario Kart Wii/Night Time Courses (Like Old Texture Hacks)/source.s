@@ -1,7 +1,9 @@
+# Game: Mario Kart Wii
+# Code: Night Time Courses (Like Old Texture Hacks)
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-
-remove skybox and set night time bool
+# Remove skybox and set night time bool based on course
 # NTSC-U 807852B8
 # PAL 8078E2C4
 # NTSC-J 8078D930
@@ -30,10 +32,14 @@ remove skybox and set night time bool
 .set COURSE_N64_SKYSCRAPER, 0x29
 .set COURSE_GALAXY_COLOSSEUM, 0x36
 
-lfs f0, 0x220 (r4)
+.set END_OF_LIST, 0xFF
 
-lhz r12, 0(r27)
-cmpwi r12, 0x7672
+.set STRING_VR, 0x7672
+
+lfs f0, 0x220 (r4) # Original instruction
+
+lhz r12, 0 (r27)
+cmpwi r12, STRING_VR
 bne end
 
 bl unaffectedCourses
@@ -46,7 +52,7 @@ bl unaffectedCourses
 .byte COURSE_DS_TWILIGHT_HOUSE
 .byte COURSE_N64_SKYSCRAPER
 .byte COURSE_GALAXY_COLOSSEUM
-.byte 0xFF
+.byte END_OF_LIST
 
 .balign 4
 
@@ -57,7 +63,7 @@ li r0, 0
 
 loop:
 lbz r12, 0 (r4)
-cmpwi r12, 0xFF
+cmpwi r12, END_OF_LIST
 beq setNightBool
 
 lis r11, sInstance__8Racedata@ha
@@ -82,13 +88,13 @@ end:
 
 
 
-force dark screen
+# Force dark screen
 # NTSC-U 8054A298
 # PAL 8054F7D4
 # NTSC-J 8054F154
 # NTSC-K 8053D82C
 
-lfs f1, 0x24 (r3)
+lfs f1, 0x24 (r3) # Original instruction
 
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
@@ -108,7 +114,8 @@ stfs f1, 0x24 (r3)
 end:
 
 
-no darken shock
+
+# Disable shock flash/darknening
 # NTSC-U 80549C74
 # PAL 8054F1B0
 # NTSC-J 8054EB30
@@ -119,10 +126,11 @@ lbz r12, 0x1630 (r12)
 cmpwi r12, 0
 bnelr
 
-stwu sp, -0x30 (sp)
+stwu sp, -0x30 (sp) # Original instruction
 
 
-change void color 
+
+# Change void color to dark blue
 # NTSC-U 80240074
 # PAL 80240F30
 # NTSC-J 80240E50
@@ -130,7 +138,8 @@ change void color
 
 .set COLOR_BLUE, 0x45
 
-lbz r5, 0x16 (r3)
+
+lbz r5, 0x16 (r3) # Original instruction
 
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
@@ -143,7 +152,7 @@ end:
 
 
 
-set shadow kcl
+# Set shadow KCL bit
 # NTSC-U 807AF078
 # PAL 807BDAD8
 # NTSC-J 807BD144
@@ -155,21 +164,23 @@ cmpwi r12, 0
 beq end
 
 andis. r4, r4, 1
-bne end
+bne end # Water/lava
  
 ori r5, r5, 0x100
 
 end:
-sth r5, 4 (r3)
+sth r5, 4 (r3) # Original instruction
 
 
-prevent kcl shadow change
+
+# Prevent shadow change by shadow KCL
 # NTSC-U 8055C9C0
 # PAL 80560D40
 # NTSC-J 805606C0
 # NTSC-K 8054ED98
 
-lfs f2, 0x28 (r3)
+
+lfs f2, 0x28 (r3) # Original instruction
 
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
@@ -183,8 +194,7 @@ end:
 
 
 
-remove specific objects
-
+# Remove specific objects
 # NTSC-U 80813480
 # PAL 80826F94
 # NTSC-J 80826600
@@ -225,12 +235,14 @@ remove specific objects
 .set OBJECT_MARE_A, 0x2EB
 .set OBJECT_MARE_B, 0x2EC            
 
-lhz r5, 0 (r3)
+.set END_OF_LIST, 0xFFFF
+
+lhz r5, 0 (r3) # Original instruction
+
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
 cmpwi r12, 0
 beq end
-
 
 bl objectsToRemove
 
@@ -267,7 +279,7 @@ bl objectsToRemove
 .hword OBJECT_MIIOBJD03 
 .hword OBJECT_MARE_A
 .hword OBJECT_MARE_B
-.hword 0xFFFF
+.hword END_OF_LIST
 
 .balign 4
 
@@ -276,7 +288,7 @@ mflr r12
 
 loop:
 lhz r11, 0 (r12)
-cmplwi r11, 0xFFFF
+cmplwi r11, END_OF_LIST
 beq end
 
 cmpw r5, r11

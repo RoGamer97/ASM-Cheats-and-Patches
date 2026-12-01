@@ -1,7 +1,7 @@
 # Game: Mario Kart Wii
 # Code: Small Items If Shocked
 Makes items smalls if thrown or dropped by players who are shocked by setting the "small items" flag (used when first throwing items)
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8079678C
 # PAL 8079F798

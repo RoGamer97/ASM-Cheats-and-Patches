@@ -1,14 +1,13 @@
 # Game: Mario Kart Wii
 # Code: Vanish Items on Command
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 8079688C
 # PAL 8079F898
 # NTSC-J 8079EF04
 # NTSC-K 8078DC58
 
-.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used. 
-# E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
+.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used. E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
 
 .if (region == 'e' || region == 'E')
         .set sInstance__Q25Input7Manager, 0x809B8F4C
@@ -40,6 +39,7 @@
 .set BUTTON_Y_GCN, 0x800
 
 .set ITEMTYPE_THUNDER_CLOUD, 0xE
+
 
 bl buttonHold
 

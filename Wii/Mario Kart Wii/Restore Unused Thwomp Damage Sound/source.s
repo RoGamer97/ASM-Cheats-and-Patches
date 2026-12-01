@@ -1,6 +1,6 @@
 # Game: Mario Kart Wii
 # Code: Restore Unused Thwomp Damage Sound
-# NOTE: Mario Kart Wii has no official symbols. Function names are either custom names, borrowed from other Mario Kart games, or community names
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 80753174
 # PAL 807600C0
