@@ -1,6 +1,7 @@
 ## Golden Mushroom Timer Bar
 
 
+
 <details>
 <summary>NTSC-U</summary>
 
