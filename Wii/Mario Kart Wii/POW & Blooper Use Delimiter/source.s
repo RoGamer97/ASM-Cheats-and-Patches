@@ -551,3 +551,96 @@ lwz r12, GESSO_LIMIT@l (r12)
 mulli r12, r12, 4
 cmpw r31, r12
 blt loopGesso
+
+
+
+# Vanish every POW on Battle end
+# NTSC-U 8078DB0C
+# PAL 80796B18
+# NTSC-J 80796184
+# NTSC-K 80784ED8
+
+.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
+
+.if (region == 'e' || region == 'E')
+	.set POWInstance, 0x809BF798
+	.set POW_LIMIT, 0x809BEC58
+	.set ItemPow_vanish, 0x807D9EC8
+.elseif (region == 'p' || region == 'P')
+	.set POWInstance, 0x809C3660
+	.set POW_LIMIT, 0x809C3450
+	.set ItemPow_vanish, 0x807B2474
+.elseif (region == 'j' || region == 'J' )
+	.set POWInstance, 0x809C26C0
+	.set POW_LIMIT, 0x809C24B0
+	.set ItemPow_vanish, 0x807B1AE0
+.elseif (region == 'k' || region == 'K' )
+	.set POWInstance, 0x809B1CA0
+	.set POW_LIMIT, 0x809B1A90
+	.set ItemPow_vanish, 0x807A0834
+.else
+        .err
+.endif
+
+li r31, 0
+
+loop:
+lis r3, POWInstance@ha
+lwz r3, POWInstance@l (r3)
+lwzx r3, r3, r31
+lis r12, ItemPow_vanish@h
+ori r12, r12, ItemPow_vanish@l
+mtctr r12
+bctrl
+
+addi r31, r31, 4
+lis r12, POW_LIMIT@ha
+lwz r12, POW_LIMIT@l (r12)
+cmpw r31, r12
+blt loop
+
+
+# Vanish every Blooper on Battle end
+# NTSC-U 8078DAFC
+# PAL 80796B08
+# NTSC-J 80796174
+# NTSC-K 80784EC8
+
+.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
+
+.if (region == 'e' || region == 'E')
+	.set GessoInstance, 0x809BF790
+	.set GESSO_LIMIT, 0x809BEBE4
+	.set ItemGesso_vanish, 0X807D5154
+.elseif (region == 'p' || region == 'P')
+	.set GessoInstance, 0x809C3648
+	.set GESSO_LIMIT, 0x809C33DC
+	.set ItemGesso_vanish, 0x807A8394
+.elseif (region == 'j' || region == 'J' )
+	.set GessoInstance, 0x809C26A8
+	.set GESSO_LIMIT, 0x809C243C
+	.set ItemGesso_vanish, 0x807A7A00
+.elseif (region == 'k' || region == 'K' )
+	.set GessoInstance, 0x809B1C88
+	.set GESSO_LIMIT, 0x809B1A1C
+	.set ItemGesso_vanish, 0x80796754
+.else
+        .err
+.endif
+
+li r31, 0
+
+loop:
+lis r3, GessoInstance@ha
+lwz r3, GessoInstance@l (r3)
+lwzx r3, r3, r31
+lis r12, ItemGesso_vanish@h
+ori r12, r12, ItemGesso_vanish@l
+mtctr r12
+bctrl
+
+addi r31, r31, 4
+lis r12, GESSO_LIMIT@ha
+lwz r12, GESSO_LIMIT@l (r12)
+cmpw r31, r12
+blt loop
