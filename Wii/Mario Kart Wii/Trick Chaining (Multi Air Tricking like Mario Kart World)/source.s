@@ -7,7 +7,7 @@
 # PAL 80575B60
 # NTSC-J 805754E0
 # NTSC-K 80563BB8
-# Replace andi. r0, r0, 0x461 with andi. r0, r0, 0x1 (Can trick in halfpipe and while in a trick but not in damage)
+# Replace andi. r0, r0, 0x461 with andi. r0, r0, 1 (Can trick in halfpipe and while in a trick but not in damage)
 
 
 

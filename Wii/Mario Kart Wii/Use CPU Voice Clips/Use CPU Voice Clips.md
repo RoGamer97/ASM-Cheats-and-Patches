@@ -2,7 +2,7 @@
 
 Makes it so you use the CPU voice variants instead of the regular local player voice.
 
-CPU voices are different, for example, some voices like when wheelieing are different, using a Star, Mega or cheering will play the same voice every time etc.
+CPU voices are different, for example, some voices like when wheelieing are different, using a Star, Mega or cheering will play the same voice every time.
 
 <details>
 <summary>NTSC-U</summary>

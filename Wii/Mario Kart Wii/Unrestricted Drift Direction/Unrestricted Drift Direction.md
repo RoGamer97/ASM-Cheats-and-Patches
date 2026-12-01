@@ -1,6 +1,6 @@
 ## Unrestricted Drift Direction
 
-Allows changing direction while drifting. Very fun code. Designed to only affect you. Recommended to use with "Turn in Place" (https://mariokartwii.com/showthread.php?tid=2135) for stronger turning.
+Allows changing direction while drifting. Very fun code. Designed to only affect you. Recommended to use with "Turn in Place" for stronger turning.
 
 # Local Player Only
 
