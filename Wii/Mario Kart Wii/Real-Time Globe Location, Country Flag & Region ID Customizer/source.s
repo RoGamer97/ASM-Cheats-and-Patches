@@ -52,37 +52,37 @@
     .set addr_globeLongitude, 0x8042785E
     .set addr_countryFlag, 0x80426858
     .set addr_regionID, 0x804267E7
-    .set ptr_NetUSER, 0x809BD958
-    .set ptr_RKNetController, 0x809BD918
-    .set ptr_inputBase, 0x809B8F4C
-	.set ptr_menuPageOrSomething, 0x809BDC10
+    .set sInstance__Q25RKNet11USERHandler, 0x809BD958
+    .set sInstance__Q25RKNet10Controller, 0x809BD918
+    .set sInstance__Q25Input7Manager, 0x809B8F4C
+	.set sInstance__Q25Audio10RSARPlayer, 0x809BDC10
 .elseif (region == 'p' || region == 'P')
     .set addr_globeLatidude, 0x8042BBDC
     .set addr_globeLongitude, 0x8042BBDE
     .set addr_countryFlag, 0x8042ABD8
     .set addr_regionID, 0x8042AB67
-    .set ptr_NetUSER, 0x809C2108
-    .set ptr_RKNetController, 0x809C20D8
-    .set ptr_inputBase , 0x809BD70C
-	.set ptr_menuPageOrSomething, 0x809C2850
+    .set sInstance__Q25RKNet11USERHandler, 0x809C2108
+    .set sInstance__Q25RKNet10Controller, 0x809C20D8
+    .set sInstance__Q25Input7Manager , 0x809BD70C
+	.set sInstance__Q25Audio10RSARPlayer, 0x809C2850
 .elseif (region == 'j' || region == 'J' )
     .set addr_globeLatidude, 0x8042B55C
     .set addr_globeLongitude, 0x8042B55E
     .set addr_countryFlag, 0x8042A558
     .set addr_regionID, 0x8042A4E7
-    .set ptr_NetUSER, 0x809C1168
-    .set ptr_RKNetController, 0x809C1138
-    .set ptr_inputBase , 0x809BC76C
-    .set ptr_menuPageOrSomething, 0x809C18B0
+    .set sInstance__Q25RKNet11USERHandler, 0x809C1168
+    .set sInstance__Q25RKNet10Controller, 0x809C1138
+    .set sInstance__Q25Input7Manager , 0x809BC76C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809C18B0
 .elseif (region == 'k' || region == 'K' )
     .set addr_globeLatidude, 0x80419BFC
     .set addr_globeLongitude, 0x80419BFE
     .set addr_countryFlag, 0x80418BF8
     .set addr_regionID, 0x80418B87
-    .set ptr_NetUSER, 0x809B0748
-    .set ptr_RKNetController, 0x809B0718
-    .set ptr_inputBase , 0x809ABD4C
-	.set ptr_menuPageOrSomething, 0x809B0E90
+    .set sInstance__Q25RKNet11USERHandler, 0x809B0748
+    .set sInstance__Q25RKNet10Controller, 0x809B0718
+    .set sInstance__Q25Input7Manager , 0x809ABD4C
+	.set sInstance__Q25Audio10RSARPlayer, 0x809B0E90
 .else
     .err
 .endif
@@ -135,8 +135,8 @@ lis r11, addr_globeLatidude@ha
 lbz r3, 0x54C (r21)
 lha r4, addr_globeLatidude@l (r11)
 lha r5, addr_globeLongitude@l (r11)
-lwz r6, ptr_NetUSER@l (r27)
-lwz r10, ptr_inputBase@l (r27)
+lwz r6, sInstance__Q25RKNet11USERHandler@l (r27)
+lwz r10, sInstance__Q25Input7Manager@l (r27)
 
 
 bl speeds
@@ -303,8 +303,8 @@ beq isMyPromptedMessage
 
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
-lis r3, ptr_menuPageOrSomething@ha
-lwz r3, ptr_menuPageOrSomething@l (r3)
+lis r3, sInstance__Q25Audio10RSARPlayer@ha
+lwz r3, sInstance__Q25Audio10RSARPlayer@l (r3)
 li r4, SOUND_MENU_NAVIGATE
 lwz r12, 0 (r3)
 lwz r12, 0x20 (r12)
@@ -315,7 +315,7 @@ addi sp, sp, 0x80
 
 isMyPromptedMessage:
 lbz r31, 0x2B0C (r29)
-lwz r30, ptr_RKNetController@l (r27)
+lwz r30, sInstance__Q25RKNet10Controller@l (r27)
 lbz r30, 0x59 (r30)
 cmpw r31, r30
 beq storeActionState
@@ -387,29 +387,29 @@ stwu sp, -0x30(sp) # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
-    .set getPaneByName, 0x805D1C7C
+    .set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
     .set addr_user_id_paneString, 0x8088FADC
     .set addr_lineColors, 0x808A44D4
     .set addr_regionID, 0x804267E7
-    .set ptr_RKNetController, 0x809BD918
+    .set sInstance__Q25RKNet10Controller, 0x809BD918
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set getPaneByName, 0x805E8368
+    .set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
     .set addr_user_id_paneString, 0x808953D4
     .set addr_lineColors, 0x808A9DFC
     .set addr_regionID, 0x8042AB67
-    .set ptr_RKNetController, 0x809C20D8
+    .set sInstance__Q25RKNet10Controller, 0x809C20D8
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set getPaneByName, 0x805E7C44
+    .set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
     .set addr_user_id_paneString, 0x80894A24
     .set addr_lineColors, 0x808A8F5C  
     .set addr_regionID, 0x8042A4E7
-    .set ptr_RKNetController, 0x809C1138
+    .set sInstance__Q25RKNet10Controller, 0x809C1138
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set getPaneByName, 0x805D6504
+    .set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
     .set addr_user_id_paneString, 0x808837E4
     .set addr_lineColors, 0x8089825C
     .set addr_regionID, 0x80418B87
-    .set ptr_RKNetController, 0x809B0718
+    .set sInstance__Q25RKNet10Controller, 0x809B0718
 .else
     .err
 .endif
@@ -427,8 +427,8 @@ mr r29, r3
 addi r3, r31, 0x270
 lis r4, addr_user_id_paneString@h
 ori r4, r4, addr_user_id_paneString@l
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l
 mtctr r12
 bctrl
 
@@ -446,8 +446,8 @@ lwz r5, 0x1C (r3)
 stw r5, 0x548 (r28)
 
 isFRoom:
-lis r5, ptr_RKNetController@ha
-lwz r12, ptr_RKNetController@l (r5)
+lis r5, sInstance__Q25RKNet10Controller@ha
+lwz r12, sInstance__Q25RKNet10Controller@l (r5)
 lwz r12, 0xE8 (r12)
 cmpwi r12, WIFIMENU_OWN_FRIEND_ROOM
 beq setPaneColor

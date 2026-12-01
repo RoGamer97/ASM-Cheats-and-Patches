@@ -10,28 +10,28 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
-    .set ptr_menuPageOrSomething, 0x809BDC10
-    .set ptr_inputBase, 0x809B8F4C
-    .set ptr_licenseSave, 0x809B8F88
-    .set setMessage, 0x8060C89C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809BDC10
+    .set sInstance__Q25Input7Manager, 0x809B8F4C
+    .set sInstance__Q25RKSYS3Mgr, 0x809B8F88
+    .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info, 0x8060C89C
     .set addr_goString, 0x8089225D
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set ptr_menuPageOrSomething, 0x809C2850
-    .set ptr_inputBase , 0x809BD70C
-    .set ptr_licenseSave, 0x809BD748
-    .set setMessage , 0x8063DCBC
+    .set sInstance__Q25Audio10RSARPlayer, 0x809C2850
+    .set sInstance__Q25Input7Manager , 0x809BD70C
+    .set sInstance__Q25RKSYS3Mgr, 0x809BD748
+    .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info , 0x8063DCBC
     .set addr_goString, 0x80899AED
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set ptr_inputBase , 0x809BC76C
-    .set ptr_menuPageOrSomething, 0x809C18B0
-    .set ptr_licenseSave, 0x809BC7A8
-    .set setMessage , 0x8063D328
+    .set sInstance__Q25Input7Manager , 0x809BC76C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809C18B0
+    .set sInstance__Q25RKSYS3Mgr, 0x809BC7A8
+    .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info , 0x8063D328
     .set addr_goString, 0x80898C4D
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set ptr_inputBase , 0x809ABD4C
-    .set ptr_menuPageOrSomething, 0x809B0E90
-    .set ptr_licenseSave, 0x809ABD88
-    .set setMessage , 0x8062BFD4
+    .set sInstance__Q25Input7Manager , 0x809ABD4C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809B0E90
+    .set sInstance__Q25RKSYS3Mgr, 0x809ABD88
+    .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info , 0x8062BFD4
     .set addr_goString, 0x80887F25
 .else
 .err
@@ -56,8 +56,8 @@
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
 
-lis r27, ptr_menuPageOrSomething@ha
-lwz r12, ptr_menuPageOrSomething@l (r27)
+lis r27, sInstance__Q25Audio10RSARPlayer@ha
+lwz r12, sInstance__Q25Audio10RSARPlayer@l (r27)
 lwz r12, 4 (r12)
 cmpwi r12, PAGE_WFC_SELECT
 bne restore
@@ -66,7 +66,7 @@ lhz r12, 0xD9 (r3)
 cmpwi r12, 0x3234 # Check specific part of string (24 from w1"24") - No other panes have this
 bne restore
 
-lwz r6, ptr_licenseSave@l (r27)
+lwz r6, sInstance__Q25RKSYS3Mgr@l (r27)
 lha r0, 0x36 (r6)
 lis r5, 1
 clrlwi r4, r0, 24
@@ -92,7 +92,7 @@ addi r6, r6, 8
 isRateChange:
 lhz r7, -0x6FE8 (r6)
 li r28, 0
-lwz r12, ptr_inputBase@l (r27)
+lwz r12, sInstance__Q25Input7Manager@l (r27)
 lwz r10, 0x60 (r12)
 andis. r11, r10, BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT
 beq storeRateChangeBtnTimer
@@ -138,12 +138,12 @@ addi r6, sp, 0x10
 
 lis r4, addr_goString@h
 ori r4, r4, addr_goString@l
-lis r12, setMessage@h
-ori r12, r12, setMessage@l
+lis r12, SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info@h
+ori r12, r12, SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info@l
 mtctr r12
 bctrl
 
-lwz r3, ptr_menuPageOrSomething@l (r27)
+lwz r3, sInstance__Q25Audio10RSARPlayer@l (r27)
 mr r4, r29
 lwz r12, 0 (r3)
 lwz r12, 0x20 (r12)

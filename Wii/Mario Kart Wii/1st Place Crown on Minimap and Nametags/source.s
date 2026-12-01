@@ -12,21 +12,21 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-		.set getPaneByName, 0x805D1C7C
-        .set ptr_raceData, 0x809B8F68
-		.set ptr_raceDirector, 0x809B8F70
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
+        .set sInstance__8Racedata, 0x809B8F68
+		.set sInstance__8Raceinfo, 0x809B8F70
 .elseif (region == 'p' || region == 'P')
-		.set getPaneByName, 0x805E8368
-        .set ptr_raceData, 0x809BD728
-		.set ptr_raceDirector, 0x809BC790
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
+        .set sInstance__8Racedata, 0x809BD728
+		.set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'j' || region == 'J' )
-		.set getPaneByName, 0x805E7C44
-        .set ptr_raceData, 0x809BC788
-		.set ptr_raceDirector, 0x809BC790
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
+        .set sInstance__8Racedata, 0x809BC788
+		.set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'k' || region == 'K' )
-		.set getPaneByName, 0x805D6504
-        .set ptr_raceData, 0x809ABD68
-		.set ptr_raceDirector, 0x809ABD70
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
+        .set sInstance__8Racedata, 0x809ABD68
+		.set sInstance__8Raceinfo, 0x809ABD70
 .else
         .err
 .endif
@@ -47,17 +47,17 @@ bl crownString
 crownString:
 mflr r4
 
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 cmpwi r3, 0
 beq end
 
-lis r12, ptr_raceData@ha
-lwz r11, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r11, sInstance__8Racedata@l (r12)
 
-lwz r12, ptr_raceDirector@l (r12)
+lwz r12, sInstance__8Raceinfo@l (r12)
 lwz r12, 0xC (r12)
 lbz r10, 0x1B4 (r28)
 mulli r10, r10, 4
@@ -111,21 +111,21 @@ addi r11, sp, 0xB0 # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-		.set getPaneByName, 0x805D1C7C
-        .set ptr_raceData, 0x809B8F68
-		.set ptr_raceDirector, 0x809B8F70
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
+        .set sInstance__8Racedata, 0x809B8F68
+		.set sInstance__8Raceinfo, 0x809B8F70
 .elseif (region == 'p' || region == 'P')
-		.set getPaneByName, 0x805E8368
-        .set ptr_raceData, 0x809BD728
-		.set ptr_raceDirector, 0x809BC790
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
+        .set sInstance__8Racedata, 0x809BD728
+		.set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'j' || region == 'J' )
-		.set getPaneByName, 0x805E7C44
-        .set ptr_raceData, 0x809BC788
-		.set ptr_raceDirector, 0x809BC790
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
+        .set sInstance__8Racedata, 0x809BC788
+		.set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'k' || region == 'K' )
-		.set getPaneByName, 0x805D6504
-        .set ptr_raceData, 0x809ABD68
-		.set ptr_raceDirector, 0x809ABD70
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
+        .set sInstance__8Racedata, 0x809ABD68
+		.set sInstance__8Raceinfo, 0x809ABD70
 .else
         .err
 .endif
@@ -145,17 +145,17 @@ bl crownString
 crownString:
 mflr r4
 
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 cmpwi r3, 0
 beq end
 
-lis r12, ptr_raceData@ha
-lwz r11, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r11, sInstance__8Racedata@l (r12)
 
-lwz r12, ptr_raceDirector@l (r12)
+lwz r12, sInstance__8Raceinfo@l (r12)
 lwz r12, 0xC (r12)
 lwz r10, 0x178 (r31)
 mulli r10, r10, 4

@@ -12,16 +12,16 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-	.set ItemStock__setItem, 0x807ADEE0
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
 	.set ItemSlot__clearSlot, 0x807ABB78
 .elseif (region == 'P' || region == 'p')
-	.set ItemStock__setItem, 0x807BC940
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
 	.set ItemSlot__clearSlot, 0x807BA5D8
 .elseif (region == 'J' || region == 'j')
-	.set ItemStock__setItem, 0x807BBFAC
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
 	.set ItemSlot__clearSlot, 0x807B9C44
 .elseif (region == 'K' || region == 'k')
-	.set ItemStock__setItem, 0x807AAD00
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
 	.set ItemSlot__clearSlot, 0x807A8998
 .else
     .err
@@ -80,8 +80,8 @@ setItem:
 addi r3, r29, 0x88
 li r4, DESIRED_ITEM
 li r5, 0
-lis r12, ItemStock__setItem@h
-ori r12, r12, ItemStock__setItem@l
+lis r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@h
+ori r12, r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@l
 mtctr r12
 bctrl
 
@@ -99,16 +99,16 @@ lhz r5, 0x2C (r28) # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-	.set ItemStock__setItem, 0x807ADEE0
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
 	.set ItemSlot__clearSlot, 0x807ABB78
 .elseif (region == 'P' || region == 'p')
-	.set ItemStock__setItem, 0x807BC940
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
 	.set ItemSlot__clearSlot, 0x807BA5D8
 .elseif (region == 'J' || region == 'j')
-	.set ItemStock__setItem, 0x807BBFAC
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
 	.set ItemSlot__clearSlot, 0x807B9C44
 .elseif (region == 'K' || region == 'k')
-	.set ItemStock__setItem, 0x807AAD00
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
 	.set ItemSlot__clearSlot, 0x807A8998
 .else
     .err
@@ -169,8 +169,8 @@ bne end
 
 addi r3, r29, 0x88
 li r5, 0
-lis r12, ItemStock__setItem@h
-ori r12, r12, ItemStock__setItem@l
+lis r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@h
+ori r12, r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@l
 mtctr r12
 bctrl
 

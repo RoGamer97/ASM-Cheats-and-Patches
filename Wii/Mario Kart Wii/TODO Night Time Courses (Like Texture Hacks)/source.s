@@ -10,13 +10,13 @@ remove skybox and set night time bool
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
         .err
 .endif
@@ -60,8 +60,8 @@ lbz r12, 0 (r4)
 cmpwi r12, 0xFF
 beq setNightBool
 
-lis r11, ptr_raceData@ha
-lwz r11, ptr_raceData@l (r11)
+lis r11, sInstance__8Racedata@ha
+lwz r11, sInstance__8Racedata@l (r11)
 lwz r11, 0xB68 (r11)
 cmpw r11, r12
 beq storeNightBool

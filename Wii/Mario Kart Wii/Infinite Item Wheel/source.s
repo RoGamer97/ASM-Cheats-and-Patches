@@ -18,20 +18,20 @@
 .set controller, CONTROLLER_GCN # Set to GCN as placeholder, change it to your desired controller
 
 .if (region == 'E' || region == 'e')
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807ADF94
-    .set ItemStock__setItem, 0x807ADEE0
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807ADF94
+    .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
 	.set ItemSlot__clearSlot, 0x807ABB78
 .elseif (region == 'P' || region == 'p')
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC9F4
-    .set ItemStock__setItem, 0x807BC940
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC9F4
+    .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
 	.set ItemSlot__clearSlot, 0x807BA5D8
 .elseif (region == 'J' || region == 'j')
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC060
-    .set ItemStock__setItem, 0x807BBFAC
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC060
+    .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
 	.set ItemSlot__clearSlot, 0x807B9C44
 .elseif (region == 'K' || region == 'k')
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807AADB4
-    .set ItemStock__setItem, 0x807AAD00
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807AADB4
+    .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
 	.set ItemSlot__clearSlot, 0x807A8998
 .else
     .err
@@ -240,8 +240,8 @@ cmpwi r3, ITEMSLOT_NONE
 beq setItem
 
 addi r3, r29, 0x88
-lis r12, ItemStock__clearItemAndDestroyDropItems@h 
-ori r12, r12, ItemStock__clearItemAndDestroyDropItems@l 
+lis r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@h 
+ori r12, r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@l 
 mtctr r12
 bctrl
 b setItem
@@ -262,8 +262,8 @@ beq end
 
 addi r3, r29, 0x88
 li r5, 0
-lis r12, ItemStock__setItem@h
-ori r12, r12, ItemStock__setItem@l
+lis r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@h
+ori r12, r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@l
 mtctr r12
 bctrl
 

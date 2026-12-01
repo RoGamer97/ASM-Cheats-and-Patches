@@ -10,16 +10,16 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set getPlayerController, 0x80589BD0
+        .set GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv, 0x80589BD0
         .set mirrorFloat, 0x808B053C
 .elseif (region == 'p' || region == 'P')
-        .set getPlayerController, 0x805903F4
+        .set GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv, 0x805903F4
         .set mirrorFloat, 0x808B4BEC
 .elseif (region == 'j' || region == 'J' )
-        .set getPlayerController, 0x8058FD74
+        .set GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv, 0x8058FD74
         .set mirrorFloat, 0x808B3D4C
 .elseif (region == 'k' || region == 'K' )
-        .set getPlayerController, 0x8057E44C
+        .set GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv, 0x8057E44C
         .set mirrorFloat, 0x808A3064
 .else
     .err
@@ -65,8 +65,8 @@ mflr r5
 lwz r8, 0x28 (r3)
 
 addi r3, r3, 0x124
-lis r12, getPlayerController@h
-ori r12, r12, getPlayerController@l
+lis r12, GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv@h
+ori r12, r12, GetControllerHolder__Q24Kart4LinkCFv__Q24Kart4LinkCFv@l
 mtctr r12
 bctrl
 

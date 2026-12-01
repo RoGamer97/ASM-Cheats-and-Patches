@@ -7,21 +7,21 @@
 
 .set region, 'e'
 .if (region == 'E' || region == 'e') # RMCE
-    .set ptr_menuPageOrSomething, 0x809BDC10
-    .set ptr_inputBase, 0x809B8F4C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809BDC10
+    .set sInstance__Q25Input7Manager, 0x809B8F4C
 	.set OutputSoundToWiimote, 0x8070C1DC
 	.set playSound, 0x80701934
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set ptr_menuPageOrSomething, 0x809C2850
-    .set ptr_inputBase , 0x809BD70C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809C2850
+    .set sInstance__Q25Input7Manager , 0x809BD70C
 	.set OutputSoundToWiimote, 0x80713C80
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set ptr_inputBase , 0x809BC76C
-    .set ptr_menuPageOrSomething, 0x809C18B0
+    .set sInstance__Q25Input7Manager , 0x809BC76C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809C18B0
 	.set OutputSoundToWiimote, 0x807132EC
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set ptr_inputBase , 0x809ABD4C
-    .set ptr_menuPageOrSomething, 0x809B0E90
+    .set sInstance__Q25Input7Manager , 0x809ABD4C
+    .set sInstance__Q25Audio10RSARPlayer, 0x809B0E90
 	.set OutputSoundToWiimote, 0x80702028
 .else
 .err
@@ -36,8 +36,8 @@ stmw r3, 8 (sp)
 lis r12, 0x8000
 li r28, 0
 
-lis r11, ptr_inputBase@ha
-lwz r11, ptr_inputBase@l (r11)
+lis r11, sInstance__Q25Input7Manager@ha
+lwz r11, sInstance__Q25Input7Manager@l (r11)
 lwz r10, 0x60 (r11)
 andis. r11, r10, BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT
 beq storeHeldTimer
@@ -68,8 +68,8 @@ subi r4, r4, 1
 store:
 sth r4, 0x1880 (r12)
 
-lis r3, ptr_menuPageOrSomething@ha
-lwz r3, ptr_menuPageOrSomething@l (r3)
+lis r3, sInstance__Q25Audio10RSARPlayer@ha
+lwz r3, sInstance__Q25Audio10RSARPlayer@l (r3)
 lwz r3, 0x44 (r3)
 lis r12, playSound@h
 ori r12, r12, playSound@l

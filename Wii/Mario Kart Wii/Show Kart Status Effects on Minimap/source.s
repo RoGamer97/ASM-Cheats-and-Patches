@@ -28,22 +28,22 @@ b +0x34 -> skip DC and TT ghost checks
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
         .err
 .endif
 
 stfs f0, 0x48 (r3) # Original instruction
 
-lis r5, ptr_raceData@ha
+lis r5, sInstance__8Racedata@ha
 lbz r12, 0x1B4 (r28)
-lwz r11, ptr_raceData@l (r5)
+lwz r11, sInstance__8Racedata@l (r5)
 mulli r12, r12, 0xF0
 add r11, r11, r12
 
@@ -106,21 +106,21 @@ lis r4, 0x809C # Original instruction -> 0x809B for NTSC-K
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-		.set ptr_playerBase, 0x809BD110
-		.set ptr_menuData, 0x809BD508
+        .set sInstance__8Racedata, 0x809B8F68
+		.set sInstance__Q24Kart7Manager, 0x809BD110
+		.set sInstance__10SectionMgr, 0x809BD508
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
-		.set ptr_playerBase, 0x809C18F8
-		.set ptr_menuData, 0x809C1E38
+        .set sInstance__8Racedata, 0x809BD728
+		.set sInstance__Q24Kart7Manager, 0x809C18F8
+		.set sInstance__10SectionMgr, 0x809C1E38
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
-		.set ptr_playerBase, 0x809C0958
-		.set ptr_menuData, 0x809C0E98
+        .set sInstance__8Racedata, 0x809BC788
+		.set sInstance__Q24Kart7Manager, 0x809C0958
+		.set sInstance__10SectionMgr, 0x809C0E98
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
-        .set ptr_playerBase, 0x809AFF38
-		.set ptr_menuData, 0x809B0478
+        .set sInstance__8Racedata, 0x809ABD68
+        .set sInstance__Q24Kart7Manager, 0x809AFF38
+		.set sInstance__10SectionMgr, 0x809B0478
 .else
         .err
 .endif
@@ -133,8 +133,8 @@ lis r4, 0x809C # Original instruction -> 0x809B for NTSC-K
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
 
-lis r3, ptr_menuData@ha
-lwz r3, ptr_menuData@l (r3)
+lis r3, sInstance__10SectionMgr@ha
+lwz r3, sInstance__10SectionMgr@l (r3)
 lwz r3, 0 (r3)
 lbz r3, 0x389 (r3)
 cmpwi r3, 0
@@ -149,8 +149,8 @@ bl starString
 starString:
 mflr r4
 
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 cmpwi r3, 0
@@ -167,8 +167,8 @@ bl killerString
 killerString:
 mflr r4
 
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 cmpwi r3, 0
@@ -176,9 +176,9 @@ beq end
 
 mr r25, r3
 
-lis r12, ptr_raceData@ha
-lwz r10, ptr_raceData@l (r12)
-lwz r12, ptr_playerBase@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r10, sInstance__8Racedata@l (r12)
+lwz r12, sInstance__Q24Kart7Manager@l (r12)
 lwz r12, 0x20 (r12)
 lbz r11, 0x1B4 (r28)
 mulli r27, r11, 0xF0
@@ -429,8 +429,8 @@ stb r0, 0xBB (r24)
 stb r6, 0x14D (r24)
 
 
-lis r12, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r12)
 lwz r12, 0xB90 (r12)
 andi. r12, r12, TEAM_NONE
 beq end
@@ -476,24 +476,24 @@ lfs f1, 0 (r30) # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-    .set ptr_playerBase, 0x809BD110
+        .set sInstance__8Racedata, 0x809B8F68
+    .set sInstance__Q24Kart7Manager, 0x809BD110
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
-    .set ptr_playerBase, 0x809C18F8
+        .set sInstance__8Racedata, 0x809BD728
+    .set sInstance__Q24Kart7Manager, 0x809C18F8
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
-    .set ptr_playerBase, 0x809C0958
+        .set sInstance__8Racedata, 0x809BC788
+    .set sInstance__Q24Kart7Manager, 0x809C0958
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
-        .set ptr_raceData, 0x809AFF38
+        .set sInstance__8Racedata, 0x809ABD68
+        .set sInstance__8Racedata, 0x809AFF38
 .else
         .err
 .endif
 
-lis r12, ptr_raceData@ha
-lwz r10, ptr_raceData@l (r12)
-lwz r12, ptr_playerBase@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r10, sInstance__8Racedata@l (r12)
+lwz r12, sInstance__Q24Kart7Manager@l (r12)
 lwz r12, 0x20 (r12)
 lbz r11, 0x1B4 (r28)
 mulli r11, r11, 4

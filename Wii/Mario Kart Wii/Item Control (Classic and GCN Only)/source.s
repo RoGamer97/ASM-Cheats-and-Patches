@@ -12,23 +12,23 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ptr_raceData, 0x809B8F68
-    .set ptr_inputBase, 0x809B8F4C
+    .set sInstance__8Racedata, 0x809B8F68
+    .set sInstance__Q25Input7Manager, 0x809B8F4C
 	.set ItemObj__setTeamLight, 0x80795380
 	.set addr_itemStateMove, 0x8079A8F0
 .elseif (region == 'P' || region == 'p')
-    .set ptr_raceData, 0x809BD728
-    .set ptr_inputBase , 0x809BD70C
+    .set sInstance__8Racedata, 0x809BD728
+    .set sInstance__Q25Input7Manager , 0x809BD70C
 	.set ItemObj__setTeamLight, 0x8079E38C
 	.set addr_itemStateMove, 0x807A38FC
 .elseif (region == 'J' || region == 'j')
-    .set ptr_raceData, 0x809BC788
-    .set ptr_inputBase , 0x809BC76C
+    .set sInstance__8Racedata, 0x809BC788
+    .set sInstance__Q25Input7Manager , 0x809BC76C
 	.set ItemObj__setTeamLight, 0x8079D9F8
 	.set addr_itemStateMove, 0x807A2F68
 .elseif (region == 'K' || region == 'k')
-    .set ptr_raceData, 0x809ABD68
-    .set ptr_inputBase , 0x809ABD4C
+    .set sInstance__8Racedata, 0x809ABD68
+    .set sInstance__Q25Input7Manager , 0x809ABD4C
 	.set ItemObj__setTeamLight, 0x8078C74C
 	.set addr_itemStateMove, 0x80791CBC
 .else
@@ -51,8 +51,8 @@
 .set CONTROLLER_CLASSIC, 2
 
 
-lis r10, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r10)
+lis r10, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r10)
 lbz r6, 0xB84 (r12)
 lbz r12, 0x6C (r3)
 cmpw r6, r12
@@ -61,7 +61,7 @@ bne normalBehavior # Item not thrown by you
 cmpwi r29, ITEMTYPE_THUNDER_CLOUD
 beq normalBehavior
 
-lwz r12, ptr_inputBase@l (r10)
+lwz r12, sInstance__Q25Input7Manager@l (r10)
 lwz r6, 0xCC (r12)
 cmpwi cr1, r6, CONTROLLER_CLASSIC
 blt cr1, normalBehavior
@@ -312,13 +312,13 @@ stwu sp, -0x30 (sp)
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ptr_raceData, 0x809B8F68
+    .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'P' || region == 'p')
-    .set ptr_raceData, 0x809BD728
+    .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'J' || region == 'j')
-    .set ptr_raceData, 0x809BC788
+    .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'K' || region == 'k')
-    .set ptr_raceData, 0x809ABD68
+    .set sInstance__8Racedata, 0x809ABD68
 .else 
     .err
 .endif
@@ -335,8 +335,8 @@ lbz r12, 0xF (r3)
 cmpwi r12, 0
 bne end
 
-lis r12, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r12)
 lwz r25, 0xB90 (r12)
 andi. r25, r25, MODEFLAGS_TEAM
 beq removeTeamLight
@@ -424,21 +424,21 @@ lwz r5, 0x9C (r29) # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
-    .set ptr_itemDirector, 0x809BEE20
+    .set sInstance__Q24Item7Manager, 0x809BEE20
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set ptr_itemDirector, 0x809C3618
+    .set sInstance__Q24Item7Manager, 0x809C3618
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set ptr_itemDirector, 0x809C2678
+    .set sInstance__Q24Item7Manager, 0x809C2678
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set ptr_itemDirector, 0x809B1C58
+    .set sInstance__Q24Item7Manager, 0x809B1C58
 .else
     .err
 .endif
 
 lhz r28, 8(r4) # Original instruction
 
-lis r12, ptr_itemDirector@ha
-lwz r12, ptr_itemDirector@l (r12)
+lis r12, sInstance__Q24Item7Manager@ha
+lwz r12, sInstance__Q24Item7Manager@l (r12)
 lbz r11, 0x1B (r12)
 cmpwi r11, 0
 beq end

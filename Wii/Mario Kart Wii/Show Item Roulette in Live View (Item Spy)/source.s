@@ -92,42 +92,42 @@ end:
     .set ItemSlot__startSlot, 0x807AB550
     .set ItemSlot__setFakeStockItem, 0x807ABB70
 	.set ItemSlot__clearSlot, 0x807AB8F0 # change to mkwii one. look atp ulsar
-    .set ItemStock__setItemWithCount, 0x807ADEA8
-	.set ItemStock__clearItem, 0x807ADF60
-    .set ptr_playerBase, 0x809BD110
-    .set ptr_raceData, 0x809B8F68
-    .set ptr_raceDirector, 0x809B8F70
-    .set ptr_itemDirector, 0x809BEE20
+    .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807ADEA8
+	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807ADF60
+    .set sInstance__Q24Kart7Manager, 0x809BD110
+    .set sInstance__8Racedata, 0x809B8F68
+    .set sInstance__8Raceinfo, 0x809B8F70
+    .set sInstance__Q24Item7Manager, 0x809BEE20
 .elseif (region == 'P' || region == 'p')
     .set ItemSlot__startSlot, 0x807B9FB0
     .set ItemSlot__setFakeStockItem, 0x807BA5D0
 	.set ItemSlot__clearSlot, 0x807BA350
-    .set ItemStock__setItemWithCount, 0x807BC908
-	.set ItemStock__clearItem, 0x807BC9C0
-    .set ptr_playerBase, 0x809C18F8
-    .set ptr_raceData, 0x809BD728
-    .set ptr_raceDirector, 0x809BD730
-    .set ptr_itemDirector, 0x809C3618
+    .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807BC908
+	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807BC9C0
+    .set sInstance__Q24Kart7Manager, 0x809C18F8
+    .set sInstance__8Racedata, 0x809BD728
+    .set sInstance__8Raceinfo, 0x809BD730
+    .set sInstance__Q24Item7Manager, 0x809C3618
 .elseif (region == 'J' || region == 'j')
     .set ItemSlot__startSlot, 0x807B961C
     .set ItemSlot__setFakeStockItem, 0x807B9C3C
 	.set ItemSlot__clearSlot, 0x807B99BC
-    .set ItemStock__setItemWithCount, 0x807BBF74
-	.set ItemStock__clearItem, 0x807BC02C
-    .set ptr_playerBase, 0x809C0958
-    .set ptr_raceData, 0x809BC788
-    .set ptr_raceDirector, 0x809BC790
-    .set ptr_itemDirector, 0x809C2678
+    .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807BBF74
+	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807BC02C
+    .set sInstance__Q24Kart7Manager, 0x809C0958
+    .set sInstance__8Racedata, 0x809BC788
+    .set sInstance__8Raceinfo, 0x809BC790
+    .set sInstance__Q24Item7Manager, 0x809C2678
 .elseif (region == 'K' || region == 'k')
     .set ItemSlot__startSlot, 0x807A8370
     .set ItemSlot__setFakeStockItem, 0x807A8990
 	.set ItemSlot__clearSlot, 0x807A8710
-    .set ItemStock__setItemWithCount, 0x807AACC8
-	.set ItemStock__clearItem, 0x807AAD80
-    .set ptr_playerBase, 0x809AFF38
-    .set ptr_raceData, 0x809ABD68
-    .set ptr_raceDirector, 0x809ABD70
-    .set ptr_itemDirector, 0x809B1C58
+    .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807AACC8
+	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807AAD80
+    .set sInstance__Q24Kart7Manager, 0x809AFF38
+    .set sInstance__8Racedata, 0x809ABD68
+    .set sInstance__8Raceinfo, 0x809ABD70
+    .set sInstance__Q24Item7Manager, 0x809B1C58
 .else
     .err
 .endif
@@ -157,8 +157,8 @@ end:
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
 
-lis r12, ptr_raceData@ha
-lwz r11, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r11, sInstance__8Racedata@l (r12)
 lwz r11, 0xB74 (r11)
 cmpwi r11, GAMETYPE_LIVE_VIEW
 bne end
@@ -173,7 +173,7 @@ li r28, ITEMSLOT_MUSHROOM
 
 
 getItemPtr:
-lwz r30, ptr_itemDirector@l (r12)
+lwz r30, sInstance__Q24Item7Manager@l (r12)
 lwz r30, 0x14 (r30)
 mulli r11, r26, 0x248
 add r30, r30, r11
@@ -191,7 +191,7 @@ bne calcFakeKillerItem
 
 addi r3, r30, 0x54
 li r4, 0
-lwz r5, ptr_raceDirector@l (r12)
+lwz r5, sInstance__8Raceinfo@l (r12)
 lwz r5, 0xC (r5)
 mulli r6, r26, 4
 lwzx r5, r5, r6
@@ -232,8 +232,8 @@ cmpwi r3, ITEMSLOT_NONE
 beq calcFakeKillerItem
 
 addi r3, r30, 0x88
-lis r12, ItemStock__clearItem@h
-ori r12, r12, ItemStock__clearItem@l
+lis r12, ClearAll__Q24Item15PlayerInventoryFv@h
+ori r12, r12, ClearAll__Q24Item15PlayerInventoryFv@l
 mtctr r12
 bctrl
 b calcFakeKillerItem
@@ -279,8 +279,8 @@ beq calcFakeKillerItem
 
 setStockItemWithCount:
 addi r3, r30, 0x88
-lis r12, ItemStock__setItemWithCount@h
-ori r12, r12, ItemStock__setItemWithCount@l
+lis r12, SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib@h
+ori r12, r12, SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib@l
 mtctr r12
 bctrl
 

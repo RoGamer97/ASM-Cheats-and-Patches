@@ -10,21 +10,21 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set getControllerHolder, 0x80589BD0
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x80589BD0
     .set KartScale__startThunder, 0x805AE530
     .set KartScale__startPress, 0x805AE5DC
 .elseif (region == 'P' || region == 'p')
-    .set getControllerHolder, 0x805903F4
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x805903F4
     .set KartScale__startThunder, 0x8056AFB4
-.set KartScale__startPress, 0x8056B060
+	.set KartScale__startPress, 0x8056B060
 .elseif (region == 'J' || region == 'j')
-    .set getControllerHolder, 0x8058FD74
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8058FD74
     .set KartScale__startThunder, 0x8056A934
-.set KartScale__startPress, 0x8056A9E0
+	.set KartScale__startPress, 0x8056A9E0
 .elseif (region == 'K' || region == 'k')
-    .set getControllerHolder, 0x8057E44C
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8057E44C
     .set KartScale__startThunder, 0x8055900C
-.set KartScale__startPress, 0x805590B8
+	.set KartScale__startPress, 0x805590B8
 .else
     .err
 .endif
@@ -47,8 +47,8 @@ andi. r12, r12, KARTFLAGS_LOCAL_PLAYER
 beq end
 
 mr r3, r29
-lis r12, getControllerHolder@h
-ori r12, r12, getControllerHolder@l
+lis r12, GetControllerHolder__Q24Kart4LinkCFv@h
+ori r12, r12, GetControllerHolder__Q24Kart4LinkCFv@l
 mtctr r12
 bctrl
 

@@ -10,17 +10,17 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
-    .set ptr_raceData, 0x809B8F68
-	.set ptr_raceDirector, 0x809B8F70
+    .set sInstance__8Racedata, 0x809B8F68
+	.set sInstance__8Raceinfo, 0x809B8F70
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set ptr_raceData, 0x809BD728
-    .set ptr_raceDirector, 0x809BD730
+    .set sInstance__8Racedata, 0x809BD728
+    .set sInstance__8Raceinfo, 0x809BD730
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set ptr_raceData, 0x809BC788
-    .set ptr_raceDirector, 0x809BC790
+    .set sInstance__8Racedata, 0x809BC788
+    .set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set ptr_raceData, 0x809ABD68
-    .set ptr_raceDirector, 0x809ABD70
+    .set sInstance__8Racedata, 0x809ABD68
+    .set sInstance__8Raceinfo, 0x809ABD70
 .else
     .err
 .endif
@@ -28,7 +28,7 @@
 .set GAMEMODE_BATTLE, 3
 .set GAMEMODE_PUBLIC_BATTLE, 9
 
-lwz r12, ptr_raceData@l (r31)
+lwz r12, sInstance__8Racedata@l (r31)
 lwz r12, 0xB70(r12)
 cmpwi r12, GAMEMODE_BATTLE
 beq endOriginal
@@ -45,7 +45,7 @@ li r0, 0
 
 rlwinm r11, r25,2,22,29
 rlwinm r9,r27,2,22,29
-lwz r12, ptr_raceDirector@l (r31)
+lwz r12, sInstance__8Raceinfo@l (r31)
 lwz r12, 0xC (r12)
 lwzx r10, r12, r11
 lwzx r12, r12, r9

@@ -10,13 +10,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_inputBase, 0x809B8F4C
+        .set sInstance__Q25Input7Manager, 0x809B8F4C
 .elseif (region == 'p' || region == 'P')
-      .set ptr_inputBase , 0x809BD70C
+      .set sInstance__Q25Input7Manager , 0x809BD70C
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_inputBase, 0x809BC76C
+        .set sInstance__Q25Input7Manager, 0x809BC76C
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_inputBase, 0x809ABD4C
+        .set sInstance__Q25Input7Manager, 0x809ABD4C
 .else
     .err
 .endif
@@ -37,8 +37,8 @@ cmpwi r3, 0
 bne end
 
 lbz r0, 4 (r4)
-lis r12, ptr_inputBase@ha
-lwz r12, ptr_inputBase@l (r12)
+lis r12, sInstance__Q25Input7Manager@ha
+lwz r12, sInstance__Q25Input7Manager@l (r12)
 
 bl buttons
 

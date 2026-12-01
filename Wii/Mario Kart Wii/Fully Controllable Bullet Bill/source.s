@@ -17,13 +17,13 @@
 .set region, 'E' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set Vehicle__endKiller, 0x805B1100
+    .set CancelBullet__Q24Kart6KillerFv, 0x805B1100
 .elseif (region == 'P' || region == 'p')
-    .set Vehicle__endKiller , 0x8059C118
+    .set CancelBullet__Q24Kart6KillerFv , 0x8059C118
 .elseif (region == 'J' || region == 'j')
-    .set Vehicle__endKiller , 0x8059BA98
+    .set CancelBullet__Q24Kart6KillerFv , 0x8059BA98
 .elseif (region == 'K' || region == 'k')
-    .set Vehicle__endKiller , 0x8058A170
+    .set CancelBullet__Q24Kart6KillerFv , 0x8058A170
 .else
     .err
 .endif
@@ -41,8 +41,8 @@ andis. r4, r4, 0x800
 beq end
 
 lwz r3, 0x28 (r3)
-lis r12, Vehicle__endKiller@h
-ori r12, r12, Vehicle__endKiller@l
+lis r12, CancelBullet__Q24Kart6KillerFv@h
+ori r12, r12, CancelBullet__Q24Kart6KillerFv@l
 mtctr r12
 bctrl
 

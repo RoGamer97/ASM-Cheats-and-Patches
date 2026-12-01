@@ -10,16 +10,16 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
         .set getPlayerResultType, 0x80783F98
 .elseif (region == 'P' || region == 'p')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
         .set getPlayerResultType, 0x8078CFA4
 .elseif (region == 'J' || region == 'j' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
         .set getPlayerResultType, 0x8078C610
 .elseif (region == 'K' || region == 'k' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
         .set getPlayerResultType, 0x8077B364
 .else
         .err
@@ -39,8 +39,8 @@
 
 li r18, BMG_FINISH # Original instruction
 
-lis r17, ptr_raceData@ha
-lwz r17, ptr_raceData@l (r17)
+lis r17, sInstance__8Racedata@ha
+lwz r17, sInstance__8Racedata@l (r17)
 lwz r12, 0xB70 (r17)
 
 cmpwi r12, GAMEMODE_TIME_TRIAL

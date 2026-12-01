@@ -11,17 +11,17 @@
 # E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
 
 .if (region == 'e' || region == 'E')
-        .set ptr_inputBase, 0x809B8F4C
-		.set ItemObj__exit_Vanish, 0x8079DC08
+        .set sInstance__Q25Input7Manager, 0x809B8F4C
+		.set DisappearDueToExcess__Q24Item3ObjFb, 0x8079DC08
 .elseif (region == 'p' || region == 'P')
-      .set ptr_inputBase , 0x809BD70C
-	  .set ItemObj__exit_Vanish, 0x807A6C14
+      .set sInstance__Q25Input7Manager , 0x809BD70C
+	  .set DisappearDueToExcess__Q24Item3ObjFb, 0x807A6C14
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_inputBase, 0x809BC76C
-		.set ItemObj__exit_Vanish, 0x807A6280
+        .set sInstance__Q25Input7Manager, 0x809BC76C
+		.set DisappearDueToExcess__Q24Item3ObjFb, 0x807A6280
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_inputBase, 0x809ABD4C
-		.set ItemObj__exit_Vanish, 0x80794FD4
+        .set sInstance__Q25Input7Manager, 0x809ABD4C
+		.set DisappearDueToExcess__Q24Item3ObjFb, 0x80794FD4
 .else
     .err
 .endif
@@ -51,8 +51,8 @@ bl buttonHold
 buttonHold:
 mflr r5
 
-lis r4, ptr_inputBase@ha
-lwz r4, ptr_inputBase@l (r4)
+lis r4, sInstance__Q25Input7Manager@ha
+lwz r4, sInstance__Q25Input7Manager@l (r4)
 
 lwz r0, 0xCC (r4)
 mulli r0, r0, 2
@@ -77,8 +77,8 @@ mr r31, r3
 
 mr r3, r29
 li r4, 1
-lis r12, ItemObj__exit_Vanish@h 
-ori r12, r12, ItemObj__exit_Vanish@l 
+lis r12, DisappearDueToExcess__Q24Item3ObjFb@h 
+ori r12, r12, DisappearDueToExcess__Q24Item3ObjFb@l 
 mtctr r12
 bctrl
 

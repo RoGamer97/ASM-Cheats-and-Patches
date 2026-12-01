@@ -12,13 +12,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ptr_raceDirector, 0x809B8F70
+    .set sInstance__8Raceinfo, 0x809B8F70
 .elseif (region == 'P' || region == 'p')
-    .set ptr_raceDirector, 0x809BD730
+    .set sInstance__8Raceinfo, 0x809BD730
 .elseif (region == 'J' || region == 'j')
-    .set ptr_raceDirector, 0x809BC790
+    .set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'K' || region == 'k')
-    .set ptr_raceDirector, 0x809ABD70
+    .set sInstance__8Raceinfo, 0x809ABD70
 .else
     .err
 .endif
@@ -31,8 +31,8 @@
 
 lhz r4, 0xA8 (r28) # Original instruction
 
-lis r12, ptr_raceDirector@ha
-lwz r12, ptr_raceDirector@l (r12)
+lis r12, sInstance__8Raceinfo@ha
+lwz r12, sInstance__8Raceinfo@l (r12)
 cmpwi r12, 0
 beq end
 
@@ -58,17 +58,17 @@ end:
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ptr_raceDirector, 0x809B8F70
-    .set ptr_menuData, 0x809BD508
+    .set sInstance__8Raceinfo, 0x809B8F70
+    .set sInstance__10SectionMgr, 0x809BD508
 .elseif (region == 'P' || region == 'p')
-    .set ptr_raceDirector, 0x809BD730
-    .set ptr_menuData, 0x809C1E38
+    .set sInstance__8Raceinfo, 0x809BD730
+    .set sInstance__10SectionMgr, 0x809C1E38
 .elseif (region == 'J' || region == 'j')
-    .set ptr_raceDirector, 0x809BC790
-    .set ptr_menuData, 0x809C0E98
+    .set sInstance__8Raceinfo, 0x809BC790
+    .set sInstance__10SectionMgr, 0x809C0E98
 .elseif (region == 'K' || region == 'k')
-    .set ptr_raceDirector, 0x809ABD70
-    .set ptr_menuData, 0x809B0478
+    .set sInstance__8Raceinfo, 0x809ABD70
+    .set sInstance__10SectionMgr, 0x809B0478
 .else
     .err # Invalid Region
 .endif
@@ -81,8 +81,8 @@ end:
 
 lhz r4, 0x8F8 (r28) # Original instruction
 
-lis r11, ptr_raceDirector@ha
-lwz r12, ptr_raceDirector@l (r11)
+lis r11, sInstance__8Raceinfo@ha
+lwz r12, sInstance__8Raceinfo@l (r11)
 cmpwi r12, 0
 beq end
 
@@ -90,7 +90,7 @@ lwz r12, 0x28 (r12)
 cmpwi r12, RACESTATE_RACE
 bne end
 
-lwz r12, ptr_menuData@l (r11)
+lwz r12, sInstance__10SectionMgr@l (r11)
 lwz r12, 0 (r12)
 lbz r12, 0x389 (r12)
 cmpwi r12, 0

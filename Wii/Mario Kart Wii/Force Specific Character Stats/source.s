@@ -12,13 +12,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
         .err
 .endif
@@ -67,8 +67,8 @@
 .set CHARACTER_LARGE_MII_C_FEMALE, 0x29
 
 
-lis r12, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r12)
 addi r11, r12, 0xB84
 
 li r4, 4

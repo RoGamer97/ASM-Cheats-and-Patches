@@ -12,21 +12,21 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ControllerHolder__getKPad, 0x80589BD0
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807ADF94
-	.set ItemStock__setItem, 0x807ADEE0
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x80589BD0
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807ADF94
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
 .elseif (region == 'P' || region == 'p')
-    .set ControllerHolder__getKPad, 0x805903F4
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC9F4
-	.set ItemStock__setItem, 0x807BC940
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x805903F4
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC9F4
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
 .elseif (region == 'J' || region == 'j')
-    .set ControllerHolder__getKPad, 0x8058FD74
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC060
-	.set ItemStock__setItem, 0x807BBFAC
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8058FD74
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC060
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
 .elseif (region == 'K' || region == 'k')
-    .set ControllerHolder__getKPad, 0x8057E44C
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807AADB4
-	.set ItemStock__setItem, 0x807AAD00
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8057E44C
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807AADB4
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
 .else
     .err
 .endif
@@ -77,8 +77,8 @@ andi. r3, r3, KARTFLAGS_LOCAL_PLAYER
 beq end
 
 mr r3, r29
-lis r12, ControllerHolder__getKPad@h
-ori r12, r12, ControllerHolder__getKPad@l
+lis r12, GetControllerHolder__Q24Kart4LinkCFv@h
+ori r12, r12, GetControllerHolder__Q24Kart4LinkCFv@l
 mtctr r12
 bctrl
 
@@ -149,8 +149,8 @@ storeIndex:
 stb r4, 0xB3 (r29)
 
 addi r3, r29, 0x88
-lis r12, ItemStock__clearItemAndDestroyDropItems@h 
-ori r12, r12, ItemStock__clearItemAndDestroyDropItems@l 
+lis r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@h 
+ori r12, r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@l 
 mtctr r12
 bctrl
 
@@ -193,8 +193,8 @@ beq end
 
 addi r3, r29, 0x88
 li r5, 0
-lis r12, ItemStock__setItem@h
-ori r12, r12, ItemStock__setItem@l
+lis r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@h
+ori r12, r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@l
 mtctr r12
 bctrl
 
@@ -212,21 +212,21 @@ lhz r0, 0xC (r29)
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-    .set ControllerHolder__getKPad, 0x80589BD0
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807ADF94
-	.set ItemStock__setItem, 0x807ADEE0
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x80589BD0
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807ADF94
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
 .elseif (region == 'P' || region == 'p')
-    .set ControllerHolder__getKPad, 0x805903F4
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC9F4
-	.set ItemStock__setItem, 0x807BC940
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x805903F4
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC9F4
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
 .elseif (region == 'J' || region == 'j')
-    .set ControllerHolder__getKPad, 0x8058FD74
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807BC060
-	.set ItemStock__setItem, 0x807BBFAC
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8058FD74
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC060
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
 .elseif (region == 'K' || region == 'k')
-    .set ControllerHolder__getKPad, 0x8057E44C
-	.set ItemStock__clearItemAndDestroyDropItems, 0x807AADB4
-	.set ItemStock__setItem, 0x807AAD00
+    .set GetControllerHolder__Q24Kart4LinkCFv, 0x8057E44C
+	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807AADB4
+	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
 .else
     .err
 .endif
@@ -276,8 +276,8 @@ andi. r3, r3, KARTFLAGS_LOCAL_PLAYER
 beq end
 
 mr r3, r29
-lis r12, ControllerHolder__getKPad@h
-ori r12, r12, ControllerHolder__getKPad@l
+lis r12, GetControllerHolder__Q24Kart4LinkCFv@h
+ori r12, r12, GetControllerHolder__Q24Kart4LinkCFv@l
 mtctr r12
 bctrl
 
@@ -335,8 +335,8 @@ storeIndex:
 stb r4, 0xB3 (r29)
 
 addi r3, r29, 0x88
-lis r12, ItemStock__clearItemAndDestroyDropItems@h 
-ori r12, r12, ItemStock__clearItemAndDestroyDropItems@l 
+lis r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@h 
+ori r12, r12, ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv@l 
 mtctr r12
 bctrl
 
@@ -384,8 +384,8 @@ beq end
 
 addi r3, r29, 0x88
 li r5, 0
-lis r12, ItemStock__setItem@h
-ori r12, r12, ItemStock__setItem@l
+lis r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@h
+ori r12, r12, SetItem__Q24Item15PlayerInventoryF6ItemIdb@l
 mtctr r12
 bctrl
 

@@ -23,13 +23,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-    .set createInitPage, 0x805F1E54
+    .set CreateAndInitPage__7SectionF6PageId, 0x805F1E54
 .elseif (region == 'p' || region == 'P')
-    .set createInitPage, 0x80622D08
+    .set CreateAndInitPage__7SectionF6PageId, 0x80622D08
 .elseif (region == 'j' || region == 'J' )
-    .set createInitPage, 0x80622454
+    .set CreateAndInitPage__7SectionF6PageId, 0x80622454
 .elseif (region == 'k' || region == 'K' )
-    .set createInitPage, 0x80611100
+    .set CreateAndInitPage__7SectionF6PageId, 0x80611100
 .else
     .err
 .endif
@@ -39,15 +39,15 @@
 
 mr r3, r31
 li r4, PAGE_VS_RACE_PAUSE_MENU
-lis r12, createInitPage@h
-ori r12, r12, createInitPage@l
+lis r12, CreateAndInitPage__7SectionF6PageId@h
+ori r12, r12, CreateAndInitPage__7SectionF6PageId@l
 mtctr r12
 bctrl
 
 mr r3, r31
 li r4, PAGE_QUIT_CONFIRMATION
-lis r12, createInitPage@h
-ori r12, r12, createInitPage@l
+lis r12, CreateAndInitPage__7SectionF6PageId@h
+ori r12, r12, CreateAndInitPage__7SectionF6PageId@l
 mtctr r12
 bctrl
 
@@ -65,13 +65,13 @@ mr r3, r31 # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
     .err
 .endif
@@ -83,8 +83,8 @@ mr r3, r31 # Original instruction
 .set GAMEMODE_PUBLIC_BATTLE, 9
 .set GAMEMODE_PRIVATE_BATTLE, 0xA
 
-lis r12, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r12)
 lwz r12, 0xB70 (r12)
 cmpwi r12, GAMEMODE_PRIVATE_VS
 blt end
@@ -112,17 +112,17 @@ cmpwi r3, -1 # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-    	.set ptr_RKNetController, 0x809BD918
+        .set sInstance__8Racedata, 0x809B8F68
+    	.set sInstance__Q25RKNet10Controller, 0x809BD918
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
-    	.set ptr_RKNetController, 0x809C20D8
+        .set sInstance__8Racedata, 0x809BD728
+    	.set sInstance__Q25RKNet10Controller, 0x809C20D8
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
-   	 .set ptr_RKNetController, 0x809C1138
+        .set sInstance__8Racedata, 0x809BC788
+   	 .set sInstance__Q25RKNet10Controller, 0x809C1138
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
-    	.set ptr_RKNetController, 0x809B0718
+        .set sInstance__8Racedata, 0x809ABD68
+    	.set sInstance__Q25RKNet10Controller, 0x809B0718
 .else
     .err
 .endif
@@ -132,8 +132,8 @@ cmpwi r3, -1 # Original instruction
 .set GAMEMODE_PUBLIC_BATTLE, 9
 .set GAMEMODE_PRIVATE_BATTLE, 0xA
 
-lis r31, ptr_raceData@ha
-lwz r31, ptr_raceData@l (r31)
+lis r31, sInstance__8Racedata@ha
+lwz r31, sInstance__8Racedata@l (r31)
 lwz r31, 0xB70 (r31)
 cmpwi r31, GAMEMODE_PRIVATE_VS
 blt end
@@ -141,8 +141,8 @@ blt end
 cmpwi r31, GAMEMODE_PRIVATE_BATTLE
 bgt end
 
-lis r31, ptr_RKNetController@ha
-lwz r31, ptr_RKNetController@l (r31)
+lis r31, sInstance__Q25RKNet10Controller@ha
+lwz r31, sInstance__Q25RKNet10Controller@l (r31)
 
 li r0, 0
 stb r0, 0x38E (r3)
@@ -162,21 +162,21 @@ lwz r31, 0xB8 (r3) # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-    .set disconnectFromMatch, 0x80652410
-    .set ptr_RKNetController, 0x809BD918
-	.set ptr_menuData, 0x809BD508
+    .set ResetRH1andROOM__Q25RKNet10ControllerFv, 0x80652410
+    .set sInstance__Q25RKNet10Controller, 0x809BD918
+	.set sInstance__10SectionMgr, 0x809BD508
 .elseif (region == 'p' || region == 'P')
-    .set disconnectFromMatch, 0x80656898
-    .set ptr_RKNetController, 0x809C20D8
-	.set ptr_menuData, 0x809C1E38
+    .set ResetRH1andROOM__Q25RKNet10ControllerFv, 0x80656898
+    .set sInstance__Q25RKNet10Controller, 0x809C20D8
+	.set sInstance__10SectionMgr, 0x809C1E38
 .elseif (region == 'j' || region == 'J' )
-    .set disconnectFromMatch, 0x80655F04
-    .set ptr_RKNetController, 0x809C1138
-	.set ptr_menuData, 0x809C0E98
+    .set ResetRH1andROOM__Q25RKNet10ControllerFv, 0x80655F04
+    .set sInstance__Q25RKNet10Controller, 0x809C1138
+	.set sInstance__10SectionMgr, 0x809C0E98
 .elseif (region == 'k' || region == 'K' )
-    .set disconnectFromMatch, 0x80644BB0
-    .set ptr_RKNetController, 0x809B0718
-	.set ptr_menuData, 0x809B0478
+    .set ResetRH1andROOM__Q25RKNet10ControllerFv, 0x80644BB0
+    .set sInstance__Q25RKNet10Controller, 0x809B0718
+	.set sInstance__10SectionMgr, 0x809B0478
 .else
     .err
 .endif
@@ -188,15 +188,15 @@ lwz r31, 0xB8 (r3) # Original instruction
 
 li r4, SECTION_MAIN_MENU_FROM_MENU # Original instruction
 
-lis r5, ptr_RKNetController@ha
-lwz r5, ptr_RKNetController@l (r5)
+lis r5, sInstance__Q25RKNet10Controller@ha
+lwz r5, sInstance__Q25RKNet10Controller@l (r5)
 lwz r0, 0x28 (r5)
 cmpwi r0, 0
 beq end
 
 mr r3, r5
-lis r12, disconnectFromMatch@h
-ori r12, r12, disconnectFromMatch@l
+lis r12, ResetRH1andROOM__Q25RKNet10ControllerFv@h
+ori r12, r12, ResetRH1andROOM__Q25RKNet10ControllerFv@l
 mtctr r12
 bctrl
 
@@ -205,8 +205,8 @@ lwz r12, 0 (r28)
 
 li r4, SECTION_P1_WIFI
 
-lis r5, ptr_menuData@ha
-lwz r5, ptr_menuData@l (r5)
+lis r5, sInstance__10SectionMgr@ha
+lwz r5, sInstance__10SectionMgr@l (r5)
 lwz r5, 0x98 (r5)
 lwz r5, 0x124 (r5)
 cmpwi r5, 2
@@ -227,21 +227,21 @@ end:
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-		.set ptr_raceDirector, 0x809B8F70
-		.set RacePause_unpause, 0x80838608
+        .set sInstance__8Racedata, 0x809B8F68
+		.set sInstance__8Raceinfo, 0x809B8F70
+		.set RequestUnpause__12RacePauseMgrFv, 0x80838608
 .elseif (region == 'p' || region == 'P')
-		.set ptr_raceDirector, 0x809BD730
-        .set ptr_raceData, 0x809BD728
-		.set RacePause_unpause, 0x80860100
+		.set sInstance__8Raceinfo, 0x809BD730
+        .set sInstance__8Racedata, 0x809BD728
+		.set RequestUnpause__12RacePauseMgrFv, 0x80860100
 .elseif (region == 'j' || region == 'J')
-		.set ptr_raceDirector, 0x809BC790
-        .set ptr_raceData, 0x809BC788
-		.set RacePause_unpause, 0x8085F76C
+		.set sInstance__8Raceinfo, 0x809BC790
+        .set sInstance__8Racedata, 0x809BC788
+		.set RequestUnpause__12RacePauseMgrFv, 0x8085F76C
 .elseif (region == 'k' || region == 'K')
-		.set ptr_raceDirector, 0x809ABD70
-        .set ptr_raceData, 0x809ABD68
-		.set RacePause_unpause, 0x8084E4C0
+		.set sInstance__8Raceinfo, 0x809ABD70
+        .set sInstance__8Racedata, 0x809ABD68
+		.set RequestUnpause__12RacePauseMgrFv, 0x8084E4C0
 .else
     .err
 .endif
@@ -253,8 +253,8 @@ end:
 
 .set RACESTATE_RACE, 2
 
-lis r3, ptr_raceData@ha
-lwz r12, ptr_raceData@l (r3)
+lis r3, sInstance__8Racedata@ha
+lwz r12, sInstance__8Racedata@l (r3)
 lwz r12, 0xB70 (r12)
 cmpwi r12, GAMEMODE_PRIVATE_VS
 blt end
@@ -262,19 +262,19 @@ blt end
 cmpwi r12, GAMEMODE_PRIVATE_BATTLE
 bgt end
 
-lwz r12, ptr_raceDirector@l (r3)
+lwz r12, sInstance__8Raceinfo@l (r3)
 lwz r12, 0x28 (r12)
 cmpwi r12, RACESTATE_RACE
 ble end
 
 mr r3, r31
-lis r12, RacePause_unpause@h 
-ori r12, r12, RacePause_unpause@l 
+lis r12, RequestUnpause__12RacePauseMgrFv@h 
+ori r12, r12, RequestUnpause__12RacePauseMgrFv@l 
 mtctr r12
 bctrl
 
 end:
-lis r3, ptr_raceData@ha # Original instruction
+lis r3, sInstance__8Racedata@ha # Original instruction
 
 
 

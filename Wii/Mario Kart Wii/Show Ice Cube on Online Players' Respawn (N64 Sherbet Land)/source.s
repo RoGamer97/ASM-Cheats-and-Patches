@@ -10,20 +10,20 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-		.set ptr_playerBase, 0x809BD110
+        .set sInstance__8Racedata, 0x809B8F68
+		.set sInstance__Q24Kart7Manager, 0x809BD110
 		.set KartIce__break, 0x806AE4DC
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
-		.set ptr_playerBase, 0x809C18F8
+        .set sInstance__8Racedata, 0x809BD728
+		.set sInstance__Q24Kart7Manager, 0x809C18F8
 		.set KartIce__break, 0x806B2964
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
-		.set ptr_playerBase, 0x809C0958
+        .set sInstance__8Racedata, 0x809BC788
+		.set sInstance__Q24Kart7Manager, 0x809C0958
 		.set KartIce__break, 0x806B1FD0
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
-		.set ptr_playerBase, 0x809AFF38
+        .set sInstance__8Racedata, 0x809ABD68
+		.set sInstance__Q24Kart7Manager, 0x809AFF38
 		.set KartIce__break, 0x806A0D0C
 .else
     .err
@@ -36,8 +36,8 @@
 # Note: Ice breaks when player touches the ground or sends the "landed from Lakitu" flag
 
 
-lis r12, ptr_raceData@ha
-lwz r11, ptr_raceData@l (r12)
+lis r12, sInstance__8Racedata@ha
+lwz r11, sInstance__8Racedata@l (r12)
 lwz r11, 0xB68 (r11)
 cmpwi r11, COURSE_N64_SHERBET_LAND
 bne end

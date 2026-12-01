@@ -20,13 +20,13 @@
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809bc788
+        .set sInstance__8Racedata, 0x809bc788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
         .err
 .endif
@@ -34,7 +34,7 @@
 
 stfs f0, 0x34 (sp) # Original instruction
 
-lis r5, ptr_raceData@ha
+lis r5, sInstance__8Racedata@ha
 
 lwz r12, 0x1C4 (r28)
 lfs f1, 0x40 (r12)
@@ -47,7 +47,7 @@ lwz r12, 0x1C0 (r28)
 stfs f1, 0x40 (r12)
 
 lbz r12, 0x1B4 (r28)
-lwz r11, ptr_raceData@l (r5)
+lwz r11, sInstance__8Racedata@l (r5)
 mulli r12, r12, 0xF0
 add r11, r11, r12
 
@@ -74,13 +74,13 @@ end:
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809bc788
+        .set sInstance__8Racedata, 0x809bc788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
         .err
 .endif

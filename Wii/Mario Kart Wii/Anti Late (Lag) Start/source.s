@@ -10,13 +10,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
     .err
 .endif
@@ -28,7 +28,7 @@
 
 # This code only executes when everyone has sent the "READY" event
 
-lwz r12, ptr_raceData@l (r30)
+lwz r12, sInstance__8Racedata@l (r30)
 lwz r12, 0xB70 (r12)
 cmpwi r12, GAMEMODE_PRIVATE_VS
 blt end

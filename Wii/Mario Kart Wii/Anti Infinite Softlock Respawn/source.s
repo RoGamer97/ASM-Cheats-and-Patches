@@ -10,13 +10,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
-     .set ptr_raceDirector, 0x809B8F70
+     .set sInstance__8Raceinfo, 0x809B8F70
 .elseif (region == 'P' || region == 'p')
-     .set ptr_raceDirector, 0x809BD730
+     .set sInstance__8Raceinfo, 0x809BD730
 .elseif (region == 'J' || region == 'j')
-     .set ptr_raceDirector, 0x809BC790
+     .set sInstance__8Raceinfo, 0x809BC790
 .elseif (region == 'K' || region == 'k')
-     .set ptr_raceDirector, 0x809ABD70
+     .set sInstance__8Raceinfo, 0x809ABD70
 .else
     .err
 .endif
@@ -34,7 +34,7 @@ lwz r4, 0xC (r4)
 andi. r4, r4, (KARTSTATUSBIT_LAKITU_HANG | KARTSTATUSBIT_LAKITU_DROP)
 beq end
 
-lwz r4, ptr_raceDirector@l (r3)
+lwz r4, sInstance__8Raceinfo@l (r3)
 lwz r4, 0x10 (r4)
 lwz r4, 4 (r4)
 lwz r4, 0xC (r4)

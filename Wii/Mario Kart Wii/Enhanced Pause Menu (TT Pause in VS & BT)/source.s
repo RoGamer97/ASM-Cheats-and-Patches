@@ -12,17 +12,17 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
-        .set ptr_menuData, 0x809BD508
+        .set sInstance__8Racedata, 0x809B8F68
+        .set sInstance__10SectionMgr, 0x809BD508
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
-        .set ptr_menuData, 0x809C1E38
+        .set sInstance__8Racedata, 0x809BD728
+        .set sInstance__10SectionMgr, 0x809C1E38
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
-        .set ptr_menuData, 0x809C0E98
+        .set sInstance__8Racedata, 0x809BC788
+        .set sInstance__10SectionMgr, 0x809C0E98
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
-        .set ptr_menuData, 0x809B0478
+        .set sInstance__8Racedata, 0x809ABD68
+        .set sInstance__10SectionMgr, 0x809B0478
 .else
     .err
 .endif
@@ -38,8 +38,8 @@
 .set SECTION_SINGLE_BT_NEXT_BATTLE, 0x4C
 
 
-lwz r3, ptr_menuData@l (r6)
-lwz r12, ptr_raceData@l (r6)
+lwz r3, sInstance__10SectionMgr@l (r6)
+lwz r12, sInstance__8Racedata@l (r6)
 lwz r0, 0x1760 (r12)
 cmpwi r0, GAMEMODE_TIME_TRIALS
 beq end
@@ -79,13 +79,13 @@ mr r31, r5 # Original instruction
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set ptr_raceData, 0x809B8F68
+        .set sInstance__8Racedata, 0x809B8F68
 .elseif (region == 'p' || region == 'P')
-        .set ptr_raceData, 0x809BD728
+        .set sInstance__8Racedata, 0x809BD728
 .elseif (region == 'j' || region == 'J' )
-        .set ptr_raceData, 0x809BC788
+        .set sInstance__8Racedata, 0x809BC788
 .elseif (region == 'k' || region == 'K' )
-        .set ptr_raceData, 0x809ABD68
+        .set sInstance__8Racedata, 0x809ABD68
 .else
     .err
 .endif
@@ -100,8 +100,8 @@ mr r31, r5 # Original instruction
 
 li r4, BACKMODEL_STOP_WATCH # Original instruction
 
-lis r5, ptr_raceData@ha
-lwz r5, ptr_raceData@l (r5)
+lis r5, sInstance__8Racedata@ha
+lwz r5, sInstance__8Racedata@l (r5)
 lwz r0, 0x1760 (r5)
 cmpwi r0, GAMEMODE_TIME_TRIALS
 beq end

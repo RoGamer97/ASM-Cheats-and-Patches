@@ -10,16 +10,16 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-		.set ptr_inputBase, 0x809B8F4C
+		.set sInstance__Q25Input7Manager, 0x809B8F4C
         .set ObjectDirector__damage, 0x80817780
 .elseif (region == 'p' || region == 'P')
-   		.set ptr_inputBase , 0x809BD70C
+   		.set sInstance__Q25Input7Manager , 0x809BD70C
         .set ObjectDirector__damage, 0x8082B294
 .elseif (region == 'j' || region == 'J' )
-    	.set ptr_inputBase , 0x809BC76C
+    	.set sInstance__Q25Input7Manager , 0x809BC76C
         .set ObjectDirector__damage, 0x8082A900
 .elseif (region == 'k' || region == 'K' )
-    	.set ptr_inputBase , 0x809ABD4C
+    	.set sInstance__Q25Input7Manager , 0x809ABD4C
         .set ObjectDirector__damage, 0x80819654
 .else
         .err
@@ -43,8 +43,8 @@ bl buttonHold
 buttonHold:
 mflr r5
 
-lis r4, ptr_inputBase@ha
-lwz r4, ptr_inputBase@l (r4)
+lis r4, sInstance__Q25Input7Manager@ha
+lwz r4, sInstance__Q25Input7Manager@l (r4)
 
 lwz r0, 0xCC (r4)
 mulli r0, r0, 2

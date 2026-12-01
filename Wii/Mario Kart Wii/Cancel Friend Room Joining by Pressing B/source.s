@@ -10,13 +10,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
-    .set ptr_inputBase, 0x809B8F4C
+    .set sInstance__Q25Input7Manager, 0x809B8F4C
 .elseif (region == 'P' || region == 'p') # RMCP
-    .set ptr_inputBase , 0x809BD70C
+    .set sInstance__Q25Input7Manager , 0x809BD70C
 .elseif (region == 'J' || region == 'j') # RMCJ
-    .set ptr_inputBase , 0x809BC76C
+    .set sInstance__Q25Input7Manager , 0x809BC76C
 .elseif (region == 'K' || region == 'k') # RMCK
-    .set ptr_inputBase , 0x809ABD4C
+    .set sInstance__Q25Input7Manager , 0x809ABD4C
 .else
     .err
 .endif
@@ -25,8 +25,8 @@
 
 .set ERROR_COULDNT_MEET_UP, 3
 
-lis r31, ptr_inputBase@ha
-lwz r31, ptr_inputBase@l (r31)
+lis r31, sInstance__Q25Input7Manager@ha
+lwz r31, sInstance__Q25Input7Manager@l (r31)
 lhz r31, 0x60 (r31)
 andi. r31, r31, BUTTONBIT_B
 beq end

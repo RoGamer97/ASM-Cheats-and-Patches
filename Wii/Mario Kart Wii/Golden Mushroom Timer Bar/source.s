@@ -11,17 +11,17 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-		.set getPaneByName, 0x805D1C7C
-		.set ptr_menuData, 0x809BD508
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
+		.set sInstance__10SectionMgr, 0x809BD508
 .elseif (region == 'p' || region == 'P')
-		.set getPaneByName, 0x805E8368
-		.set ptr_menuData, 0x809C1E38
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
+		.set sInstance__10SectionMgr, 0x809C1E38
 .elseif (region == 'j' || region == 'J' )
-		.set getPaneByName, 0x805E7C44
-		.set ptr_menuData, 0x809C0E98
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
+		.set sInstance__10SectionMgr, 0x809C0E98
 .elseif (region == 'k' || region == 'K' )
-		.set getPaneByName, 0x805D6504
-		.set ptr_menuData, 0x809B0478
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
+		.set sInstance__10SectionMgr, 0x809B0478
 .else
         .err
 .endif
@@ -34,8 +34,8 @@
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
 
-lis r12, ptr_menuData@ha
-lwz r12, ptr_menuData@l (r12)
+lis r12, sInstance__10SectionMgr@ha
+lwz r12, sInstance__10SectionMgr@l (r12)
 lwz r12, 0 (r12)
 lbz r12, 0x389 (r12)
 cmpwi r12, 0
@@ -52,8 +52,8 @@ bl goldenWindowString
 goldenWindowString:
 mflr r4
 
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 cmpwi r3, 0
@@ -70,8 +70,8 @@ hilightNextString:
 mflr r4
 
 addi r3, r28, 0xA8
-lis r12, getPaneByName@h
-ori r12, r12, getPaneByName@l 
+lis r12, GetPaneByName__10BaseLayoutCFPCc@h
+ori r12, r12, GetPaneByName__10BaseLayoutCFPCc@l 
 mtctr r12
 bctrl
 

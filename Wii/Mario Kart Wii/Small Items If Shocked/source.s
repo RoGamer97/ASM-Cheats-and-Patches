@@ -10,13 +10,13 @@
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-		.set ptr_playerBase, 0x809BD110
+		.set sInstance__Q24Kart7Manager, 0x809BD110
 .elseif (region == 'p' || region == 'P')
-		.set ptr_playerBase, 0x809C18F8
+		.set sInstance__Q24Kart7Manager, 0x809C18F8
 .elseif (region == 'j' || region == 'J' )
-		.set ptr_playerBase, 0x809C0958
+		.set sInstance__Q24Kart7Manager, 0x809C0958
 .elseif (region == 'k' || region == 'K' )
-		.set ptr_playerBase, 0x809AFF38
+		.set sInstance__Q24Kart7Manager, 0x809AFF38
 .else
     .err
 .endif
@@ -29,8 +29,8 @@ lwz r12, 4 (r29)
 cmpwi r12, ITEMSLOT_THUNDER_CLOUD
 beq end
 
-lis r12, ptr_playerBase@ha
-lwz r12, ptr_playerBase@l (r12)
+lis r12, sInstance__Q24Kart7Manager@ha
+lwz r12, sInstance__Q24Kart7Manager@l (r12)
 lwz r12, 0x20 (r12)
 lbz r11, 0x6C (r29)
 mulli r11, r11, 4
