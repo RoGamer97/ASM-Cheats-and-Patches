@@ -10,6 +10,7 @@
 # in splitstream function if not a local player kart.
 # It skips adding points if gamemode is not Tournament/Mission
 
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
 .set GAMEMODE_GP, 0

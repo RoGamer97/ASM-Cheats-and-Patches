@@ -70,6 +70,7 @@
 # camera intro from not playing and other
 # bugs
  
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -138,12 +139,15 @@ mr r31, r5 # Original instruction
 # NTSC-J 8084F130
 # NTSC-K 8083DE84
 
-# Makes BackModel model the flag (or Balloon/Coin)
-# if coming from Battle pause instead of stopwatch
+# Makes BackModel use the correct model (flag
+# or balloons) if coming from Change Characters.
+# Normally it is the stopwatch because the game thinks
+# you're coming from Time Trials
 
 # Tricky, reads from an unitialized value to determine
-# if coming from pause or changing BackModel by
-# changing the mode option in the menu
+# if coming from pause/just loaded in or changing BackModel
+# by navigating the mode options in the menu
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

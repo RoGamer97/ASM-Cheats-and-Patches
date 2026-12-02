@@ -13,6 +13,7 @@
 # Does not affect Thunder Cloud and items
 # thrown by network players
 
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')

@@ -8,7 +8,9 @@
 # NTSC-K 8057A0C4
 
 # Ends Bullet Bill for a network player if they're driving a kart
-# and gets counted out of bounds
+# and gets counted out of bounds, just like how it ends for local
+# player or CPUs
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

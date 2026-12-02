@@ -118,7 +118,7 @@ mr r31, r3 # Original instruction
 
 
 # Store Bullet Bill Fast End Bool to Padding
-# NTSC-U 805B1D68  
+# NTSC-U 805B1D68
 # PAL 
 # NTSC-J 
 # NTSC-K 

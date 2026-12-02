@@ -7,6 +7,11 @@
 # NTSC-J 8082A10C
 # NTSC-K 80818E60
 
+# Makes an array of buttons for each controller, and 
+# calls function to destroy/damage objects if the
+# button combination is pressed
+
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -32,6 +37,7 @@
 .set BUTTONBIT_ZL_CLASSIC, 1 << 7 		 # 0x80
 .set BUTTONBIT_Z_GCN, 1 << 4 			 # 0x10
 .set BUTTONBIT_Y_GCN, 1 << 11 			 # 0x800
+
 
 bl buttonHold
 

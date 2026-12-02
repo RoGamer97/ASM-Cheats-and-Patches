@@ -12,6 +12,7 @@
 # Forces lose animation if character
 # is Koopa Troopa
 
+
 .set CHARACTER_KOOPA_TROOPA, 0xE
 .set CHARACTER_ANIMATION_LOSE, 0xA
 
@@ -36,6 +37,7 @@ mr r31, r4 # Original instruction
 
 # Prevents item throw animation if
 # character is Koopa Troopa
+
 
 .set CHARACTER_KOOPA_TROOPA, 0xE
 

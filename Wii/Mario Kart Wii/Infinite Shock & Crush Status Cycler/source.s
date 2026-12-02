@@ -7,7 +7,18 @@
 # NTSC-J 805940DC
 # NTSC-K 805827B4
 
-# EXPLANATION-TODO
+# Makes an array of buttons combinations fo each
+# controller, if pressing the combination, 
+# cycle through 3 different states:
+# Shocked, Squished Normal
+
+# Sets shock or crush timer to infinite, sets status bit
+# and calls function to change the kart scale when pressing
+# the combination
+
+# Cycling through modes clears the previous mode's timer to
+# end the previous state
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

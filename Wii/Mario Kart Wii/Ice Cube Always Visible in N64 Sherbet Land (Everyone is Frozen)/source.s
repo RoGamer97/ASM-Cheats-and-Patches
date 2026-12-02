@@ -9,7 +9,12 @@
 # NTSC-J 80694C4C
 # NTSC-K 80683988
 
-# EXPLANATION-TODO
+# Sets ice visible bool to true for local player
+# kart if in N64 Sherbet Land
+
+# Set another bool to false to fix a bug where
+# the ice color won't apply on the kart
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -60,7 +65,12 @@ end:
 # NTSC-J 80694C4C
 # NTSC-K 80683988
 
-# EXPLANATION-TODO
+# Sets ice visible bool to true if in 
+# N64 Sherbet Land
+
+# Set another bool to false to fix a bug where
+# the ice color won't apply on the kart
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -101,5 +111,4 @@ end:
 # PAL 80581F00
 # NTSC-J 80581880
 # NTSC-K 8056FF58
-
 # Replace 'bl 0x806AE4DC' (NTSC-U) with 'nop' to skip ice break function call

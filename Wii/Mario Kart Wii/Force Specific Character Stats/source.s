@@ -9,7 +9,10 @@
 # NTSC-J 80591AEC
 # NTSC-K 805801C4 
 
-# EXPLANATION-TODO
+# Makes an array of 3 different character stats
+# to use for each weight class, for every local
+# player, and override the loaded character ID
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -112,7 +115,10 @@ mulli r4, r31, 0x18C # Original instruction
 # NTSC-J 80591AEC
 # NTSC-K 805801C4 
 
-# EXPLANATION-TODO
+# Makes an array of 3 different character stats
+# to use for each weight class and override the
+# loaded character ID
+
 
 .set CHARACTER_MARIO, 0
 .set CHARACTER_BABY_PEACH, 1

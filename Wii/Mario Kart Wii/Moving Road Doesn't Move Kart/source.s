@@ -7,7 +7,11 @@
 # NTSC-J 805977B8
 # NTSC-K 80585E90
 
+# EXPLANATION-TODO
+
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 lwz r0, 8 (r3) # Original instruction
 
@@ -27,7 +31,11 @@ end:
 # NTSC-J 805974E8
 # NTSC-K 80585BC0
 
+# EXPLANATION-TODO
+
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 lwz r0, 8 (r4) # Original instruction
 

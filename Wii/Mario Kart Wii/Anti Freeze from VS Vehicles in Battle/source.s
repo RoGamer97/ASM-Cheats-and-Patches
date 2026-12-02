@@ -8,8 +8,9 @@
 
 # Skips original instruction if vehicle is not
 # Standard Kart/Bike S, M and L, to load VS
-# variant instead (r20 is set to VS variant
-# earlier in the function)
+# variant instead 
+# (r20 is set to VS variant earlier in the function)
+
 
 .set VEHICLE_STANDARD_KART_L, 2
 .set VEHICLE_STANDARD_BIKE_S, 0x12

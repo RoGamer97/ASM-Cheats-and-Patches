@@ -7,9 +7,10 @@
 # NTSC-J 805184F0
 # NTSC-K 80506B90
 
-# Replaces return from nullptr if MSPT is invalid (assert?) 
+# Replaces return for nullptr when MSPT is invalid (assert?) 
 # with start point address to make kart go to start point 
 # instead
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

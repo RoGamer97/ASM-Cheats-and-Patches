@@ -12,6 +12,7 @@
 # and also set a custom explosion tiemr for 
 # customization
 
+
 .set ITEMTYPE_BOB_OMB, 9
 
 .set TIME_UNTIL_EXPLOSION, 5 * 60 # 5 seconds

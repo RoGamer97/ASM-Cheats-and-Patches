@@ -9,7 +9,23 @@
 # NTSC-J 80797444
 # NTSC-K 80786198
 
-# EXPLANATION-TODO
+# Skips code if not local player kart, 
+# using a Wii Wheel or slot is spinning
+
+# Press D-Pad to cycle through items,
+# if using Classic Controller or
+# GameCube Controller, Y must be held too
+
+# Press the item use button to give the last cycled item, as long as it's
+# not the "No Item", no item is on slot and slot is not spinning
+
+# When cycling, increment/decrement the current item index and
+# store to padding, also clear the stock
+
+# Giving item (cycling or item use button):
+# Get the item from the array of items by index and set it to stock, if the item is
+# "No Item", don't set it
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -211,7 +227,20 @@ lhz r0, 0xC (r29)
 # NTSC-J 80797444
 # NTSC-K 80786198
 
-# EXPLANATION-TODO
+# Skips code if not local player kart, 
+# using a Wii Wheel or slot is spinning
+
+# Press D-Pad to cycle through items,
+# if using Classic Controller or
+# GameCube Controller, Y must be held too
+
+# When cycling, increment/decrement the current item index and
+# store to padding, also clear the stock
+
+# Giving item (Cycling or stock is empty):
+# Get the item from the array of items by index and set it to stock, if the item is
+# "No Item", don't set it
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

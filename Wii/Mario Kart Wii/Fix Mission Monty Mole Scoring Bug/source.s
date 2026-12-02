@@ -12,6 +12,7 @@
 # Star, Mega, or Bullet.
 # It skips adding points if gamemode is not Tournament/Mission
 
+
 .set GAMEMODE_GP, 0
 
 lwz r0, 0xB70 (r6) # Original instruction

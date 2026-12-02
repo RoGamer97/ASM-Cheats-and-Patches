@@ -9,7 +9,7 @@
 # NTSC-J 806D242C 
 # NTSC-K 806C1168
 
-# Skips some material stuff that is if material is nullptr
+# Skips some material stuff if material is nullptr
 
 li r25, -1 # Original instruction
 
@@ -32,7 +32,7 @@ end:
 # NTSC-J 806D3CDC  
 # NTSC-K 806C2A18
 
-# Skips more material stuff that is if material is nullptr
+# Skips more material stuff if material is nullptr
 
 lwz r0, 0xB0 (r27) # Original instruction
 

@@ -12,6 +12,7 @@
 # for every player type except CPUs,
 # to replace icon with Mii
 
+
 .set PLAYERTYPE_CPU, 1
 
 .set CHARACTER_MII_S_A_MALE, 0x18

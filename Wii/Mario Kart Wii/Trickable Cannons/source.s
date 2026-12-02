@@ -10,5 +10,6 @@
 # Sets the "can trick" bit together with
 # cannon bit to allow tricking on cannon enter
 
+
 ori r0, r0, 0x10 # Original instruction
 oris r0, r0, 0x4000 # Can trick flag

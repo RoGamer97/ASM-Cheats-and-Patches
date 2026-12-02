@@ -7,11 +7,13 @@
 # NTSC-J 805737B4
 # NTSC-K 80561E8C
 
-# Makes kart respawn on the previous respawn point if being counted out of bounds 
+# Makes kart respawn on the previous respawn point if it gets counted out of bounds 
 # when landing from a respawn (softlocked).
 # If the kart get softlocked on the first respawn point, it will flip to respawn at 127, 
 # which is invalid and will cause the game to crash on purpose, so that when using
-# "Invalid Respawn Anti Freeze", the kart respawns at the start point instead
+# "Invalid Respawn Anti Freeze", the kart respawns at the start point instead.
+# So making use of "Invalid Respawn Anti Freeze" is obligatory!
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -29,6 +31,7 @@
 
 .set KARTSTATUSBIT_LAKITU_HANG, 1 << 13 # 0x2000
 .set KARTSTATUSBIT_LAKITU_DROP, 1 << 14 # 0x4000
+
 
 lwz r4, 4 (r27)
 lwz r5, 0 (r4)

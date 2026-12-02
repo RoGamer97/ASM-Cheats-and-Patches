@@ -9,7 +9,9 @@
 
 # TODO-EXPLANATION
 
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 lwz r12, 0x14 (r3)
 lwz r3, 4 (r3) # Original instruction

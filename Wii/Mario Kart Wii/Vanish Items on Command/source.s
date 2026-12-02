@@ -7,7 +7,10 @@
 # NTSC-J 8079EF04
 # NTSC-K 8078DC58
 
-# TODO-EXPLANATION
+# Makes an array of button combinations for
+# each controller, if the combination is
+# pressed, vanish every item, except
+# Thunder Clouds
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used. E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
 

@@ -18,6 +18,7 @@
 # Since skybox is removed, void is visible, its color will
 # be changed in a later hook
 
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -106,6 +107,7 @@ end:
 # Force dark course/screen if night bool is true.
 # Same darkening thing as Lightning, but darker
 
+
 lfs f1, 0x24 (r3) # Original instruction
 
 lis r12, 0x8000
@@ -136,6 +138,7 @@ end:
 # Disables Lightning flash/darkening
 # if night bool is true
 
+
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
 cmpwi r12, 0
@@ -154,6 +157,7 @@ stwu sp, -0x30 (sp) # Original instruction
 # Sets the void color to dark blue
 # instead of black, because skybox
 # is removed, so void is visible
+
 
 .set COLOR_BLUE, 0x45
 
@@ -183,6 +187,7 @@ end:
 # Prevent setting the bit for water/lava spash,
 # since it removes the effect for some reason
 
+
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
 cmpwi r12, 0
@@ -210,6 +215,7 @@ sth r5, 4 (r3) # Original instruction
 
 # Will still be affected by forced shadow bit
 
+
 lfs f2, 0x28 (r3) # Original instruction
 
 lis r12, 0x8000
@@ -236,6 +242,7 @@ end:
 
 # Done because some objects don't match
 # the night atmosphere, like the sun
+
 
 .set OBJECT_SOUND_AUDIENCE, 0xD
 .set OBJECT_SUN, 0x6F  
@@ -271,8 +278,8 @@ end:
 .set OBJECT_MIIOBJD03, 0x2EA   
 .set OBJECT_MARE_A, 0x2EB
 .set OBJECT_MARE_B, 0x2EC            
-
 .set END_OF_LIST, 0xFFFF
+
 
 lhz r5, 0 (r3) # Original instruction
 

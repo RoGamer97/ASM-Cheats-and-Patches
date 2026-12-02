@@ -9,10 +9,11 @@
 # NTSC-J 80796FD0
 # NTSC-K 80785D24
 
-# Sets the item to stock for local player kart if stock is empty
+# Sets the desired item to stock for local player kart if stock is empty
 
 # If slot is spinning (which can happen if using the item right before collecting an item
 # box, clear the slot to end the spin and have the item
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -102,11 +103,13 @@ lhz r5, 0x2C (r28) # Original instruction
 # NTSC-J 80796FD0
 # NTSC-K 80785D24
 
-# Makes an array of items for each player, and sets it to stock if stock is empty.
+# Makes an array of items for each player, and sets it to that player's stock 
+# it's empty.
 # If setting the item to "ITEMSLOT_NONE", the code is skipped for that player
 
 # If slot is spinning (which can happen if using the item right before collecting an item
 # box, clear the slot to end the spin and have the item
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -154,7 +157,7 @@ mr r28, r3
 
 bl playerItemList
 
-# Modify items from the list for each player. None = Not affected by the code
+# Modify items from the list for each player. ITEMSLOT_NONE = Not affected by the code
 
 .byte ITEMSLOT_NONE # Player 1 (You offline)
 .byte ITEMSLOT_NONE # Player 2/CPU 1

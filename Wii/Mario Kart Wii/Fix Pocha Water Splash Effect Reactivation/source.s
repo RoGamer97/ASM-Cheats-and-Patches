@@ -11,6 +11,7 @@
 # bool after time delay to allow new splash
 # to happen
 
+
 .set SPLASH_DELAY_TIMER, 60
 
 lbz r31, 0x78 (r3)

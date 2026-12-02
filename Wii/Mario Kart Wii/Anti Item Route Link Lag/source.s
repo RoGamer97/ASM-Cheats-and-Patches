@@ -11,10 +11,11 @@
 # extremely high, causing the game to be at 1FPS, due to
 # bad item route links
 
-# Overrides some float timer that when negative, Vanishes
+# Overrides some float timer that when negative, vanishes
 # the item. Also set speed/velocity back to zero because
-# when the next item to use that ItemObj spawns, the speed
+# when the next item to use that object spawns, the speed
 # starts at the previous before being set at the right speed
+
 
 .set ITEMTYPE_RED_SHELL, 1
 .set ITEMTYPE_BLUE_SHELL, 5

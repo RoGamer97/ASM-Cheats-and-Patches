@@ -9,7 +9,9 @@
 
 # EXPLANATION-TODO
 
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 lwz r3, 4 (r3) # Original instruction
 
@@ -33,6 +35,7 @@ end:
 # NTSC-K 80576178
 
 # EXPLANATION-TODO
+
 
 lwz r3, 4 (r3) # Original instruction
 

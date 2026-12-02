@@ -8,7 +8,29 @@
 # NTSC-J 807EE628
 # NTSC-K 807DD37C
 
-# EXPLANATION-TODO
+# Finds new golden mushroom timer bar pane and
+# modifies it if found
+
+# Uses hardcoded values for initial and final
+# height (Y translation), and initial bar size
+
+# Skips code if slot is from network player
+# (using Show Item Roulette in Live View)
+
+# Makes pane invisible if stock item is not Golden Mushroom
+# and reset its position to initial height
+
+# If stock item is Golden, starts moving bar down, until it
+# hits its final height, and set pane visible.
+
+# Timer bar length is scaled based on the golden timer, to
+# so length matches the timer
+
+# Golden timer is 0 when not used yet, so to make bar full,
+# set its scale to 450.0 (Golden's initial timer)
+# Once Golden is used, use Golden timer as scale and convert
+# int to float, for the length
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

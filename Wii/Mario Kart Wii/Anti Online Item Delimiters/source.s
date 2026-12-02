@@ -8,7 +8,9 @@
 # NTSC-K 8077FD0C
 
 # Overrides the received dragged item ID with none if
-# the received item is illegal (used online item delimiters)
+# the received item is illegal/undraggable, to prevent
+# it from being activated on your end
+
 
 .set ITEMSLOT_MUSHROOM, 4
 .set ITEMSLOT_TRIPLE_MUSHROOM, 5

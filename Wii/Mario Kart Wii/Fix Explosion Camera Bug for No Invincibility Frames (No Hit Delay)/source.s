@@ -10,7 +10,8 @@
 # Calls function to clear explosion camera
 # on damage clear to avoid explosion camera
 # from stayingwhen getting hit by explosions 
-# multiple times with No Invincibility Frames/Hit Delay code 
+# multiple times with No Invincibility Frames/Hit Delay code
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 

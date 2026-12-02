@@ -9,7 +9,9 @@
 
 # EXPLANATION-TODO
 
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
 
 lwz r12, 0x14 (r4)
 andi. r12, r12, KARTFLAGS_LOCAL_PLAYER

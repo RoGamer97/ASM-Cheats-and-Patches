@@ -12,6 +12,7 @@
 
 # TODO-EXPLANATION
 
+
 lwz r6, 0x14 (r5)
 andi. r6, r6, 2
 bne end
@@ -29,6 +30,7 @@ end:
 # NTSC-K 80555A3C
 
 # TODO-EXPLANATION
+
 
 lwz r4, 0 (r21)
 lwz r4, 4 (r4)
@@ -49,6 +51,7 @@ end:
 
 # TODO-EXPLANATION
 
+
 lwz r4, 0 (r3)
 lwz r4, 4 (r4)
 lwz r4, 0x14 (r4)
@@ -62,6 +65,7 @@ beqctrl
 # NTSC-K 807B9AE4
 
 # TODO-EXPLANATION
+
 
 lwz r0, 8 (r4)
 
@@ -88,6 +92,7 @@ end:
 # NTSC-K 807D974C
 
 # TODO-EXPLANATION
+
 
 lwz r0, 8 (r3)
 

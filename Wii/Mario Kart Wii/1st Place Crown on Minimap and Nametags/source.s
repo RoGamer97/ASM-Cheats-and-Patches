@@ -13,10 +13,11 @@
 # If the pane doesn't exist, the code is skipped. Same if in Time Trials
 
 # Sets the minimap crown pane visible if kart is in 1st, invisible otherwise.
-# Copies the character icon opacity to crown to make it transparent for CPUs
+# Copies the character icon opacity to make it transparent for CPUs
 
 # Only visible in Battle if having at least 3 points, just like how it is in
 # Mario Kart 8 Deluxe
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -124,6 +125,7 @@ addi r11, sp, 0xB0 # Original instruction
 
 # Only visible in Battle if having at least 3 points, just like how it is in
 # Mario Kart 8 Deluxe
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

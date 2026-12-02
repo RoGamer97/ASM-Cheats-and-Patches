@@ -9,9 +9,11 @@
 # NTSC-K 80769010
 
 # Pokeys can't shake if already
-# shaking. Also check for dead
-# state to prevent shaking while 
+# shaking
+
+# Add check for dead state to prevent shaking while 
 # dying/dead, to avoid the bug
+
 
 .set SANBOSTATE_DEAD, 1
 .set SANBOSTATE_SHAKE, 3

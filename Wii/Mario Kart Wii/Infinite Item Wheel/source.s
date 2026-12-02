@@ -7,7 +7,25 @@
 # NTSC-J 80796FD4
 # NTSC-K 80785D28
 
-# EXPLANATION-TODO
+# Checks if desired controller is the same as being used,
+# and skips the code if not. Same if not local player kart
+
+# Makes an array of items, and another array of buttons
+# for these items
+
+# Iterate through lists and finds item if button combination
+# is pressed
+
+# Sets bool for "has ever pressed button" to true so that
+# you only have infinite items if pressing button at least
+# once
+
+# Don't set item to stock if already having that item or
+# slot is not empty
+
+# If slot is spinning (which can happen if using the item right before collecting an item
+# box, clear the slot to end the spin and have the item
+
 
 .set CONTROLLER_WII_WHEEL, 0
 .set CONTROLLER_NUNCHUK, 1
@@ -143,7 +161,7 @@ beq end
 # But if B and D-Pad Right comes first, and if only one D-Pad is pressed, it will not give the assigned item since B wasn't pressed, and will give it for D-Pad
 # Please look below how the code should be structured
 
-# If you don't want to assign all buttons/items, set them to NO_BUTTON/EMPTY
+# If you don't want to assign all buttons/items, set them to NO_BUTTON/ITEMSLOT_NONE
 
 bl buttonsItemsTable
 
@@ -159,7 +177,7 @@ buttonTable:
 .hword  BUTTON_X + BUTTON_DPAD_DOWN        # Triple Banana
 .hword  BUTTON_X + BUTTON_DPAD_LEFT         # Triple Red Shell
 .hword  BUTTON_X + BUTTON_DPAD_RIGHT        # Triple Green Shell
-.hword  BUTTON_X + BUTTON_Y + BUTTON_Z             # Empty (Clear item slot, can get items from item box)
+.hword  BUTTON_X + BUTTON_Y + BUTTON_Z             # None (Clear item slot, can get items from item box)
 .hword  BUTTON_X                         # Star
 .hword  BUTTON_Z                         # Triple Mushroom
 .hword  BUTTON_DPAD_DOWN             # Bob-omb
