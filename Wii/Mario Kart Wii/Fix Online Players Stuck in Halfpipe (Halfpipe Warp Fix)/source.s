@@ -6,6 +6,13 @@
 # NTSC-J 8058B8D8
 # NTSC-K 80579FB0
 
+# Clears halfpipe for network players if
+# in a half pipe while out of bounds timer
+# (clientsided, caused by lag) is past enough
+# time to respawn 
+# (Kart fell out of bounds on your end while in 
+# a halfpipe)
+
 .set OOB_TIMER_FOR_CLEAR, 86
 
 lwz r11, 8 (r4) # Replicate original instruction (but r11 instead of r4)

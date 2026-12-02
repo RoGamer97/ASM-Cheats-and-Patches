@@ -7,6 +7,12 @@
 # NTSC-J 8079EE04
 # NTSC-K 8078DB58
 
+# Sets the "Small Item" bit when throwing
+# or dropping item while shocked
+
+# Does not affect Thunder Cloud and items
+# thrown by network players
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')

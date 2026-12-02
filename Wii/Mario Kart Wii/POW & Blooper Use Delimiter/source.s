@@ -18,6 +18,14 @@
 # NTSC-J 80798B14
 # NTSC-K 80787868
 
+# Create an array for storing every POW and Blooper instance
+# created. 
+# Amount of instances created will be the amount of that item's limit.
+
+# Loop through the createInstance function, r29 (new array address) and 
+# r30 (loop index) are stored in stack by default, and will be used in 
+# another hook inside of the called function
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -113,6 +121,9 @@ blt loopGesso
 # NTSC-J 807B12B8
 # NTSC-K 807A000C
 
+# Load array address and loop index and save the
+# created instance to the array by index * 4
+
 lwz r3, 0x14 (sp)
 lwz r4, 0x18 (sp)
 mulli r4, r4, 4
@@ -125,6 +136,9 @@ stwx r31, r3, r4
 # PAL 807A8F80
 # NTSC-J 807A85EC
 # NTSC-K 80797340
+
+# Load array address and loop index and save the
+# created instance to the array by index * 4
 
 lwz r3, 0x14 (sp)
 lwz r4, 0x18 (sp)
@@ -147,6 +161,14 @@ stwx r31, r3, r4
 # PAL 8079982C
 # NTSC-J 80798E98
 # NTSC-K 80787BEC
+
+# Initialize various POW and Blooper managers,
+# similar to the first hook, by the amount of 
+# the item's limit
+
+# Also like the first hook, the loop index will
+# be used in another hook inside of the function
+# called
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -211,6 +233,10 @@ blt loopGesso
 # NTSC-J 807B1334
 # NTSC-K 807A0088
 
+# Load instance from array by index
+# (r28 is left untouched from init
+# calls)
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -238,6 +264,10 @@ lwzx r27, r27, r28
 # NTSC-J 807A8668
 # NTSC-K 807973BC
 
+# Load instance from array by index
+# (r28 is left untouched from init
+# calls)
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -264,6 +294,11 @@ lwzx r27, r27, r28
 # PAL 807B1B4C
 # NTSC-J 807B11B8
 # NTSC-K 8079FF0C
+
+# Load instance from array by index for using the item, and increment 
+# the index of the next instance to use
+
+# Reset index if going past the item's limit
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -307,6 +342,13 @@ stwx r4, r5, r12
 # PAL 80796DB8
 # NTSC-J 80796424
 # NTSC-K 80785178
+
+# Load instance from array by index for using the item, and increment 
+# the index of the next instance to use
+
+# Reset index if going past the item's limit
+
+# For POWs received by online/network players
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -360,6 +402,11 @@ clrlwi r4, r0, 24
 # NTSC-J 807A783C
 # NTSC-K 80796590
 
+# Load instance from array by index for using the item, and increment 
+# the index of the next instance to use
+
+# Reset index if going past the item's limit
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -401,6 +448,13 @@ stwx r22, r28, r12
 # PAL 80796D88
 # NTSC-J 807963F4
 # NTSC-K 80785148
+
+# Load instance from array by index for using the item, and increment 
+# the index of the next instance to use
+
+# Reset index if going past the item's limit
+
+# For Bloopers received by online/network players
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -480,6 +534,8 @@ clrlwi r4, r0, 24
 # NTSC-J 80798EF4
 # NTSC-K 80787C48
 
+# Call calc/update for every POW/Blooper instance in the array
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -554,11 +610,13 @@ blt loopGesso
 
 
 
-# Vanish every POW on Battle end
+# Cancel every POW on Battle end
 # NTSC-U 8078DB0C
 # PAL 80796B18
 # NTSC-J 80796184
 # NTSC-K 80784ED8
+
+# Cancel every POW when going to MSPT/after Battle finish
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -600,11 +658,13 @@ cmpw r31, r12
 blt loop
 
 
-# Vanish every Blooper on Battle end
+# Cancel every Blooper on Battle end
 # NTSC-U 8078DAFC
 # PAL 80796B08
 # NTSC-J 80796174
 # NTSC-K 80784EC8
+
+# Cancel every Blooper when going to MSPT/after Battle finish
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

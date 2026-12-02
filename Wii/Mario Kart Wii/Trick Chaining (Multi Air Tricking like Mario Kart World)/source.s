@@ -30,6 +30,8 @@
 # NTSC-J 80575514
 # NTSC-K 80563BEC
 
+# TODO-EXPLANATION
+
 lwz r5, 0x1C (r4) # Original instruction
 
 lwz r11, 4(r3)

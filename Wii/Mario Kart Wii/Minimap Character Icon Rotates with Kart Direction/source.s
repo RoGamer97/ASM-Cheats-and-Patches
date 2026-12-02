@@ -18,6 +18,8 @@
 # NTSC-J 807EAD48
 # NTSC-K 807D9A9C
 
+# EXPLANATION-TODO
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 .if (region == 'e' || region == 'E')
         .set sInstance__8Racedata, 0x809B8F68
@@ -70,6 +72,8 @@ end:
 # PAL 807EB8BC
 # NTSC-J 807EAF28
 # NTSC-K 807D9C7C
+
+# EXPLANATION-TODO
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

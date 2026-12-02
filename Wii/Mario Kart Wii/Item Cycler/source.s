@@ -9,6 +9,8 @@
 # NTSC-J 80797444
 # NTSC-K 80786198
 
+# EXPLANATION-TODO
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
@@ -208,6 +210,8 @@ lhz r0, 0xC (r29)
 # PAL 80797DD8
 # NTSC-J 80797444
 # NTSC-K 80786198
+
+# EXPLANATION-TODO
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

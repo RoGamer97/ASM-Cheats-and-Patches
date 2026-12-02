@@ -1,11 +1,13 @@
 ## Damage Objects on Command
 
-Damage/Destroy objects by pressing buttons.
+Damage/destroy objects when a specific button combination is pressed simultaneously.
 
-Wii Wheel: B and Minus
-Nunchuk: B and D-Pad Down
-Classic Controller: ZL and Y
-GameCube Controller: Y and Z
+Buttons to press for each controller:
+
+* Wii Wheel: B and Minus
+* Nunchuk: B and D-Pad Down
+* Classic Controller: ZL and Y
+* GameCube Controller: Y and Z
 
 <details>
 <summary>NTSC-U</summary>

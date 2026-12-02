@@ -7,6 +7,8 @@
 # NTSC-J 805547CC
 # NTSC-K 80542EA4
 
+# TODO-EXPLANATION
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')

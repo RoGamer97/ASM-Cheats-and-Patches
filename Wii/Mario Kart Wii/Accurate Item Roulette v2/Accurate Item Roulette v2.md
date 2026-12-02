@@ -1,6 +1,6 @@
 ## Accurate Item Roulette v2
 
-The roulette will only show items you can actually get.
+The spinning roulette will only show items you can actually get.
 
 <details>
 <summary>NTSC-U</summary>

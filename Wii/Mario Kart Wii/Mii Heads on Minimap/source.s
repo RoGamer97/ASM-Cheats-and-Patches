@@ -7,6 +7,11 @@
 # NTSC-J 807EA7CC
 # NTSC-K 807D9520
 
+# Overrides the loaded character ID on
+# minimap icon setup function with Mii
+# for every player type except CPUs,
+# to replace icon with Mii
+
 .set PLAYERTYPE_CPU, 1
 
 .set CHARACTER_MII_S_A_MALE, 0x18

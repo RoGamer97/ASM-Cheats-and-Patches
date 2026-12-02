@@ -25,6 +25,8 @@ b +0x34 -> skip DC and TT ghost checks
 # NTSC-J 807EAD4C
 # NTSC-K 807D9AA0
 
+# EXPLANATION-TODO
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')

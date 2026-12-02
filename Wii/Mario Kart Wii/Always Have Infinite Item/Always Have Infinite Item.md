@@ -1,6 +1,6 @@
 ## Always Have Infinite Item
 
-Allows choosing an item to always have (infinite).
+Allows choosing an item to always have, infinite.
 
 There are two versions of the code:
 

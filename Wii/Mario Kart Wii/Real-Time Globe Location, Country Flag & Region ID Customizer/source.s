@@ -45,6 +45,8 @@
 # 0x9370054D = Flag change button timer (Held frames)
 # 0x9370054E = Action 
 
+# EXPLANATION-TODO
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
    
 .if (region == 'e' || region == 'E')

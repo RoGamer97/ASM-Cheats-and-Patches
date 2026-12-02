@@ -9,6 +9,8 @@
 # NTSC-J 80591AEC
 # NTSC-K 805801C4 
 
+# EXPLANATION-TODO
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -88,9 +90,9 @@ overrideStats:
 
 bl characterTable
 
-.byte CHARACTER_MARIO
-.byte CHARACTER_MARIO
-.byte CHARACTER_MARIO
+.byte CHARACTER_MARIO # Small
+.byte CHARACTER_MARIO # Medium
+.byte CHARACTER_MARIO # Large
 .balign 4
 
 characterTable:
@@ -109,6 +111,8 @@ mulli r4, r31, 0x18C # Original instruction
 # PAL 8059216C
 # NTSC-J 80591AEC
 # NTSC-K 805801C4 
+
+# EXPLANATION-TODO
 
 .set CHARACTER_MARIO, 0
 .set CHARACTER_BABY_PEACH, 1

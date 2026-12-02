@@ -7,6 +7,9 @@
 # NTSC-J 805817C0 and 80581A30
 # NTSC-K 8056FE98 and 80570108
 
+# Set boost bit for sent kart bits
+# on respawn boost
+
 lwz r4, 0 (r3)
 lwz r4, 0x3C (r4)
 cmpwi r4, 0

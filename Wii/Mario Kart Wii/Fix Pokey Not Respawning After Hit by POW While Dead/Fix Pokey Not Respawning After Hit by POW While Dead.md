@@ -8,8 +8,6 @@ There's a bug in the game where if a dead/dying Pokey gets hit by a POW, it will
 
 The game has a check that prevents Pokeys from shaking if they're already shaking. This code fixes this bug by also checking if they're dead, so they can't shake while dead.
 
-Video of the bug: https://www.youtube.com/shorts/y1RfdScQFME
-
 <details>
 <summary>NTSC-U</summary>
 

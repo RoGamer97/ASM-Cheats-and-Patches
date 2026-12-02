@@ -1,6 +1,6 @@
 ## Allow Pausing Before Race Start
 
-Game can be paused before race starts.
+Allows pausing the game before the race starts.
 
 <details>
 <summary>NTSC-U</summary>

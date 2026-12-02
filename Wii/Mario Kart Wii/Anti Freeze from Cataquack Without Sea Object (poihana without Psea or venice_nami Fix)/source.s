@@ -6,6 +6,9 @@
 # NTSC-J 8082AA4C
 # NTSC-K 808197A0 
 
+# Sets step volume to zero, and skips original instruction (load volume) if nullptr
+# (to avoid crashing, and uses zero volume)
+
 
 fsubs f0, f0, f0
 

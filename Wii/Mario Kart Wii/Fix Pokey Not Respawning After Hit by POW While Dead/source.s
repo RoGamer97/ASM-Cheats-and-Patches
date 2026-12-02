@@ -8,12 +8,18 @@
 # NTSC-J 8077A2BC
 # NTSC-K 80769010
 
+# Pokeys can't shake if already
+# shaking. Also check for dead
+# state to prevent shaking while 
+# dying/dead, to avoid the bug
+
 .set SANBOSTATE_DEAD, 1
 .set SANBOSTATE_SHAKE, 3
 
+
 cmpwi r0, SANBOSTATE_DEAD
-beq skipOriginal
+beq skip
 
 cmpwi r0, SANBOSTATE_SHAKE # Original instruction
 
-skipOriginal:
+skip:

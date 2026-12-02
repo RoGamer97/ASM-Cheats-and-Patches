@@ -9,6 +9,9 @@
 # NTSC-J 807CB6A4
 # NTSC-K 807BA3F8
 
+# Forces lose animation if character
+# is Koopa Troopa
+
 .set CHARACTER_KOOPA_TROOPA, 0xE
 .set CHARACTER_ANIMATION_LOSE, 0xA
 
@@ -30,6 +33,9 @@ mr r31, r4 # Original instruction
 # PAL 807D2810
 # NTSC-J 807D1E7C
 # NTSC-K 807C0BD0
+
+# Prevents item throw animation if
+# character is Koopa Troopa
 
 .set CHARACTER_KOOPA_TROOPA, 0xE
 

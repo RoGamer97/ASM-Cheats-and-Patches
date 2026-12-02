@@ -8,6 +8,8 @@
 # NTSC-J 8058CA04
 # NTSC-K 8057B0DC
 
+# TODO-EXPLANATION
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used. 
 # E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
 
@@ -45,6 +47,8 @@ end:
 # PAL 8058A6CC
 # NTSC-J 8058A04C
 # NTSC-K 80578724
+
+# TODO-EXPLANATION
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 

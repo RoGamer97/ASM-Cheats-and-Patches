@@ -84,7 +84,7 @@ end:
 # NTSC-J 8065D600
 # NTSC-K 8064C2AC
 
-# TODO - EXPLANATIVE MENTION ABOUT REPLACEMENT ITEM (NUM AND REQUEST FAIL)
+# EXPLANATION-TODO EXPLANATIVE MENTION ABOUT REPLACEMENT ITEM (NUM AND REQUEST FAIL)
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 

@@ -7,6 +7,10 @@
 # NTSC-J 805182E4
 # NTSC-K 80506984
 
+# Replaces return from nullptr if respawn point is invalid (assert?) 
+# with start point address to make kart respawn at start point 
+# instead
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE

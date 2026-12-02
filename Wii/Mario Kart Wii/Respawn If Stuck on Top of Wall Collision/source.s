@@ -25,6 +25,10 @@
     .err
 .endif
 
+# EXPLANATION-TODO
+
+.set STUCK_TIMER_UNTIL_RESPAWN, 4 * 60 # 4 seconds
+
 lfs f1, 4 (r3) # Original instruction
 
 lwz r3, 4 (r31)
@@ -47,7 +51,7 @@ fcmpo cr0, f2, f3
 bge resetTimer
 
 addi r5, r5, 1
-cmpwi r5, 0xF0
+cmpwi r5, STUCK_TIMER_UNTIL_RESPAWN
 blt storeTimer
 
 lfs f1, addr_valueNegative@l (r4)

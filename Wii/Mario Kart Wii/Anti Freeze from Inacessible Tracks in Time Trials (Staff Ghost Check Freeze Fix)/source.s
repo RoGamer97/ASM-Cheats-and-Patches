@@ -6,6 +6,10 @@
 # NTSC-J 8054FE68
 # NTSC-K 8053E540
 
+# Loads 0 for whatever that value is, and skips original instruction
+# if nullptr (to avoid crashing)
+
+
 li r0, 0
 
 cmpwi r3, 0

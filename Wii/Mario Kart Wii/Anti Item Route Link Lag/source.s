@@ -7,6 +7,15 @@
 # NTSC-J 805737B4
 # NTSC-K 80561E8C
 
+# Vanishes red shells and blue shells if their speed/velocity is
+# extremely high, causing the game to be at 1FPS, due to
+# bad item route links
+
+# Overrides some float timer that when negative, Vanishes
+# the item. Also set speed/velocity back to zero because
+# when the next item to use that ItemObj spawns, the speed
+# starts at the previous before being set at the right speed
+
 .set ITEMTYPE_RED_SHELL, 1
 .set ITEMTYPE_BLUE_SHELL, 5
 

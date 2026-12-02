@@ -8,6 +8,10 @@
 # NTSC-J 8058522C
 # NTSC-K 80573904
 
+# Returns at Bullet activation function if
+# no item routes are present, instead of starting
+# the function and activating the Bullet
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
@@ -38,6 +42,10 @@ stwu sp, -0x10 (sp) # Original instruction
 # PAL 807A9B24
 # NTSC-J 807A9190
 # NTSC-K 80797EE4
+
+# Replaces the "fake" item that is set to the slot when
+# using a Bullet to "ITEMSLOT_NONE" if no item routes
+# are present
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 

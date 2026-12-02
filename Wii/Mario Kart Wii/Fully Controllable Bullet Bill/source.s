@@ -1,18 +1,13 @@
 # Game: Mario Kart Wii
-# Code: 
-
-# Note:
-# Mario Kart Wii has no official symbols.
-# Names for functions, global addresses, constants, and other game elements
-# are either defined by me (often inspired by official naming in other
-# Mario Kart games) or based on names used by other members of the community.
+# Code: Fully Controllable Bullet Bill
+# NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 # NTSC-U 807889B4
 # PAL 
 # NTSC-J 
 # NTSC-K 
 
-
+# EXPLANATION-TODO
 
 .set region, 'E' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 

@@ -9,6 +9,8 @@
 # NTSC-J 806D242C 
 # NTSC-K 806C1168
 
+# Skips some material stuff that is if material is nullptr
+
 li r25, -1 # Original instruction
 
 lwz r22, 0xC8 (r31)
@@ -30,6 +32,8 @@ end:
 # NTSC-J 806D3CDC  
 # NTSC-K 806C2A18
 
+# Skips more material stuff that is if material is nullptr
+
 lwz r0, 0xB0 (r27) # Original instruction
 
 lwz r3, 0xC8 (r27)
@@ -46,4 +50,4 @@ end:
 # PAL 8078E264
 # NTSC-J 8078D8D0
 # NTSC-K 8077C624
-# Replace 'b 0x8078527C' (NTSC-U address for example) with 'nop' to avoid skipping over some material allocation
+# Replace 'b 0x24' with 'nop' to avoid skipping over some material allocation

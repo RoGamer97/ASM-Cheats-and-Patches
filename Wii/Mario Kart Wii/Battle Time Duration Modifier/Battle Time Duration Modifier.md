@@ -2,8 +2,6 @@
 
 Changes the duration time for Balloon Battle and Coin Runners, separately.
 
-This is Bucko9812' request (https://mariokartwii.com/showthread.php?tid=2409)
-
 <details>
 <summary>NTSC-U</summary>
 

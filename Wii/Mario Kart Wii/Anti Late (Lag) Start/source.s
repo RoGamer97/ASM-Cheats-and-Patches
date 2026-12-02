@@ -7,6 +7,13 @@
 # NTSC-J 80532DB0
 # NTSC-K 80521488
 
+# Makes the countdown start online even if the start camera is panning,
+# by overriding the bool that determines if the countdown can start.
+
+# This function only executes when the "READY" event has been sent by
+# everyone, which means everyone has loaded in and the countdown can 
+# begin
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -26,7 +33,6 @@
 .set GAMEMODE_PUBLIC_BATTLE, 9
 .set GAMEMODE_PRIVATE_BATTLE, 0xA
 
-# This code only executes when everyone has sent the "READY" event
 
 lwz r12, sInstance__8Racedata@l (r30)
 lwz r12, 0xB70 (r12)

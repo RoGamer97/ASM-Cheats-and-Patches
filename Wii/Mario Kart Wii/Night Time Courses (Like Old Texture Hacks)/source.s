@@ -9,6 +9,15 @@
 # NTSC-J 8078D930
 # NTSC-K 8077C684
 
+# If model being loaded is skybox model (vrcorn_model),
+# iterate through array of unaffected courses and check
+# if current course is in the list, if it isn't, 
+# override skybox model scale with 0.0 to remove it and
+# store night bool to free address in memory
+
+# Since skybox is removed, void is visible, its color will
+# be changed in a later hook
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -94,6 +103,9 @@ end:
 # NTSC-J 8054F154
 # NTSC-K 8053D82C
 
+# Force dark course/screen if night bool is true.
+# Same darkening thing as Lightning, but darker
+
 lfs f1, 0x24 (r3) # Original instruction
 
 lis r12, 0x8000
@@ -115,11 +127,14 @@ end:
 
 
 
-# Disable shock flash/darknening
+# Disable Lightning flash/darknening
 # NTSC-U 80549C74
 # PAL 8054F1B0
 # NTSC-J 8054EB30
 # NTSC-K 8053D208
+
+# Disables Lightning flash/darkening
+# if night bool is true
 
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
@@ -135,6 +150,10 @@ stwu sp, -0x30 (sp) # Original instruction
 # PAL 80240F30
 # NTSC-J 80240E50
 # NTSC-K 802412A4
+
+# Sets the void color to dark blue
+# instead of black, because skybox
+# is removed, so void is visible
 
 .set COLOR_BLUE, 0x45
 
@@ -158,6 +177,12 @@ end:
 # NTSC-J 807BD144
 # NTSC-K 807ABE98
 
+# Sets shadow KCL bit if night bool is true,
+# for darker driver and kart
+
+# Prevent setting the bit for water/lava spash,
+# since it removes the effect for some reason
+
 lis r12, 0x8000
 lbz r12, 0x1630 (r12)
 cmpwi r12, 0
@@ -179,6 +204,11 @@ sth r5, 4 (r3) # Original instruction
 # NTSC-J 805606C0
 # NTSC-K 8054ED98
 
+# Prevents course shadow KCL from changing
+# driver and kart, to always have the same
+# shadow, if night bool is true
+
+# Will still be affected by forced shadow bit
 
 lfs f2, 0x28 (r3) # Original instruction
 
@@ -199,6 +229,13 @@ end:
 # PAL 80826F94
 # NTSC-J 80826600
 # NTSC-K 80815354
+
+# Replace specific objects with unused
+# BlackHole object (Nothing) if night
+# bool is true
+
+# Done because some objects don't match
+# the night atmosphere, like the sun
 
 .set OBJECT_SOUND_AUDIENCE, 0xD
 .set OBJECT_SUN, 0x6F  

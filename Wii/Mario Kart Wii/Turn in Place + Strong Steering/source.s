@@ -6,6 +6,8 @@
 # NTSC-J 8057C11C 
 # NTSC-K 8056A7F4
 
+# TODO-EXPLANATION
+
 lwz r8, 8 (r4)
 
 lwz r0, 0x14 (r4)

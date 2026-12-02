@@ -1,10 +1,8 @@
-## Pocha Water Splash Effect Reactivation Fix
+## Fix Pocha Water Splash Effect Reactivation
 
 Fixes an issue where when the "pocha" water splash effect happens (falling on water boundary or triggering water splash effect collision on custom tracks), the effect does not happen again until you respawn. It is noticeable on Custom Tracks such as Aquadrom Stage, where entering the swimming pool will trigger the water splash effect, but reentering the pool again will not trigger the effect anymore.
 
 This code simply makes it so if the effect is active, it is cleared after one second (so it doesn't spam it while touching the collision)
-
-This is PlayersPurity request: https://mariokartwii.com/showthread.php?tid=2503&highlight=pocha
 
 
 <details>

@@ -7,6 +7,9 @@
 # NTSC-J 807CC948
 # NTSC-K 807BB69C
 
+# Forces the 1st place win animation
+# if kart is in a Star
+
 .set CHARACTER_ANIMATION_WIN_1ST, 8
 
 

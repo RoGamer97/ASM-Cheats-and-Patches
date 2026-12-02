@@ -9,6 +9,9 @@
 # NTSC-J 8051FC08
 # NTSC-K 8050E2AC
 
+# Forces the A button bit to be set if in race, race has started and
+# B is not being held
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e')
@@ -54,6 +57,10 @@ end:
 # PAL 8051F5E0
 # NTSC-J 8051EF60
 # NTSC-K 8050D604
+
+# Forces the A button bit to be set if in race, race has started,
+# game is not paused (Classic has bug where A won't work) and
+# B is not being held
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 

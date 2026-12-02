@@ -10,6 +10,8 @@
 # NTSC-J 805672E0
 # NTSC-K 805559B8
 
+# TODO-EXPLANATION
+
 lwz r6, 0x14 (r5)
 andi. r6, r6, 2
 bne end
@@ -25,6 +27,8 @@ end:
 # PAL 805679E4
 # NTSC-J 80567364
 # NTSC-K 80555A3C
+
+# TODO-EXPLANATION
 
 lwz r4, 0 (r21)
 lwz r4, 4 (r4)
@@ -43,6 +47,8 @@ end:
 # NTSC-J 8056731C
 # NTSC-K 805559F4
 
+# TODO-EXPLANATION
+
 lwz r4, 0 (r3)
 lwz r4, 4 (r4)
 lwz r4, 0x14 (r4)
@@ -54,6 +60,8 @@ beqctrl
 # PAL 807CB724
 # NTSC-J 807CAD90
 # NTSC-K 807B9AE4
+
+# TODO-EXPLANATION
 
 lwz r0, 8 (r4)
 
@@ -78,6 +86,8 @@ end:
 # PAL 807EB38C
 # NTSC-J 807EA9F8
 # NTSC-K 807D974C
+
+# TODO-EXPLANATION
 
 lwz r0, 8 (r3)
 

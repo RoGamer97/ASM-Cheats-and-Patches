@@ -7,6 +7,9 @@
 # NTSC-J 80566E38
 # NTSC-K 80555510
 
+# Sets exhaust boost particle maximum timer to 0
+# when damage is cleared, to clear the effect
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -21,7 +24,6 @@
         .err
 .endif
 
-# This code only executes on damage clear
 
 lis r3, ptr_effectData@ha
 lwz r3, ptr_effectData@l (r3)

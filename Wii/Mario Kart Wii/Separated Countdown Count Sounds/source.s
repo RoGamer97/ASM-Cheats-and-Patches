@@ -7,20 +7,29 @@
 # NTSC-J 80856E4C
 # NTSC-K 80845BA0
 
+# Loads different sounds
+# for each countdown count
+
+# POW SFX used for example
+
 .set SOUND_POW_1, 0x11D
 .set SOUND_POW_2, 0x11E
 .set SOUND_POW_3, 0x11F
 
+.set COUNT_1, SOUND_POW_3
+.set COUNT_2, SOUND_POW_2
+.set COUNT_3, SOUND_POW_1
+
 # Using POW SFX for source example
 
-li r4, SOUND_POW_1 # 3
+li r4, COUNT_3
 
 cmpwi r6, 1
 blt end
 
-li r4, SOUND_POW_2 # 2
+li r4, COUNT_2
 beq end
 
-li r4, SOUND_POW_3 # 1
+li r4, COUNT_1
 
 end:

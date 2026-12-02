@@ -7,6 +7,8 @@
 # NTSC-J 80587AA0 
 # NTSC-K 80576178
 
+# EXPLANATION-TODO
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
 lwz r3, 4 (r3) # Original instruction
@@ -29,6 +31,8 @@ end:
 # PAL 80588120
 # NTSC-J 80587AA0 
 # NTSC-K 80576178
+
+# EXPLANATION-TODO
 
 lwz r3, 4 (r3) # Original instruction
 

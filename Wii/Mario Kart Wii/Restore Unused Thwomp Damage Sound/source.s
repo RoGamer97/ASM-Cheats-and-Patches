@@ -7,6 +7,11 @@
 # NTSC-J 8075F72C
 # NTSC-K 8074E480
 
+# Calls function to play
+# sound effect, to play the
+# unused Thwomp damage
+# SFX when damaging a Thwomp
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')

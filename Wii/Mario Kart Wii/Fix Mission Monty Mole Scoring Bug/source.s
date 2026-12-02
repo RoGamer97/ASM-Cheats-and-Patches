@@ -7,11 +7,12 @@
 # NTSC-J 806B9860
 # NTSC-K 806A859C
 
-# Overrides the loaded gamemode with GP in Monty Mole damage function
-# if kart is not in Star, Mega, or Bullet.
+# Overrides the loaded gamemode with GP in 
+# Monty Mole damage function if kart is not in 
+# Star, Mega, or Bullet.
 # It skips adding points if gamemode is not Tournament/Mission
 
-.set RACERULE_GP, 0
+.set GAMEMODE_GP, 0
 
 lwz r0, 0xB70 (r6) # Original instruction
 
@@ -27,6 +28,6 @@ ori r11, r11, 0x8000 # Mega
 and. r12, r12, r11
 bne end
 
-li r0, RACERULE_GP
+li r0, GAMEMODE_GP
 
 end:

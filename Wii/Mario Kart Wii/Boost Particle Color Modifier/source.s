@@ -6,6 +6,8 @@
 # NTSC-J 800323D4
 # NTSC-K 80032514
 
+# Replaces boost particle color
+
 # Modify RGB values for the color you want. Hex is supported - Set to white as placeholder
 .set RED_COLOR, 255
 .set GREEN_COLOR, 255

@@ -6,7 +6,11 @@
 # NTSC-U 8078EC38
 # PAL 80797C44
 # NTSC-J 807972B0
-# NTSC-K 807860043
+# NTSC-K 80786004
+
+# Make an array of items that should not be usable
+# in Bullet, loop through it and prevent using item
+# if stock item is in the array
 
 .set ITEMSLOT_GREEN_SHELL, 0
 .set ITEMSLOT_RED_SHELL, 1
@@ -28,6 +32,7 @@
 .set ITEMSLOT_TRIPLE_RED_SHELL, 0x11
 .set ITEMSLOT_TRIPLE_BANANA, 0x12
 .set ITEMSLOT_NONE, 0x14
+.set END_OF_LIST, 0xFF
 
 lis r3, 0x20C # Original instruction
 
@@ -43,7 +48,7 @@ bl itemList
 .byte ITEMSLOT_BLOOPER
 .byte ITEMSLOT_POW_BLOCK
 .byte ITEMSLOT_BULLET_BILL
-.byte 0xFF # End of list
+.byte END_OF_LIST
 
 itemList:
 mflr r11
@@ -51,7 +56,7 @@ mflr r11
 loop:
 lwz r4, 0x8C (r29)
 lbz r12, 0 (r11)
-cmpwi r12, 0xFF
+cmpwi r12, END_OF_LIST
 beq end
 
 cmpw r4, r12

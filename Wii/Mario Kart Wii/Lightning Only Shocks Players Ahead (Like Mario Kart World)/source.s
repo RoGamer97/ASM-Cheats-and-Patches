@@ -7,6 +7,10 @@
 # NTSC-J 807B72C4
 # NTSC-K 807A6018
 
+# Replicate POW player target logic for Lightning to
+# only shock players ahead of user.
+# Skip code if in Battle
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') # RMCE
@@ -29,7 +33,7 @@
 .set GAMEMODE_PUBLIC_BATTLE, 9
 
 lwz r12, sInstance__8Racedata@l (r31)
-lwz r12, 0xB70(r12)
+lwz r12, 0xB70 (r12)
 cmpwi r12, GAMEMODE_BATTLE
 beq endOriginal
 
