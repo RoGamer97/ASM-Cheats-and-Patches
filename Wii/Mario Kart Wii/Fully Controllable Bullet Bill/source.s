@@ -25,6 +25,9 @@
 
 .set ITEMSLOT_BULLET_BILL, 0xF
 
+.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
+
+
 cmpwi r31, ITEMSLOT_BULLET_BILL
 bne end
 
@@ -32,7 +35,7 @@ lwz r3, 0xC (r27)
 lwz r3, 0 (r3)
 lwz r4, 4 (r3)
 lwz r4, 0xC (r4)
-andis. r4, r4, 0x800
+andis. r4, r4, KARTSTATUSBIT_UPPERHALF_BULLET
 beq end
 
 lwz r3, 0x28 (r3)

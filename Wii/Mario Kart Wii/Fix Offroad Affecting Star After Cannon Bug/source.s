@@ -14,6 +14,10 @@
 # affected by offroad
 
 
-andi. r11, r0, 0x80 # Offroad immunity
-andis. r12, r0, 0x8000 # Star
+.set KARTSTATUSBIT_OFFROAD_IMMUNITY, 1 << 7 # 0x80
+.set KARTSTATUSBIT_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+
+
+andi. r11, r0, KARTSTATUSBIT_OFFROAD_IMMUNITY
+andis. r12, r0, KARTSTATUSBIT_UPPERHALF_STAR
 or. r0, r11, r12

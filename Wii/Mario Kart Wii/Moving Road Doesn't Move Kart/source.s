@@ -12,6 +12,8 @@
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
+.set KARTSTATUSBIT_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+
 
 lwz r0, 8 (r3) # Original instruction
 
@@ -19,7 +21,7 @@ lwz r3, 0x14 (r3)
 andi. r3, r3, KARTFLAGS_LOCAL_PLAYER
 beq end
 
-lis r0, 0x8000 # Star flag
+lis r0, KARTSTATUSBIT_UPPERHALF_STAR
 
 end:
 
@@ -36,6 +38,8 @@ end:
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
+.set KARTSTATUSBIT_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+
 
 lwz r0, 8 (r4) # Original instruction
 
@@ -43,6 +47,6 @@ lwz r3, 0x14 (r4)
 andi. r3, r3, KARTFLAGS_LOCAL_PLAYER
 beq end
 
-lis r0, 0x8000 # Star flag
+lis r0, KARTSTATUSBIT_UPPERHALF_STAR
 
 end:

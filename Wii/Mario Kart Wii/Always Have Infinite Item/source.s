@@ -19,16 +19,16 @@
 
 .if (region == 'E' || region == 'e')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
-	.set ItemSlot__clearSlot, 0x807ABB78
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807AB8F0
 .elseif (region == 'P' || region == 'p')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
-	.set ItemSlot__clearSlot, 0x807BA5D8
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807BA350
 .elseif (region == 'J' || region == 'j')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
-	.set ItemSlot__clearSlot, 0x807B9C44
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807B99BC
 .elseif (region == 'K' || region == 'k')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
-	.set ItemSlot__clearSlot, 0x807A8998
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807A8710
 .else
     .err
 .endif
@@ -56,9 +56,9 @@
 
 .set ITEMSLOT_STATE_STOPPED, 0
 
-.set DESIRED_ITEM, ITEMSLOT_STAR # Change to the item you want (Star as placeholder)
-
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
+
+.set DESIRED_ITEM, ITEMSLOT_STAR # Change to the item you want (Star as placeholder)
 
 
 mr r28, r3
@@ -78,8 +78,8 @@ cmpwi r3, ITEMSLOT_STATE_STOPPED
 beq setItem
 
 addi r3, r29, 0x54
-lis r12, ItemSlot__clearSlot@h
-ori r12, r12, ItemSlot__clearSlot@l
+lis r12, Clear__Q24Item14PlayerRouletteFv@h
+ori r12, r12, Clear__Q24Item14PlayerRouletteFv@l
 mtctr r12
 bctrl
 
@@ -104,7 +104,7 @@ lhz r5, 0x2C (r28) # Original instruction
 # NTSC-K 80785D24
 
 # Makes an array of items for each player, and sets it to that player's stock 
-# it's empty.
+# if it's empty.
 # If setting the item to "ITEMSLOT_NONE", the code is skipped for that player
 
 # If slot is spinning (which can happen if using the item right before collecting an item
@@ -115,16 +115,16 @@ lhz r5, 0x2C (r28) # Original instruction
 
 .if (region == 'E' || region == 'e')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
-	.set ItemSlot__clearSlot, 0x807ABB78
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807AB8F0
 .elseif (region == 'P' || region == 'p')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
-	.set ItemSlot__clearSlot, 0x807BA5D8
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807BA350
 .elseif (region == 'J' || region == 'j')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
-	.set ItemSlot__clearSlot, 0x807B9C44
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807B99BC
 .elseif (region == 'K' || region == 'k')
 	.set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
-	.set ItemSlot__clearSlot, 0x807A8998
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807A8710
 .else
     .err
 .endif
@@ -195,8 +195,8 @@ cmpwi r3, ITEMSLOT_STATE_STOPPED
 beq end
 
 addi r3, r29, 0x54
-lis r12, ItemSlot__clearSlot@h
-ori r12, r12, ItemSlot__clearSlot@l
+lis r12, Clear__Q24Item14PlayerRouletteFv@h
+ori r12, r12, Clear__Q24Item14PlayerRouletteFv@l
 mtctr r12
 bctrl
 

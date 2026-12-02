@@ -32,6 +32,9 @@
 .set COURSE_N64_SHERBET_LAND, 0x1B
 
 .set KARTFLAGS_NET_RECV, 1 << 3 # 8
+.set KARTFLAGS_DISCONNECTED, 1 << 12 # 0x1000
+
+.set KARTSTATUSNETBIT_LAKITU_DRAG, 1 << 10 # 0x400
 
 # Note: Ice breaks when player touches the ground or sends the "landed from Lakitu" flag
 
@@ -49,7 +52,7 @@ lwz r11, 0x14 (r11)
 andi. r10, r11, KARTFLAGS_NET_RECV
 beq end
 
-andi. r11, r11, 0x1000
+andi. r11, r11, KARTFLAGS_DISCONNECTED
 beq isJugemHang
 
 lbz r0, 0x7B (r31)
@@ -66,7 +69,7 @@ b end
 isJugemHang:
 lwz r12, 0x50 (r12)
 lwz r12, 0xC4 (r12)
-andi. r12, r12, 0x400
+andi. r12, r12, KARTSTATUSNETBIT_LAKITU_DRAG
 beq end
 
 li r0, 1

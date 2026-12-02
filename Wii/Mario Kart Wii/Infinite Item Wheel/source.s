@@ -39,19 +39,19 @@
 .if (region == 'E' || region == 'e')
 	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807ADF94
     .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807ADEE0
-	.set ItemSlot__clearSlot, 0x807ABB78
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807AB8F0
 .elseif (region == 'P' || region == 'p')
 	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC9F4
     .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BC940
-	.set ItemSlot__clearSlot, 0x807BA5D8
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807BA350
 .elseif (region == 'J' || region == 'j')
 	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807BC060
     .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807BBFAC
-	.set ItemSlot__clearSlot, 0x807B9C44
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807B99BC
 .elseif (region == 'K' || region == 'k')
 	.set ClearAllAndDestroyDropItems__Q24Item15PlayerInventoryFv, 0x807AADB4
     .set SetItem__Q24Item15PlayerInventoryF6ItemIdb, 0x807AAD00
-	.set ItemSlot__clearSlot, 0x807A8998
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807A8710
 .else
     .err
 .endif
@@ -291,8 +291,8 @@ cmpwi r3, ITEMSLOT_STATE_STOPPED
 beq end
 
 addi r3, r29, 0x54
-lis r12, ItemSlot__clearSlot@h
-ori r12, r12, ItemSlot__clearSlot@l 
+lis r12, Clear__Q24Item14PlayerRouletteFv@h
+ori r12, r12, Clear__Q24Item14PlayerRouletteFv@l 
 mtctr r12
 bctrl
 

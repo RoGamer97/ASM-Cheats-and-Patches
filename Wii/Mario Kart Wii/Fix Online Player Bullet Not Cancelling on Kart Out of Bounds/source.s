@@ -27,7 +27,7 @@
 .endif
 
 .set KARTSTATUSBIT_OUT_OF_BOUNDS, 1 << 4 	 # 0x10
-.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800
+.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
 lwz r3, 0 (r31)

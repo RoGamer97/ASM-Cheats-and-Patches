@@ -29,6 +29,8 @@
 
 .set STUCK_TIMER_UNTIL_RESPAWN, 4 * 60 # 4 seconds
 
+
+
 lfs f1, 4 (r3) # Original instruction
 
 lwz r3, 4 (r31)

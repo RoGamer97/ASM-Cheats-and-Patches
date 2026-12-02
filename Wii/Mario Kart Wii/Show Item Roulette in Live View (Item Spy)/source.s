@@ -91,7 +91,7 @@ end:
 .if (region == 'E' || region == 'e')
     .set ItemSlot__startSlot, 0x807AB550
     .set ItemSlot__setFakeStockItem, 0x807ABB70
-	.set ItemSlot__clearSlot, 0x807AB8F0 # change to mkwii one. look atp ulsar
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807AB8F0
     .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807ADEA8
 	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807ADF60
     .set sInstance__Q24Kart7Manager, 0x809BD110
@@ -101,7 +101,7 @@ end:
 .elseif (region == 'P' || region == 'p')
     .set ItemSlot__startSlot, 0x807B9FB0
     .set ItemSlot__setFakeStockItem, 0x807BA5D0
-	.set ItemSlot__clearSlot, 0x807BA350
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807BA350
     .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807BC908
 	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807BC9C0
     .set sInstance__Q24Kart7Manager, 0x809C18F8
@@ -111,7 +111,7 @@ end:
 .elseif (region == 'J' || region == 'j')
     .set ItemSlot__startSlot, 0x807B961C
     .set ItemSlot__setFakeStockItem, 0x807B9C3C
-	.set ItemSlot__clearSlot, 0x807B99BC
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807B99BC
     .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807BBF74
 	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807BC02C
     .set sInstance__Q24Kart7Manager, 0x809C0958
@@ -121,7 +121,7 @@ end:
 .elseif (region == 'K' || region == 'k')
     .set ItemSlot__startSlot, 0x807A8370
     .set ItemSlot__setFakeStockItem, 0x807A8990
-	.set ItemSlot__clearSlot, 0x807A8710
+	.set Clear__Q24Item14PlayerRouletteFv, 0x807A8710
     .set SetItemWithCount__Q24Item15PlayerInventoryF6ItemIdib, 0x807AACC8
 	.set ClearAll__Q24Item15PlayerInventoryFv, 0x807AAD80
     .set sInstance__Q24Kart7Manager, 0x809AFF38
@@ -152,6 +152,7 @@ end:
 .set ITEMSLOT_STATE_STOPPED, 0
 .set ITEMSLOT_STATE_LAST_SPIN, 2
 
+.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
 stwu sp, -0x80 (sp)
@@ -221,8 +222,8 @@ beq isSlotEmpty
 
 clearSlot:
 addi r3, r30, 0x54
-lis r12, ItemSlot__clearSlot@h
-ori r12, r12, ItemSlot__clearSlot@l
+lis r12, Clear__Q24Item14PlayerRouletteFv@h
+ori r12, r12, Clear__Q24Item14PlayerRouletteFv@l
 mtctr r12
 bctrl
 
@@ -290,7 +291,7 @@ li r4, ITEMSLOT_NONE
 lwz r3, 0 (r30)
 lwz r3, 4 (r3)
 lwz r3, 0xC (r3)
-andis. r3, r3, 0x800
+andis. r3, r3, KARTSTATUSBIT_UPPERHALF_BULLET
 beq isSameFakeStockItem
 
 setEmptyDisplayItem:

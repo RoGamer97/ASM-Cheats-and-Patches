@@ -32,6 +32,9 @@
 
 .set KARTFLAGS_NET_RECV, 1 << 3 # 8
 
+.set KARTSTATUSBIT_SHOCKED, 1 << 7 # 0x80
+
+.set ITEMSTATUSBIT_SMALL, 1 << 10 # 0x400
 
 
 lwz r12, 4 (r29)
@@ -52,10 +55,10 @@ andi. r12, r12, KARTFLAGS_NET_RECV
 bne end
 
 lwz r12, 0xC (r11)
-andi. r12, r12, 0x80
+andi. r12, r12, KARTSTATUSBIT_SHOCKED
 beq end
 
-ori r0, r0, 0x400
+ori r0, r0, ITEMSTATUSBIT_SMALL
 
 end:
 fcmpo cr0, f1, f0 # Original instruction
