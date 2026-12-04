@@ -12,13 +12,17 @@
 
 
 
-# Create VS pause menu and Quit confirmation screen pages for online race. 
+# Create VS pause menu and Quit confirmation screen pages for every online section
 # All other modes (2P VS, 1-2P Battle, 1-2P Live View etc etc) will jump to here with branch 
 # (15 first lines of the Gecko code branch to this address)
 # NTSC-U 805FDE10
 # PAL 8062ECC4
 # NTSC-J 8062E410
 # NTSC-K 8061D0BC
+
+# Creates the VS pause menu and quit confirmation pages
+# for every online race and battle section
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
@@ -61,6 +65,10 @@ mr r3, r31 # Original instruction
 # PAL 808569E4
 # NTSC-J 80856050
 # NTSC-K 80844DA4
+
+# Replaces invalid pause page ID with 
+# VS pause menu page ID for online
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
@@ -109,6 +117,8 @@ cmpwi r3, -1 # Original instruction
 # NTSC-J 8085991C
 # NTSC-K 80848670
 
+
+
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -119,7 +129,7 @@ cmpwi r3, -1 # Original instruction
     	.set sInstance__Q25RKNet10Controller, 0x809C20D8
 .elseif (region == 'j' || region == 'J' )
         .set sInstance__8Racedata, 0x809BC788
-   	 .set sInstance__Q25RKNet10Controller, 0x809C1138
+		.set sInstance__Q25RKNet10Controller, 0x809C1138
 .elseif (region == 'k' || region == 'K' )
         .set sInstance__8Racedata, 0x809ABD68
     	.set sInstance__Q25RKNet10Controller, 0x809B0718
