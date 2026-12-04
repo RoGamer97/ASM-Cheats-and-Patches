@@ -42,7 +42,7 @@ cmpwi r12, GAMEMODE_PUBLIC_BATTLE
 blt setThunderCantAttack
 
 endOriginal:
-cmpw r27, r25
+cmpw r27, r25 # Original instruction
 b end
 
 setThunderCantAttack:

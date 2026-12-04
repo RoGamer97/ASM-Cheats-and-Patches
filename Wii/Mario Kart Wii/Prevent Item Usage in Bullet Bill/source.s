@@ -12,6 +12,7 @@
 # in Bullet, loop through it and prevent using item
 # if stock item is in the array
 
+
 .set ITEMSLOT_GREEN_SHELL, 0
 .set ITEMSLOT_RED_SHELL, 1
 .set ITEMSLOT_BANANA, 2

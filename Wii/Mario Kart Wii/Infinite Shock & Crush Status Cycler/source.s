@@ -145,4 +145,4 @@ mtctr r12
 bctrl
 
 end:
-mr r3, r31
+mr r3, r31 # Original instruction

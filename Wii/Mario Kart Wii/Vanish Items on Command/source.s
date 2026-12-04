@@ -8,9 +8,9 @@
 # NTSC-K 8078DC58
 
 # Makes an array of button combinations for
-# each controller, if the combination is
-# pressed, vanish every item, except
-# Thunder Clouds
+# each controller and vanishes every item
+# in play, except for Thunder Cloud
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used. E for NTSC-U, P for PAL, J for NTSC-K and K for NTSC-K
 

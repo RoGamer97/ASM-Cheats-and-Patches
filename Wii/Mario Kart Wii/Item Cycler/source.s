@@ -217,7 +217,7 @@ mtctr r12
 bctrl
 
 end:
-lhz r0, 0xC (r29)
+lhz r0, 0xC (r29) # Original instruction
 
 
 
@@ -423,4 +423,4 @@ mtctr r12
 bctrl
 
 end:
-lhz r0, 0xC (r29)
+lhz r0, 0xC (r29) # Original instruction

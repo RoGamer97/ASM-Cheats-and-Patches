@@ -283,7 +283,7 @@ lwzx r27, r27, r28
 .endif
 
 
-lwz r27, GessoInstance@l (r4)
+lwz r27, GessoInstance@l (r4) # Original instruction
 mulli r28, r28, 4
 lwzx r27, r27, r28
 
@@ -384,7 +384,7 @@ li r4, 0
 store:
 stwx r4, r5, r12
 
-clrlwi r4, r0, 24
+clrlwi r4, r0, 24 # Original instruction
 
 
 # Restart active POW on use if active
@@ -490,7 +490,7 @@ li r4, 0
 store:
 stwx r4, r5, r12
 
-clrlwi r4, r0, 24
+clrlwi r4, r0, 24 # Original instruction
 
 
 # Restart active Blooper on use if active
