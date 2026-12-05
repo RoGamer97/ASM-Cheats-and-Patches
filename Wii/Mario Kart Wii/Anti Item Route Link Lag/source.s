@@ -2,10 +2,10 @@
 # Code: Anti Item Route Link Lag
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
-# NTSC-U 8056EFE4
-# PAL 80573E34
-# NTSC-J 805737B4
-# NTSC-K 80561E8C
+# NTSC-U 80796734
+# PAL 8079F740
+# NTSC-J 8079EDAC
+# NTSC-K 8078DB00
 
 # Vanishes red shells and blue shells if their speed/velocity is
 # extremely high, causing the game to be at 1FPS, due to
