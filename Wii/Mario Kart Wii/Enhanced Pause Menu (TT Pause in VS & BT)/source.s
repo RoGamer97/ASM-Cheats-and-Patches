@@ -8,7 +8,7 @@
 # PAL 8062C658 8062C79C 8062C8E0
 # NTSC-J 8062BDA4 8062BEE8 8062C02C
 # NTSC-K 8061AA50 8061AB94 8061ACD8
-# Replace 'li r4, 0x18' and 'li r4, 0x19' with 'li r4, 0x19' (0x18 is VS pause, 0x1A is Battle pause, 0x19 is Time Trials pause)
+# Replace 'li r4, 0x18' (VS Pause) and 'li r4, 0x1A' (Battle Pause) with 'li r4, 0x19' (Time Trials Pause)
 
 
 
@@ -17,16 +17,17 @@
 # PAL 80633A98 80633970
 # NTSC-J 806331E4 806330BC
 # NTSC-K 80621E90 80621D68
-# Replace 'li r3, 0x18' with 'li r3, 0x19'
+# Replace 'li r3, 0x18 '(VS Pause) with 'li r3, 0x19' (Battle Pause)
 
 
 
-# Avoid storing Time Trials to mode when Changing Character - Does not interfer anything in actual Time Trials
+# Don't replace current mode with Time Trials from Change Character
 # NTSC-U 80822BB8
 # PAL 8083D618
 # NTSC-J 8083CC84
 # NTSC-K 8082B9D8
-# Replace 'stw r4, 0x1760 (r3)' with 'nop' to prevent storing Time Trials to current mode
+# Replace 'stw r4, 0x1760 (r3)' with 'nop' to prevent replacing current mode
+# with Time Trials when coming from Change Character option
 
 
 
@@ -35,7 +36,9 @@
 # PAL 80859068
 # NTSC-J 808586D4
 # NTSC-K 80847428
-# Replace 'beq 0x808375EC' to 'b 0x80837DE0' (NTSC-U addresses for example) to skip creating controller images for VS/Battle images but keep other modes unaffected
+# Replace 'beq 0x808375EC' to 'b 0x80837DE0' (NTSC-U addresses for example) 
+# to skip creating controller images for VS/Battle images but keep other modes
+# unaffected
 
 
 
@@ -133,7 +136,7 @@ mr r31, r5 # Original instruction
 
 
 
-# Fix BackModel being Stop Watch when coming to character selection from VS/Battle pause
+# Set correct BackModel when coming from Change Character
 # NTSC-U 808304B0
 # PAL 8084FAC4
 # NTSC-J 8084F130
