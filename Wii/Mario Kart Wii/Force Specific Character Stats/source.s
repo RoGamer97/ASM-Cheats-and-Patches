@@ -3,7 +3,7 @@
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-# Local Player Only
+## Local Player Only
 # NTSC-U 8058B948 
 # PAL 8059216C
 # NTSC-J 80591AEC
@@ -109,7 +109,7 @@ mulli r4, r31, 0x18C # Original instruction
 
 
 
-# Everyone
+## Everyone
 # NTSC-U 8058B948 
 # PAL 8059216C
 # NTSC-J 80591AEC

@@ -2,7 +2,7 @@
 
 Allows changing direction while drifting. Very fun code. Designed to only affect you. Recommended to use with "Turn in Place" for stronger turning.
 
-# Local Player Only
+## Local Player Only
 
 <details>
 <summary>NTSC-U</summary>
@@ -48,7 +48,7 @@ C2568AE8 00000003
 ```
 </details>
 
-# Everyone
+## Everyone
 
 <details>
 <summary>NTSC-U</summary>

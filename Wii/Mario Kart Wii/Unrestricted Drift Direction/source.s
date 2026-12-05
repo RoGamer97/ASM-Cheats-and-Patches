@@ -1,7 +1,7 @@
 # Game: Mario Kart Wii
 # Code: Unrestricted Drift Direction
 
-# Local Player Only
+## Local Player Only
 # NTSC-U 8057422C
 # PAL 8057AA90
 # NTSC-J 8057A410
@@ -24,7 +24,7 @@ end:
 
 
 
-# Everyone
+## Everyone
 # NTSC-U 8057422C
 # PAL 8057AA90
 # NTSC-J 8057A410

@@ -2,7 +2,7 @@
 
 Prevents using items in Bullet Bill.
 
-# Every Item
+## Every Item
 
 Can't use any item in Bullet.
 
@@ -38,7 +38,7 @@ Can't use any item in Bullet.
 ```
 </details>
 
-# Use/Non Throw Items Only
+## Use/Non Throw Items Only
 
 Cannot use activation items in Bullet:
 * Mushrooms/Goldens

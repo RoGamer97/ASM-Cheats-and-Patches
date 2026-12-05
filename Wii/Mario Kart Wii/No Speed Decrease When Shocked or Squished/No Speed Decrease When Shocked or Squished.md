@@ -2,7 +2,7 @@
 
 Kart speed won't be slower when shocked or squished.
 
-# Local Player Only
+## Local Player Only
 
 Only affects you and other local players in Multiplayer.
 
@@ -50,7 +50,7 @@ C2569E2C 00000003
 ```
 </details>
 
-# Everyone
+## Everyone
 
 Affects everyone.
 

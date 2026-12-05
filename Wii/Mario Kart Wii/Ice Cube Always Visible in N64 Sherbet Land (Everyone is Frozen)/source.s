@@ -3,7 +3,7 @@
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-# Local Player Only
+## Local Player Only
 # NTSC-U 80691158
 # PAL 806955E0
 # NTSC-J 80694C4C
@@ -59,7 +59,7 @@ end:
 
 
 
-# Everyone
+## Everyone
 # NTSC-U 80691158
 # PAL 806955E0
 # NTSC-J 80694C4C

@@ -2,7 +2,7 @@
 
 Allows controlling the Bullet Bill as if you weren't in one (driving a kart/bike).
 
-# Normal
+### Normal
 
 <details>
 <summary>NTSC-U</summary>
@@ -55,7 +55,7 @@ Allows controlling the Bullet Bill as if you weren't in one (driving a kart/bike
 ```
 </details>
 
-# Infinite
+### Infinite
 
 <details>
 <summary>NTSC-U</summary>

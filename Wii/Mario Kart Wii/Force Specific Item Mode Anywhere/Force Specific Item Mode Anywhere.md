@@ -5,12 +5,12 @@ Forces a specific item mode setting anywhere, including online (but only affects
 <details>
 <summary>NTSC-U</summary>
 
-Replace X with mode:
+Replace X with mode:  
 
-0 = Balanced
-1 = Aggressive
-2 = Strategic
-3 = No Item
+0 = Balanced  
+1 = Aggressive  
+2 = Strategic  
+3 = No Item  
 
 ```
 0452B9C0 3B80000X
@@ -20,11 +20,12 @@ Replace X with mode:
 <details>
 <summary>PAL</summary>
 
-X: Mode
-0 = Balanced
-1 = Aggressive
-2 = Strategic
-3 = No Item
+Replace X with mode:  
+
+0 = Balanced  
+1 = Aggressive  
+2 = Strategic  
+3 = No Item  
 
 ```
 04530508 3B80000X
@@ -34,12 +35,12 @@ X: Mode
 <details>
 <summary>NTSC-J</summary>
 
-Replace X with mode:
+Replace X with mode:  
 
-0 = Balanced
-1 = Aggressive
-2 = Strategic
-3 = No Item
+0 = Balanced  
+1 = Aggressive  
+2 = Strategic  
+3 = No Item  
 
 ```
 0452FE88 3B80000X
@@ -49,13 +50,12 @@ Replace X with mode:
 <details>
 <summary>NTSC-K</summary>
 
-Replace X with mode:
+Replace X with mode:  
 
-0 = Balanced
-1 = Aggressive
-2 = Strategic
-3 = No Item
-
+0 = Balanced  
+1 = Aggressive  
+2 = Strategic  
+3 = No Item  
 ```
 0451E560 3B80000X
 ```

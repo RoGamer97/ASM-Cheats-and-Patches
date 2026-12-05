@@ -2,7 +2,7 @@
 
 Makes it so you can laser rapid fire spam items by holding the item use button.
 
-# Every Other frame
+## Every Other frame
 
 When using item hack, status items are used every frame and throwable items are used every other frame (Use, don't use, use, don't use) - Stable version
 
@@ -42,7 +42,7 @@ When using item hack, status items are used every frame and throwable items are 
 ```
 </details>
 
-# Every Frame
+## Every Frame
 
 When using item hack, both status and throwable items are used every frame. Because of this, throwable items tend to brake on each other (Unless if using Impervious). Game may freeze when using triple items. Has a side effect where you can use items during the countdown - Less stable version
 

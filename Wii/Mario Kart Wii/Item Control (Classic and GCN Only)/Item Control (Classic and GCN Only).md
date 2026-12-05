@@ -28,9 +28,9 @@ This code is designed for offline play but it can be used online. If used online
 <details>
 <summary>NTSC-U</summary>
 
-Configuration at 5th line (Change XXXXXXXX):
-4082025C -> Only freeze and control items thrown by you
-60000000 -> Freeze and control items thrown by anyone
+Configuration at 5th line (Change XXXXXXXX):  
+4082025C -> Only freeze and control items thrown by you  
+60000000 -> Freeze and control items thrown by anyone  
 
 ```
 047AE860 38000001
@@ -145,9 +145,9 @@ A3840008 3D80809C
 <details>
 <summary>PAL</summary>
 
-Configuration at 5th line (Change XXXXXXXX):
-4082025C -> Only freeze and control items thrown by you
-60000000 -> Freeze and control items thrown by anyone
+Configuration at 5th line (Change XXXXXXXX):  
+4082025C -> Only freeze and control items thrown by you  
+60000000 -> Freeze and control items thrown by anyone  
 
 ```
 047BD2C0 38000001
@@ -262,9 +262,9 @@ A3840008 3D80809C
 <details>
 <summary>NTSC-J</summary>
 
-Configuration at 5th line (Change XXXXXXXX):
-4082025C -> Only freeze and control items thrown by you
-60000000 -> Freeze and control items thrown by anyone
+Configuration at 5th line (Change XXXXXXXX):  
+4082025C -> Only freeze and control items thrown by you  
+60000000 -> Freeze and control items thrown by anyone  
 
 ```
 047BC92C 38000001
@@ -379,9 +379,9 @@ A3840008 3D80809C
 <details>
 <summary>NTSC-K</summary>
 
-Configuration at 5th line (Change XXXXXXXX):
-4082025C -> Only freeze and control items thrown by you
-60000000 -> Freeze and control items thrown by anyone
+Configuration at 5th line (Change XXXXXXXX):  
+4082025C -> Only freeze and control items thrown by you  
+60000000 -> Freeze and control items thrown by anyone  
 
 ```
 047AB680 38000001

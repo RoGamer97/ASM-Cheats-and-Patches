@@ -7,11 +7,11 @@
 # NTSC-J 80827F24
 # NTSC-K 80816C78
 
-# Load setting 6 value from item box object
+# Load setting 5 value from item box object
 # and use it as respawn timer if value is
 # not 0.
 
-# If value is -1, overrides item box current
+# If value is 0xFFFF, overrides item box current
 # timer to 0 to NEVER respawn
 
 # Moving item boxes are nullptr, so check is needed

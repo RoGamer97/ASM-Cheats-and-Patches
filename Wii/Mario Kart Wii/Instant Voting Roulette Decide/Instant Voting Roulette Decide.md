@@ -2,7 +2,7 @@
 
 Makes the voting roulette instantly decide the course.
 
-# Instant
+### Instant
 
 Instantly decides the course.
 
@@ -42,7 +42,7 @@ Instantly decides the course.
 ```
 </details>
 
-# Skip
+### Skip
 
 Skips the course decide and goes straight to race.
 

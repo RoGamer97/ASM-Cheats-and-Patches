@@ -1,4 +1,4 @@
-## Moving Road Doesn't Move Kart
+## MKDS Star Character Animation
 
 Makes the character do the 1st place win animation in star like Mario Kart DS.
 

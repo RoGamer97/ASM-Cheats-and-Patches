@@ -12,7 +12,7 @@
 # if the countdown can start.
 
 # This function only executes when the "READY" event has been sent by
-# everyone, which means everyone has loaded in and the countdown can 
+## Everyone, which means everyone has loaded in and the countdown can 
 # begin
 
 

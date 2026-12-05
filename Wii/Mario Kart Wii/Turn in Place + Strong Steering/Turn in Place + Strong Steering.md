@@ -1,6 +1,6 @@
 ## Turn in Place + Strong Steering
 
-# Local Player Only
+## Local Player Only
 
 <details>
 <summary>NTSC-U</summary>
@@ -46,7 +46,7 @@ C256A7F4 00000003
 ```
 </details>
 
-# Everyone
+## Everyone
 
 <details>
 <summary>NTSC-U</summary>

@@ -6,11 +6,11 @@ Separates the countdown count sounds to allow the user to play different sounds 
 <summary>NTSC-U</summary>
 
 
-Replace XXX, YYY and ZZZ with sound's revo index ID:
+Replace XXX, YYY and ZZZ with sound's revo index ID:  
 
-XXX: 3
-YYY: 2
-ZZZ: 1
+XXX: 3  
+YYY: 2  
+ZZZ: 1  
 
 ```
 C2835D50 00000004
@@ -24,11 +24,11 @@ C2835D50 00000004
 <details>
 <summary>PAL</summary>
 
-Replace XXX, YYY and ZZZ with sound's revo index ID:
+Replace XXX, YYY and ZZZ with sound's revo index ID:  
 
-XXX: 3
-YYY: 2
-ZZZ: 1
+XXX: 3  
+YYY: 2  
+ZZZ: 1  
 
 ```
 C28577E0 00000004
@@ -42,11 +42,11 @@ C28577E0 00000004
 <details>
 <summary>NTSC-J</summary>
 
-Replace XXX, YYY and ZZZ with sound's revo index ID:
+Replace XXX, YYY and ZZZ with sound's revo index ID:  
 
-XXX: 3
-YYY: 2
-ZZZ: 1
+XXX: 3  
+YYY: 2  
+ZZZ: 1  
 ```
 C2856E4C 00000004
 38800XXX 2C060001
@@ -59,11 +59,11 @@ C2856E4C 00000004
 <details>
 <summary>NTSC-K</summary>
 
-Replace XXX, YYY and ZZZ with sound's revo index ID:
+Replace XXX, YYY and ZZZ with sound's revo index ID:  
 
-XXX: 3
-YYY: 2
-ZZZ: 1
+XXX: 3  
+YYY: 2  
+ZZZ: 1  
 
 ```
 C2845BA0 00000004

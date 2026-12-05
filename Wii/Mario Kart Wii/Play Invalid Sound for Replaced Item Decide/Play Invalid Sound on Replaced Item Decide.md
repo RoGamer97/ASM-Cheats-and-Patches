@@ -14,6 +14,7 @@ C278F140 00000002
 
 <details>
 <summary>PAL</summary>
+
 ```
 C279814C 00000002
 1FDE0010 388000E3

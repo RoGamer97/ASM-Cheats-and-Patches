@@ -3,7 +3,7 @@
 mention similar lag online
 
 
-# Local Player Only
+## Local Player Only
 
 <details>
 <summary>NTSC-U</summary>
@@ -143,7 +143,7 @@ C27D974C 00000006
 </details>
 
 
-# Everyone
+## Everyone
 
 <details>
 <summary>NTSC-U</summary>

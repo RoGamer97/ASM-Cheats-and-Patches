@@ -3,7 +3,7 @@
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-# Everyone: Force local player icon to every player
+## Everyone: Force local player icon to every player
 # NTSC-U 807E1CA4
 # PAL 807EB550
 # NTSC-J 807EABBC
@@ -12,7 +12,7 @@
 
 
 
-# Everyone
+## Everyone
 # NTSC-U 807E1E30
 # PAL 807EB6DC
 # NTSC-J 807EAD48

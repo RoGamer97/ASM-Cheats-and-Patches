@@ -2,7 +2,7 @@
 # Code: Toyota Moving Forward
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
-# Local Player Only
+## Local Player Only
 
 # Prevent storing damage bit
 # NTSC-U 805635E0
@@ -134,7 +134,7 @@ end:
 
 
 
-# Everyone version
+## Everyone version
 
 # Prevent storing damage bit
 # NTSC-U 805635E0
