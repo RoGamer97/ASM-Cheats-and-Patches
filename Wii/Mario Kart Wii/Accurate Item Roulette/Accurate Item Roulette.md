@@ -1,12 +1,12 @@
-## No Lightning Flash v2
+## Accurate Item Roulette
 
-The screen won't flash and darken when a Lightning is used.
+The spinning roulette will only show items you can actually get.
 
 <details>
 <summary>NTSC-U</summary>
 
 ```
-04549C74 4E800020
+047ACE8C 60000000
 ```
 </details>
 
@@ -14,7 +14,7 @@ The screen won't flash and darken when a Lightning is used.
 <summary>PAL</summary>
 
 ```
-0454F1B0 4E800020
+047BB8EC 60000000
 ```
 </details>
 
@@ -22,7 +22,7 @@ The screen won't flash and darken when a Lightning is used.
 <summary>NTSC-J</summary>
 
 ```
-0454EB30 4E800020
+047BAF58 60000000
 ```
 </details>
 
@@ -30,6 +30,6 @@ The screen won't flash and darken when a Lightning is used.
 <summary>NTSC-K</summary>
 
 ```
-0453D208 4E800020
+047A9CAC 60000000
 ```
 </details>

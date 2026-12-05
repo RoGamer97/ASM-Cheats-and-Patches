@@ -1,4 +1,4 @@
-## No Item Boxes v2
+## No Item Boxes
 
 Item boxes won't be present on the course as if the "No Items" option was set.
 

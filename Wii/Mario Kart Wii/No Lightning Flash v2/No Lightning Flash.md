@@ -1,12 +1,12 @@
-## Accurate Item Roulette v2
+## No Lightning Flash
 
-The spinning roulette will only show items you can actually get.
+The screen won't flash and darken when a Lightning is used.
 
 <details>
 <summary>NTSC-U</summary>
 
 ```
-047ACE8C 60000000
+04549C74 4E800020
 ```
 </details>
 
@@ -14,7 +14,7 @@ The spinning roulette will only show items you can actually get.
 <summary>PAL</summary>
 
 ```
-047BB8EC 60000000
+0454F1B0 4E800020
 ```
 </details>
 
@@ -22,7 +22,7 @@ The spinning roulette will only show items you can actually get.
 <summary>NTSC-J</summary>
 
 ```
-047BAF58 60000000
+0454EB30 4E800020
 ```
 </details>
 
@@ -30,6 +30,6 @@ The spinning roulette will only show items you can actually get.
 <summary>NTSC-K</summary>
 
 ```
-047A9CAC 60000000
+0453D208 4E800020
 ```
 </details>

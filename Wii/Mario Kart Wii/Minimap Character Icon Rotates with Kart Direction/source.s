@@ -1,5 +1,5 @@
 # Game: Mario Kart Wii
-# Code: Minimap Character Icon Rotates with Kart Direction v2
+# Code: Minimap Character Icon Rotates with Kart Direction
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
