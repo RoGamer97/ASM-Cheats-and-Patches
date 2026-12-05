@@ -1,10 +1,10 @@
 ## Anti Infinite/Softlock Respawn
 
-Makes it so if you respawn in a point that makes you fall out of bounds before touching the ground, it will respawn you at the previous respawn point.
+Makes it so if you respawn in a point that makes you fall out of bounds before touching the ground, it will respawn you at the previous respawn point. If you get stuck at the first respawn point, you'll respawn at the start point.
 
 This is only useful on Custom Tracks that make you respawn on a point that makes you immediately fall to your death without having the chance to touch the ground. Note that this code is only for this scenario: Falling in air boundary or solid boundary that is not ground (such as water and lava) during or after lakitu releases you but you have not touched the ground yet.
 
-MUST USE with Invalid Respawn Anti Freeze since I made it so if you are stuck on the first respawn point, you respawn on invalid point (freeze), so use the code so you respawn on the start point instead, since there are no valid respawns behind.
+Includes "Anti Freze from Invalid Respawn".
 
 <details>
 <summary>NTSC-U</summary>
@@ -20,6 +20,10 @@ C256EFE4 00000009
 88A40021 38A5FFFF
 70A5007F 98A40021
 38800000 00000000
+C25144F0 00000003
+3C60809C 80638F28
+80630008 80630000
+80630000 00000000
 ```
 </details>
 
@@ -37,6 +41,10 @@ C2573E34 00000009
 88A40021 38A5FFFF
 70A5007F 98A40021
 38800000 00000000
+C2518964 00000003
+3C60809C 8063D6E8
+80630008 80630000
+80630000 00000000
 ```
 </details>
 
@@ -54,6 +62,10 @@ C25737B4 00000009
 88A40021 38A5FFFF
 70A5007F 98A40021
 38800000 00000000
+C25182E4 00000003
+3C60809C 8063C748
+80630008 80630000
+80630000 00000000
 ```
 </details>
 
@@ -71,6 +83,10 @@ C2561E8C 00000009
 88A40021 38A5FFFF
 70A5007F 98A40021
 38800000 00000000
+C2506984 00000003
+3C60809C 8063BD28
+80630008 80630000
+80630000 00000000
 ```
 </details>
 
