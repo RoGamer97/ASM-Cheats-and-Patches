@@ -1,8 +1,7 @@
 ## Fix Offroad Affecting Star After Cannon Bug
 
-Fixes a bug that causes you to be affected by the offroad while in a star if the star was used before the cannon. 
+Fixes a bug where the kart is affected by offroad while in a star that was used before entering the cannon.
 
-What happens is that the game checks for a speed flag which is set when using the star, however, this flag is cleared when entering a cannon, causing offroad to affect the player. The fix was to check for both speed flag and star flag, resolving the issue.
 
 <details>
 <summary>NTSC-U</summary>

@@ -10,7 +10,7 @@
 # Calls function that changes Wiggler state to angry and also calls
 # function that starts object sound effect, for smoke sound
 
-.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
+.set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
         .set ObjectSound__startSoundLimited, 0x8080CA28

@@ -12,7 +12,7 @@
 # NTSC-J 8057FC48
 # NTSC-K 8056E320
 
-.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
+.set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
         .set addr_starDurationTimer, 0x808B11F8
@@ -61,7 +61,7 @@ sth r0, 0x278 (r3)
 # NTSC-J 805804C8
 # NTSC-K 8056EBA0
 
-.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
+.set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
         .set addr_megaDurationTimer, 0x808B1104
