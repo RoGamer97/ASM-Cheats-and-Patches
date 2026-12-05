@@ -12,7 +12,9 @@
 # Sets the desired item to stock for local player kart if stock is empty
 
 # If slot is spinning (which can happen if using the item right before collecting an item
-# box, clear the slot to end the spin and have the item
+# box, clear the slot to end the spin and have the item)
+
+# Moves r3 to r28 to save it across calls
 
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
@@ -93,7 +95,7 @@ mtctr r12
 bctrl
 
 end:
-lhz r5, 0x2C (r28) # Original instruction
+lhz r5, 0x2C (r28) # Original instruction (but r28 instead of r3)
 
 
 
@@ -108,7 +110,9 @@ lhz r5, 0x2C (r28) # Original instruction
 # If setting the item to "ITEMSLOT_NONE", the code is skipped for that player
 
 # If slot is spinning (which can happen if using the item right before collecting an item
-# box, clear the slot to end the spin and have the item
+# box, clear the slot to end the spin and have the item)
+
+# Moves r3 to r28 to save it across calls
 
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
@@ -201,4 +205,4 @@ mtctr r12
 bctrl
 
 end:
-lhz r5, 0x2C (r28) # Original instruction
+lhz r5, 0x2C (r28) # Original instruction (but r28 instead of r3)

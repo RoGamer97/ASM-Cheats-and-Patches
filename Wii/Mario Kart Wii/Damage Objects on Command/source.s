@@ -16,16 +16,16 @@
 
 .if (region == 'e' || region == 'E')
 		.set sInstance__Q25Input7Manager, 0x809B8F4C
-        .set ObjectDirector__damage, 0x80817780
+        .set ObjectDirector__reactAll, 0x80817780
 .elseif (region == 'p' || region == 'P')
    		.set sInstance__Q25Input7Manager , 0x809BD70C
-        .set ObjectDirector__damage, 0x8082B294
+        .set ObjectDirector__reactAll, 0x8082B294
 .elseif (region == 'j' || region == 'J' )
     	.set sInstance__Q25Input7Manager , 0x809BC76C
-        .set ObjectDirector__damage, 0x8082A900
+        .set ObjectDirector__reactAll, 0x8082A900
 .elseif (region == 'k' || region == 'K' )
     	.set sInstance__Q25Input7Manager , 0x809ABD4C
-        .set ObjectDirector__damage, 0x80819654
+        .set ObjectDirector__reactAll, 0x80819654
 .else
         .err
 .endif
@@ -37,6 +37,8 @@
 .set BUTTONBIT_ZL_CLASSIC, 1 << 7 		 # 0x80
 .set BUTTONBIT_Z_GCN, 1 << 4 			 # 0x10
 .set BUTTONBIT_Y_GCN, 1 << 11 			 # 0x800
+
+.set OBJREACTTYPE_KART_INVINCIBLE, 5
 
 
 bl buttonHold
@@ -68,9 +70,9 @@ and. r0, r6, r4
 beq end
 
 mr r3, r27
-li r4, 5 # Damage type
-lis r12, ObjectDirector__damage@h
-ori r12, r12, ObjectDirector__damage@l
+li r4, OBJREACTTYPE_KART_INVINCIBLE
+lis r12, ObjectDirector__reactAll@h
+ori r12, r12, ObjectDirector__reactAll@l
 mtctr r12
 bctrl
 
