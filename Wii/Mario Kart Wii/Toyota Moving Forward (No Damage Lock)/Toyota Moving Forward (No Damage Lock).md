@@ -1,9 +1,10 @@
-## Toyota Moving Forward
+## Toyota Moving Forward (No Damage Lock)
 
-mention similar lag online
+Allows driving and using items during damage. You will also not slow down or stop when getting damaged.
 
+### Local Player Only
 
-## Local Player Only
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -36,7 +37,6 @@ C27E1AE0 00000006
 8063002C 8063001C
 2C03FFFF 41820008
 60000001 00000000
-
 ```
 </details>
 
@@ -144,6 +144,8 @@ C27D974C 00000006
 
 
 ## Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>
