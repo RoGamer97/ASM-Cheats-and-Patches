@@ -25,8 +25,6 @@ This code is configurable, you can configure it to only freeze and control items
 
 This code is designed for offline play but it can be used online. If used online, others will not see the existing items being moved, however, you can throw frozen items, move them and once unfrozen, other players will see all the items spawn on the location they were moved to.
 
-This code is Vega's request (https://mariokartwii.com/showthread.php?tid=2610)
-
 <details>
 <summary>NTSC-U</summary>
 

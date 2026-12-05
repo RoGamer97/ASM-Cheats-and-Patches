@@ -4,8 +4,6 @@ Clears the exhaust pipe boost particle after damage. When you boost, the exhaust
 
 However, when using codes that enlarge the boost time (for example: Kart Status Stacker or Ultra Miniturbo), this is a problem because the boost particle will stay even after damage until the time runs out. This code fixes it by clearing the boost particle entirely after damage.
 
-This is Wingcapman's request: https://mariokartwii.com/showthread.php?tid=2394
-
 <details>
 <summary>NTSC-U</summary>
 

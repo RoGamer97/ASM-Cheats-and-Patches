@@ -6,8 +6,6 @@ During countdown, you'll still need to press A to build a rocket boost, but duri
 You'll also be able to drift or standstill miniturbo if holding B when A is also held.
 YOU WILL NOT BE ABLE TO PERFORM A RESPAWN BOOST WITH THIS CODE, SO I RECOMMEND USING CLF78'S ALWAYS GET RESPAWN BOOST CODE (https://mariokartwii.com/showthread.php?tid=1821)
 
-This is remiwo81's request
-
 <details>
 <summary>NTSC-U</summary>
 
