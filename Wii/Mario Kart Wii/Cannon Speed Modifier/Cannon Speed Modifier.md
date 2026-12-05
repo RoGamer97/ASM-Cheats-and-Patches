@@ -5,10 +5,10 @@ Allows you to modify the speed of every cannon type.
 <details>
 <summary>NTSC-U</summary>
 
-Default XXXXXXXX Values:
-43FA0000 (500 km/h)
-43FA0000 (500 km/h)
-42F00000 (120 kmh/h)
+Default XXXXXXXX Values:  
+43FA0000 (500 km/h)  
+43FA0000 (500 km/h)  
+42F00000 (120 kmh/h)  
 
 Change the value to your preference (Float hex).
 
@@ -22,10 +22,10 @@ Change the value to your preference (Float hex).
 <details>
 <summary>PAL</summary>
 
-Default XXXXXXXX Values:
-43FA0000 (500 km/h)
-43FA0000 (500 km/h)
-42F00000 (120 kmh/h)
+Default XXXXXXXX Values:  
+43FA0000 (500 km/h)  
+43FA0000 (500 km/h)  
+42F00000 (120 kmh/h)  
 
 Change the value to your preference (Float hex).
 
@@ -39,10 +39,10 @@ Change the value to your preference (Float hex).
 <details>
 <summary>NTSC-J</summary>
 
-Default XXXXXXXX Values:
-43FA0000 (500 km/h)
-43FA0000 (500 km/h)
-42F00000 (120 kmh/h)
+Default XXXXXXXX Values:  
+43FA0000 (500 km/h)  
+43FA0000 (500 km/h)  
+42F00000 (120 kmh/h)  
 
 Change the value to your preference (Float hex).
 
@@ -56,10 +56,10 @@ Change the value to your preference (Float hex).
 <details>
 <summary>NTSC-K</summary>
 
-Default XXXXXXXX Values:
-43FA0000 (500 km/h)
-43FA0000 (500 km/h)
-42F00000 (120 kmh/h)
+Default XXXXXXXX Values:  
+43FA0000 (500 km/h)  
+43FA0000 (500 km/h)  
+42F00000 (120 kmh/h)  
 
 Change the value to your preference (Float hex).
 
