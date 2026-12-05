@@ -82,4 +82,4 @@ C2578724 00000005
 ```
 </details>
 
-ou can find the ASM source code by clicking [here](source.s)
+[ASM source](source.s)

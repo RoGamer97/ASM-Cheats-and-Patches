@@ -357,4 +357,4 @@ ABE43FA0 A81E0110
 ```
 </details>
 
-ou can find the ASM source code by clicking [here](source.s)
+[ASM source](source.s)

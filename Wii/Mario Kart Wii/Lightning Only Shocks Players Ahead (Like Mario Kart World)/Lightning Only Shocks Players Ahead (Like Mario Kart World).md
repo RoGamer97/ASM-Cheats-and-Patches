@@ -78,4 +78,4 @@ C27A6018 0000000B
 ```
 </details>
 
-ou can find the ASM source code by clicking [here](source.s)
+[ASM source](source.s)
