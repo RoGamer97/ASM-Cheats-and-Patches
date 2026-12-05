@@ -365,13 +365,13 @@ end:
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set ItemObj__createTeamLight, 0x80797374
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set ItemObj__createTeamLight, 0x807A0380
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set ItemObj__createTeamLight, 0x8079F9EC
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set ItemObj__createTeamLight, 0x8078E740
 .else
     .err
@@ -395,13 +395,13 @@ li r3, 0x4C # Original instruction
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set ItemObj__createTeamLight, 0x80797374
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set ItemObj__createTeamLight, 0x807A0380
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set ItemObj__createTeamLight, 0x8079F9EC
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set ItemObj__createTeamLight, 0x8078E740
 .else
     .err
@@ -425,13 +425,13 @@ lwz r5, 0x9C (r29) # Original instruction
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__Q24Item7Manager, 0x809BEE20
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__Q24Item7Manager, 0x809C3618
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__Q24Item7Manager, 0x809C2678
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__Q24Item7Manager, 0x809B1C58
 .else
     .err

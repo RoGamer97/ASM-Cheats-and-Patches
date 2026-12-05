@@ -14,16 +14,16 @@
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__8Racedata, 0x809B8F68
 	.set sInstance__8Raceinfo, 0x809B8F70
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__8Racedata, 0x809BD728
     .set sInstance__8Raceinfo, 0x809BD730
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__8Racedata, 0x809BC788
     .set sInstance__8Raceinfo, 0x809BC790
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__8Racedata, 0x809ABD68
     .set sInstance__8Raceinfo, 0x809ABD70
 .else

@@ -11,25 +11,25 @@
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__Q25Audio10RSARPlayer, 0x809BDC10
     .set sInstance__Q25Input7Manager, 0x809B8F4C
     .set sInstance__Q25RKSYS3Mgr, 0x809B8F88
     .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info, 0x8060C89C
     .set addr_goString, 0x8089225D
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__Q25Audio10RSARPlayer, 0x809C2850
     .set sInstance__Q25Input7Manager , 0x809BD70C
     .set sInstance__Q25RKSYS3Mgr, 0x809BD748
     .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info , 0x8063DCBC
     .set addr_goString, 0x80899AED
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__Q25Input7Manager , 0x809BC76C
     .set sInstance__Q25Audio10RSARPlayer, 0x809C18B0
     .set sInstance__Q25RKSYS3Mgr, 0x809BC7A8
     .set SetTextBoxMessage__15LayoutUIControlFPCcUiPCQ24Text4Info , 0x8063D328
     .set addr_goString, 0x80898C4D
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__Q25Input7Manager , 0x809ABD4C
     .set sInstance__Q25Audio10RSARPlayer, 0x809B0E90
     .set sInstance__Q25RKSYS3Mgr, 0x809ABD88

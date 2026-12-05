@@ -14,13 +14,13 @@
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__Q23KMP7Manager, 0x809B8F28
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__Q23KMP7Manager, 0x809BD6E8
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__Q23KMP7Manager, 0x809BC748
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__Q23KMP7Manager, 0x809BBD28
 .else
     .abort
@@ -49,13 +49,13 @@ stwu sp, -0x10 (sp) # Original instruction
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__Q23KMP7Manager, 0x809B8F28
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__Q23KMP7Manager, 0x809BD6E8
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__Q23KMP7Manager, 0x809BC748
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__Q23KMP7Manager, 0x809BBD28
 .else
     .abort

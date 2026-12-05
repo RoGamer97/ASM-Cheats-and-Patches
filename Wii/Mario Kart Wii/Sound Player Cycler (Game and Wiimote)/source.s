@@ -6,20 +6,20 @@
 # NTSC-K 807E68BC
 
 .set region, 'e'
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set sInstance__Q25Audio10RSARPlayer, 0x809BDC10
     .set sInstance__Q25Input7Manager, 0x809B8F4C
 	.set OutputSoundToWiimote, 0x8070C1DC
 	.set playSound, 0x80701934
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set sInstance__Q25Audio10RSARPlayer, 0x809C2850
     .set sInstance__Q25Input7Manager , 0x809BD70C
 	.set OutputSoundToWiimote, 0x80713C80
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set sInstance__Q25Input7Manager , 0x809BC76C
     .set sInstance__Q25Audio10RSARPlayer, 0x809C18B0
 	.set OutputSoundToWiimote, 0x807132EC
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set sInstance__Q25Input7Manager , 0x809ABD4C
     .set sInstance__Q25Audio10RSARPlayer, 0x809B0E90
 	.set OutputSoundToWiimote, 0x80702028

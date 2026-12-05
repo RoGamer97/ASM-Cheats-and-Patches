@@ -388,25 +388,25 @@ stwu sp, -0x30(sp) # Original instruction
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling (E for NTSC-U, P for PAL, J for NTSC-J, K for NTSC-K). Lowercase letters can also be used.
 
-.if (region == 'E' || region == 'e') # RMCE
+.if (region == 'E' || region == 'e') 
     .set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
     .set addr_user_id_paneString, 0x8088FADC
     .set addr_lineColors, 0x808A44D4
     .set addr_regionID, 0x804267E7
     .set sInstance__Q25RKNet10Controller, 0x809BD918
-.elseif (region == 'P' || region == 'p') # RMCP
+.elseif (region == 'P' || region == 'p') 
     .set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
     .set addr_user_id_paneString, 0x808953D4
     .set addr_lineColors, 0x808A9DFC
     .set addr_regionID, 0x8042AB67
     .set sInstance__Q25RKNet10Controller, 0x809C20D8
-.elseif (region == 'J' || region == 'j') # RMCJ
+.elseif (region == 'J' || region == 'j') 
     .set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
     .set addr_user_id_paneString, 0x80894A24
     .set addr_lineColors, 0x808A8F5C  
     .set addr_regionID, 0x8042A4E7
     .set sInstance__Q25RKNet10Controller, 0x809C1138
-.elseif (region == 'K' || region == 'k') # RMCK
+.elseif (region == 'K' || region == 'k') 
     .set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
     .set addr_user_id_paneString, 0x808837E4
     .set addr_lineColors, 0x8089825C
