@@ -1,8 +1,6 @@
 ## Clear Exhaust Pipe Boost Particle After Damage
 
-Clears the exhaust pipe boost particle after damage. When you boost, the exhaust pipe boost particle duration is the same as the boost, however, when the boost is cleared by damage, the boost particle isn't cleared, but this is not a problem because boost doesn't last long enough for the particle to stay after damage.
-
-However, when using codes that enlarge the boost time (for example: Kart Status Stacker or Ultra Miniturbo), this is a problem because the boost particle will stay even after damage until the time runs out. This code fixes it by clearing the boost particle entirely after damage.
+Clears the exhaust pipe boost particle after damage. Useful for Pulsar packs with Ultra Miniturbo or codes that enlarge the boost duration.
 
 <details>
 <summary>NTSC-U</summary>

@@ -2,7 +2,7 @@
 
 CPUs/Online Players will have the same particles the local player has (high detail).
 
-There's a side effect where you will see random hit particles at random times (Likely hit particles that happened out of view being loaded and played).
+There's a side effect where you will see random hit particles and voices at random times (Likely hit particles that happened out of view being loaded and played).
 
 <details>
 <summary>NTSC-U</summary>

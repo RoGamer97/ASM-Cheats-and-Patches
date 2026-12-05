@@ -1,8 +1,8 @@
 ## Show Position in Live View
 
-Makes it so the position tracker is visible in Live View. This is in CTGP-R. I found this on my own (with guidance of FKW's source code).
+Makes it so the position tracker is visible in Live View.
 
-NOTE: There is a rare bug where when entering a Live View, the position isn't correct (example: Player is in 1st but it says they're in 7th). This happens because of how Live View works, since it doesn't start correctly on the finish line, checkpoints can break.
+NOTE: Sometimes, Live View position is desynced, so the wrong position will be shown.
 
 <details>
 <summary>NTSC-U</summary>

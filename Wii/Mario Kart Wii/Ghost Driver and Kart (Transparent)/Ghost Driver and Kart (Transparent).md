@@ -1,6 +1,6 @@
-## Water Splash When Landing
+## Ghost Driver and Kart (|Transparent)
 
-Makes the character and the vehicle transparent. First line by acaruso.
+Makes the character and the vehicle transparent. 1st line is by acaruso.
 
 <details>
 <summary>NTSC-U</summary>

@@ -1,6 +1,6 @@
 ## Lightning Only Shocks Players Ahead (Like Mario Kart World)
 
-Makes it so the Lightning will only shock players ahead of you, like the POW Block or how the Lightning works in Mario Kart World. Designed to not work in Battle.
+Makes it so the Lightning will only shock players ahead of you, like the POW Block or how the Lightning works in Mario Kart World. Does not work in Battle by design.
 
 <details>
 <summary>NTSC-U</summary>

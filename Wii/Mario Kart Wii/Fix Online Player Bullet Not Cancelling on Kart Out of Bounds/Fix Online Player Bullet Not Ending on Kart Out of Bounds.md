@@ -1,6 +1,6 @@
-## Fix Online Player Bullet Not Ending on Kart Out of Bounds
+## Fix Online Player Bullet Not Canceling on Kart Out of Bounds
 
-
+Fixes an issue where Bullet Bills from online player's using karts aren't canceled when getting counted of bounds. Normally, Bullet Bills are canceled when getting counted of bounds when using a kart.
 
 <details>
 <summary>NTSC-U</summary>

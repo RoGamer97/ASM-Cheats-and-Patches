@@ -1,6 +1,10 @@
 ## No Bike Turn Tilt
 
+Makes bikes not tilt when turning.
+
 # Local Player Only
+
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -55,6 +59,8 @@ C2576177 00000005
 </details>
 
 # Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

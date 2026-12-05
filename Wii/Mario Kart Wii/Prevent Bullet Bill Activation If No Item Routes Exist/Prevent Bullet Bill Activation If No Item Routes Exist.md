@@ -1,6 +1,6 @@
 ## Prevent Bullet Bill Activation If No Item Routes Exist
 
-Prevents Bullet Bills from being activated when used if the course has no item routes present. It can be used as an anti freeze. Works against other players Bullets (Even if they were delimited by hacks)
+Prevents Bullet Bills from being activated when used if the course has no item routes present. It can be used as an anti freeze.
 
 <details>
 <summary>NTSC-U</summary>

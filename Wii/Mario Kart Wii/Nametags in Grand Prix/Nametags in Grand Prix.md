@@ -1,6 +1,6 @@
 ## Nametags in Grand Prix
 
-Nametags will show in Grand Prix.
+Nametags are present in Grand Prix.
 
 <details>
 <summary>NTSC-U</summary>

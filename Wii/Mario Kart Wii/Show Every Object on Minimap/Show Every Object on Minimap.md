@@ -1,10 +1,8 @@
 ## Show Every Object on Minimap
 
-Makes every object visible on the minimap as a dot, similar to how it looks like in KMP editors. You can also change the color of the dots.
+Makes every object visible on the minimap as a dot.
 
-You can change the color and size of the dots. I
-I already released a code to force a specific object to be visible on the minimap (Show Item Boxes on Minimap https://mariokartwii.com/showthread.php?tid=2065&highlight=item+boxes) but not all of them. 
-You MUST use the "Show Battle Map Icons" code by CLF78 (I did not include it in my code to not take any credits and to make sure people are aware of his code. "Show Battle Map Icons" code by CLF78: https://mariokartwii.com/showthread.php?tid=1840)
+MUST use the "Show Battle Map Icons" code by CLF78 (https://mariokartwii.com/showthread.php?tid=1840)
 
 
 <details>

@@ -2,12 +2,9 @@
 
 Makes it so you can laser rapid fire spam items by holding the item use button.
 
-There are two versions of the code:
-
-* Code 1: When using item hack, status items are used every frame and throwable items are used every other frame (Use, don't use, use, don't use) - Stable version
-* Code 2: When using item hack, both status and throwable items are used every frame. Because of this, throwable items tend to brake on each other (Unless if using Impervious). Game may freeze when using triple items. Has a side effect where you can use items during the countdown - Less stable version
-
 # Every Other frame
+
+When using item hack, status items are used every frame and throwable items are used every other frame (Use, don't use, use, don't use) - Stable version
 
 <details>
 <summary>NTSC-U</summary>
@@ -46,6 +43,8 @@ There are two versions of the code:
 </details>
 
 # Every Frame
+
+When using item hack, both status and throwable items are used every frame. Because of this, throwable items tend to brake on each other (Unless if using Impervious). Game may freeze when using triple items. Has a side effect where you can use items during the countdown - Less stable version
 
 <details>
 <summary>NTSC-U</summary>

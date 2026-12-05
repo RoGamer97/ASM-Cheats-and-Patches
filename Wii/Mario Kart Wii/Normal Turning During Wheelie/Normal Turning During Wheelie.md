@@ -4,6 +4,8 @@ When wheeling, you can turn normally as if you weren't wheeling.
 
 # Local Player Only
 
+Only affects you and other local players in Multiplayer.
+
 <details>
 <summary>NTSC-U</summary>
 
@@ -53,6 +55,8 @@ C2576194 00000004
 </details>
 
 # Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

@@ -1,6 +1,6 @@
 ## Anti Freeze from VS Vehicles in Battle 
 
-Fixes the freeze when a VS vehicle is used in Battle.
+Fixes the freeze when VS vehicles are used in Battle.
 
 <details>
 <summary>NTSC-U</summary>

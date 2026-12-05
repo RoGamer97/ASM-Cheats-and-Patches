@@ -1,6 +1,6 @@
 ## No Lightning Flash v2
 
-This version of the code does not cause visual side effects that are caused with Anarion's code
+The screen won't flash and darken when a Lightning is used.
 
 <details>
 <summary>NTSC-U</summary>

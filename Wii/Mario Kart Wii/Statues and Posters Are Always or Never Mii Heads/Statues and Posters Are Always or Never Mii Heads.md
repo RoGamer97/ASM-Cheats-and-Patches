@@ -1,14 +1,12 @@
 ## Statues/Posters Are Always/Never Mii Heads
 
-Makes it so you can force if statues and posters will always have normal head or mii head. Posters and statues are separated, statues affect all tracks and some posters are shared with some tracks and some are individual courses. 
-Because of this there are two versions of the code, one that will force all statues and specific posters to be what you want and the other version you can force it on each individual track. You can remove specific lines or modify lines to remove specific tracks, everything will be referenced below.
-Before filling the values, read the information below the code.
+Makes it so you can force if statues and posters will always have normal head or mii head.
 
 
 # add hook, remake hook? update SS
 
 
-### Code 1 (All statues and course specific posters)
+### All statues and course specific posters
 
 <details>
 <summary>NTSC-U</summary>
@@ -126,7 +124,7 @@ Remove line of specific track if you want it to have normal behavior (normal hea
 ```
 </details>
 
-### Code 2 (Course specific statues and posters/signs)
+### Course specific
 
 <details>
 <summary>NTSC-U</summary>

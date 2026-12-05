@@ -1,6 +1,6 @@
 ## No Dragged Item Drop
 
-Dragged items cannot drop even if getting wheelie bumped, hit by star, shock etc
+Dragged items cannot drop even if getting wheelie bumped, hit by star, shock etc.
 
 <details>
 <summary>NTSC-U</summary>

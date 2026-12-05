@@ -1,11 +1,8 @@
 ## Invincibility Period Against Cars/Trucks Objects in All Slots
 
-By default, getting hit by anything grants the player invincibility to the objects kart_truck and car_body for a short duration of time on Moonview Highway slot only. 
-
-This code makes it this happens in all slots, so players will have the invincibility period against cars and trucks on custom tracks that are not on Moonview Highway slot.
+Makes invincibility period against cars and trucks on Moonview Highway slots happen on every slot.
 
 This code MUST be used with two other codes: Slot Specific Objects Work in All Slots (pylon01, sunDS, FireSnake and begoman_spike) and Any Track Works on Moonview Highway Slot (Remove Slot Object & Material Requirements) - The second code is NOT necessary if using Pulsar as it has a fix for this issue.
-
 
 <details>
 <summary>NTSC-U</summary>

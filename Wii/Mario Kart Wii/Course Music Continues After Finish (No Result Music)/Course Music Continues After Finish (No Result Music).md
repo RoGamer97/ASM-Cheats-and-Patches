@@ -1,6 +1,6 @@
 ## Course Music Continues After Finish (No Result Music)
 
-Makes it so when the finishing, the course music will continue to play instead of playing the result music. Cool when used with Sounds Continue After Finish
+Makes it so when the finishing, the course music will continue to play instead of playing the result music. Cool when used with the "Sounds Continue After Finish" code.
 
 <details>
 <summary>NTSC-U</summary>

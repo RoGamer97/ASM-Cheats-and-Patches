@@ -1,6 +1,6 @@
 ## Show Ice Cube on Online Players' Respawn (N64 Sherbet Land)
 
-Makes the ice cube that appears on local player's karts or CPU's karts when respawning in N64 Sherbet Land also appear on online players, just like it does for CPUs offline. Basically a game "fix"
+Makes the ice cube that appears on local player's and CPU's karts when respawning in N64 Sherbet Land also appear on online players, just like it does for CPUs offline.
 
 <details>
 <summary>NTSC-U</summary>

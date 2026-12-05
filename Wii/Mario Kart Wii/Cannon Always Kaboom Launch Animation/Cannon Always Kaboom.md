@@ -1,6 +1,6 @@
 ## Cannon Always Kaboom
 
-Makes cannoons always kaboom (Fire animation)
+Makes cannoons always kaboom (Fire animation).
 
 <details>
 <summary>NTSC-U</summary>

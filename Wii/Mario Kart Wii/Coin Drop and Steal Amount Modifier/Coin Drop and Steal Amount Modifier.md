@@ -5,6 +5,8 @@ Allows you to modify the amount of coins that are dropped or stolen.
 <details>
 <summary>NTSC-U</summary>
 
+Replace XX and YY with the amount (in hex).
+
 XX: Drop Amount
 YY: Steal Amount
 
@@ -17,9 +19,10 @@ YY: Steal Amount
 <details>
 <summary>PAL</summary>
 
+Replace XX and YY with the amount.
+
 XX: Drop Amount
 YY: Steal Amount
-
 ```
 04539B14 38A000XX
 04539BC8 38C000YY
@@ -28,6 +31,8 @@ YY: Steal Amount
 
 <details>
 <summary>NTSC-J</summary>
+
+Replace XX and YY with the amount (in hex).
 
 XX: Drop Amount
 YY: Steal Amount
@@ -40,6 +45,8 @@ YY: Steal Amount
 
 <details>
 <summary>NTSC-K</summary>
+
+Replace XX and YY with the amount (in hex).
 
 XX: Drop Amount
 YY: Steal Amount

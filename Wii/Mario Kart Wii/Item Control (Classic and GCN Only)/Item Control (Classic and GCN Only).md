@@ -1,18 +1,18 @@
 ## Item Control (Classic/GCN Only)
 
-Allows you to freeze items and select an item to control (move it horizontally and vertically) across the track. This code is designed to only work with Classic Controller and GCN controller.
+Allows freezing and selecting a frozen item to move horizontally and vertically, only for Classic Controller and GameCube Controller.
 
-Suppose you're in a race that has 6 items on the track: 3 Red Shells, 2 FIBs and 1 Bob-omb.
+Suppose you're in a race that has 6 items on the track: `3 Red Shells, 2 FIBs and 1 Bob-omb`.
 
-You want to freeze the items and control them, so, you press Y, items are now frozen and the timer's milliseconds now display the item obj ID of the item type you're controlling, which in this case, is the Red Shell since it's the lowest ID (1) of the item obj ID list.
+You want to freeze the items and control them, so, you press `Y`, items are now frozen and the timer's milliseconds now display the item obj ID of the item type you're controlling, which in this case, is the Red Shell since it's the lowest ID (1) of the item obj ID list.
 
 You are now controlling one of the three Red Shells on the track. The selected shell will display the team item light (The outline thingy around your team's item in Team VS/Battle Mode), that way you know what item you're controlling. Push Left Stick Up/Down to move the item vertically, push the Right Stick Up/Down/Left/Right to move the item horizontally. Note that the movement is based on the course's axis, not item direction, so it may be confusing at times.
 
-Press D-Pad Left/Right to decrease/increase what item of that type to control, for example, pressing D-Pad Right will now control the second Red Shell, press again, third one, press D-Pad Left, second one.
+Press `D-Pad Left/Right` to decrease/increase what item of that type to control, for example, pressing D-Pad Right will now control the second Red Shell, press again, third one, press D-Pad Left, second one.
 
-Press D-Pad Down/Up to decrease/increase what item type to control, for example, pressing D-Pad Up will now control one of the two FIBs, and the timer millisecond will now display 007, which is the FIB's item obj ID. Press it again, you're now controlling the Bob-omb, press it one more time, you're back to the Red Shells, press D-Pad Down, you're back to the FIBs.
+Press `D-Pad Down/Up` to decrease/increase what item type to control, for example, pressing D-Pad Up will now control one of the two FIBs, and the timer millisecond will now display 007, which is the FIB's item obj ID. Press it again, you're now controlling the Bob-omb, press it one more time, you're back to the Red Shells, press D-Pad Down, you're back to the FIBs.
 
-Press Y again, items are now unfrozen and will behave as normal. Timer millisecond is now working as intended as well.
+Press `Y` again, items are now unfrozen and will behave as normal. Timer millisecond is now working as intended as well.
 
 You can also throw items while items are frozen, and they'll be frozen too and can be controlled.
 

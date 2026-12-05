@@ -1,6 +1,6 @@
 ## See Own Nametags
 
-Makes it so you can see your own nametag at all times. If you change 3800006A to 38000000, you will not see nametag of the player you're spectating in Live View or Ghost Replay
+Makes it so you can see your own nametag.
 
 <details>
 <summary>NTSC-U</summary>

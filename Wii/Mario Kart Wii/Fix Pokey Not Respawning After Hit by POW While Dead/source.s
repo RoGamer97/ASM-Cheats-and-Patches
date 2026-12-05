@@ -8,9 +8,6 @@
 # NTSC-J 8077A2BC
 # NTSC-K 80769010
 
-# Pokeys can't shake if already
-# shaking
-
 # Add check for dead state to prevent shaking while 
 # dying/dead, to avoid the bug
 

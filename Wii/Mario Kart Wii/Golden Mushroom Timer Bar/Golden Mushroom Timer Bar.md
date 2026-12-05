@@ -1,6 +1,8 @@
 ## Golden Mushroom Timer Bar
 
+Shows a bar below the item slot indicating the Golden Mushroom's remaining duration.
 
+Requires custom Race.szs assets, so file modification is necessary. Those assets can be found in the Assets folder.
 
 <details>
 <summary>NTSC-U</summary>

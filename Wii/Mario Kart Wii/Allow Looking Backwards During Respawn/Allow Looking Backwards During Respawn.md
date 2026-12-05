@@ -1,6 +1,6 @@
 ## Allow Looking Backwards During Respawn
 
-Allows looking backwards during respawn (Lakitu dragging or dropping you).
+Allows looking backwards during respawn.
 
 <details>
 <summary>NTSC-U</summary>

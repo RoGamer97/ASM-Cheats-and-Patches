@@ -1,20 +1,16 @@
 ## Real-Time Globe Location, Country Flag & Region ID Customizer
 
-Lets you freely customize your globe location, country flag, and region ID in real time while in a Friend Room. These changes will stay applied for the rest of the game.
+Allows you to freely customize your globe location, country flag, and region ID in real time while in a Friend Room. These changes will stay applied for the rest of the game.
 
-When in a Friend Room, simply push the control stick to move your mii around the globe. Use D-Pad Up/Down to change your country flag, additionally, the country name will appear below your mii’s name. Use D-Pad Left/Right to change your region ID (which controls your in-game line color), and the country name text color changes to match the line color so you know which line color you have. You can also change the globe zoom to get different views. Mii movement speed varies based on the zoom level. Once you select your location, flag, and region ID, you can proceed to play the game with your new customizations.
+When in a Friend Room, push the `stick` to move your mii around the globe. Use `D-Pad Up/Down` to change your country flag, additionally, the country name will appear below your mii’s name. Use `D-Pad Left/Right` to change your region ID (which controls your in-game line color), and the country name text color changes to match the line color so you know which line color you have. You can also change the globe zoom to get different views. Mii movement speed varies based on the zoom level.
 
-Other players in the Friend Room won’t see your mii move, but they will see your updated location and flag once you send a message.
-
-The code ensures you are prioritized and can always customize without interruption. For example, if mii is inactive, invisible, has a message prompt, or someone else is sending a message, your mii will instantly appear and perform your actions (moving, changing flag or region ID, or zooming) as soon as you do any of them.
-
-I highly recommend using this code with Extended Regions mod (https://wiki.tockdom.com/wiki/Extended_Regions).
+I highly recommend using this code with Extended Regions mod (https://wiki.tockdom.com/wiki/Extended_Regions), or the "Display Country ID as Text for Regions Without Text" code.
 
 Action controls:
-Stick (or Wii Wheel Turn/Tilt): Move mii around globe
-D-Pad Down/Up: Change flag to previous/next (Hold for quick change)
-D-Pad Left/Right: Change region ID to previous/next
-HOME/START, Minus or X/ZR: Change globe zoom type (and move speed)
+* Stick (or Wii Wheel Turn/Tilt): Move mii around globe
+* D-Pad Down/Up: Change flag to previous/next (Hold for quick change)
+* D-Pad Left/Right: Change region ID to previous/next
+* HOME/START, Minus or X/ZR: Change globe zoom type (and move speed)
 
 NOTE: This code makes use of memory addresses 0x93700544 through 0x9370054F. Make sure no other codes you have equipped are using those addresses.
 

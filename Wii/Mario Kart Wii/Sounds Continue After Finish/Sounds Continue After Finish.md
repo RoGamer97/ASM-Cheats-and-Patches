@@ -1,6 +1,6 @@
 ## Sounds Continue After Finish
 
-After finishing a race/battle, sound effects will continue to play, except character voices, unless if using the Character Voices Play After Finish code. Cool when used with Course Music Continues After Finish (No Result Music) code.
+After finishing a race/battle, sound effects will continue to play, except character voices, unless if using the "Character Voices Play After Finish" code.
 
 <details>
 <summary>NTSC-U</summary>

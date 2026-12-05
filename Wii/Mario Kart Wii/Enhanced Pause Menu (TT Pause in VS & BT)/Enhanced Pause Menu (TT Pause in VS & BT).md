@@ -1,6 +1,8 @@
 ## Enhanced Pause Menu (Time Trials Pause in VS & Battle)
 
-Enhances the pause menu in VS and Battle - it actually is just the Time Trials pause, which allows you to restart races/battles, change course/stage and characters without having to abandon the progress of the race/battle, keeping points and race count. Note that changing characters will rechoose teams and CPU character/vehicles.
+Makes singleplayer VS and Battle use the Time Trials pause menu, allowing you to restart, change course and change characters.
+
+Note that changing characters will also reselect CPU characters, teams, and mode settings, but points and current race count will not be affected.
 
 <details>
 <summary>NTSC-U</summary>

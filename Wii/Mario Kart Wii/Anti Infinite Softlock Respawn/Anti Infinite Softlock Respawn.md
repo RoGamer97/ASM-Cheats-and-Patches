@@ -1,10 +1,12 @@
 ## Anti Infinite/Softlock Respawn
 
-Makes it so if you respawn in a point that makes you fall out of bounds before touching the ground, it will respawn you at the previous respawn point. If you get stuck at the first respawn point, you'll respawn at the start point.
+Makes it so if you respawn in a point that makes you fall out of bounds before touching the ground, you will respawn at the previous respawn point. 
+
+If you get stuck at the first respawn point, you'll respawn at the start point.
 
 This is only useful on Custom Tracks that make you respawn on a point that makes you immediately fall to your death without having the chance to touch the ground. Note that this code is only for this scenario: Falling in air boundary or solid boundary that is not ground (such as water and lava) during or after lakitu releases you but you have not touched the ground yet.
 
-Includes "Anti Freze from Invalid Respawn".
+Includes "Anti Freze from Invalid Respawn" code.
 
 <details>
 <summary>NTSC-U</summary>

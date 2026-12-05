@@ -1,10 +1,6 @@
 ## Show Your Respawn Boost Online
 
-When playing online, you can't see other player's respawn boost because it isn't sent online.
-
-With this code, when you perform a respawn boost, you'll send the standstill miniturbo boost to other players, meaning they will see your respawn boost and hear your character's dash voice.
-
-Does not cause side effects or any differences in your kart, safe code for legit gameplay.
+Sends a boost to other players when doing a respawn boost.
 
 <details>
 <summary>NTSC-U</summary>

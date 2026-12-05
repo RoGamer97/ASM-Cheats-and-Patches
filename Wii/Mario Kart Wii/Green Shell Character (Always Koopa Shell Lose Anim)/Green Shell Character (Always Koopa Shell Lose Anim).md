@@ -1,6 +1,6 @@
 ## Green Shell Character (Always Koopa Shell Lose Anim)
 
-Another silly and useless code. This code forces Koopa to do the losing animation, which is him going inside of his shell and never appearing again, thus, it looks like you're driving a green shell character. I had this idea after I had a memory of me recording that animation as a kid and pretending it was a custom character. 
+Forces Koopa Troopa to always be doing the losing animation, which is him being inside his shell, which looks like you're driving as a Green Shell item.
 
 <details>
 <summary>NTSC-U</summary>

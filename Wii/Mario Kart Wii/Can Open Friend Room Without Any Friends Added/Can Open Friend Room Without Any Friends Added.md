@@ -1,6 +1,6 @@
 ## Can Open Friend Room Without Any Friends Added
 
-Allows you to open a friend room when you have no friends added. Useful for debugging
+Allows you to open a friend room when you have no friends added.
 
 <details>
 <summary>NTSC-U</summary>

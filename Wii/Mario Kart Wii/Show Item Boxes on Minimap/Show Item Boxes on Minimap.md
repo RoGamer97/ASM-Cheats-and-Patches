@@ -1,6 +1,6 @@
 ## Show Item Boxes on Minimap
 
-Shows item boxes on minimap as cyan dots. Icon is accurate, it moves if item box is moving and disappears if item box has been broken.
+Shows item boxes on minimap as cyan dots.
 
 This code includes CLF78's "Show Battle Map Icons" code in order to work: https://mariokartwii.com/showthread.php?tid=1840
 

@@ -1,8 +1,10 @@
 ## No Speed Decrease When Shocked or Squished
 
-Makes the character do the 1st place win animation in star like Mario Kart DS.
+Kart speed won't be slower when shocked or squished.
 
 # Local Player Only
+
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -49,6 +51,8 @@ C2569E2C 00000003
 </details>
 
 # Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

@@ -1,8 +1,6 @@
 ## Play Invalid Sound on Replaced Item Decide
 
-When receiving a replaced item (Item replaced by Mushroom because of item limit being hit or online player denying your request), a "Rejected" sound (The one that plays when trying to start a Wii Wheel Only Tournament with another controller) will play instead of the regular item receive one.
-
-NOTE: The "Mushroom '''BUG''' (Not an actual bug)" is NOT a replaced item!
+When receiving a replaced item (Item replaced by Mushroom because of item limit being hit or online player denying your request), a "Rejected" sound (DUH DUH) will play instead of the regular item receive one.
 
 <details>
 <summary>NTSC-U</summary>

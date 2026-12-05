@@ -1,7 +1,10 @@
 ## Instant Voting Roulette Decide
 
+Makes the voting roulette instantly decide the course.
 
-# Instant 
+# Instant
+
+Instantly decides the course.
 
 <details>
 <summary>NTSC-U</summary>
@@ -41,6 +44,8 @@
 
 # Skip
 
+Skips the course decide and goes straight to race.
+
 <details>
 <summary>NTSC-U</summary>
 
@@ -72,5 +77,3 @@
 04631EDC 4800011C
 ```
 </details>
-
-[ASM source](source.s)

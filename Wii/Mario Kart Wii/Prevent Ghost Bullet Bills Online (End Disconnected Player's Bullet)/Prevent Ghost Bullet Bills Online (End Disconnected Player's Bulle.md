@@ -1,8 +1,6 @@
 ## Prevent Ghost Bullet Bills Online (End Disconnected Player's Bullet)
 
-Prevents an issue where when someone disconnects while in a Bullet, their Bullet will remain in play, following the course like normal, except that it's unsolid and it has no nametag or minimap icon (Ghost Bullet). When the Bullet ends, the disconnect player will shrink and vanish.
-
-Here's an occurence of an infinite Ghost Bullet, caused by a bad Custom Track item route that made the Bullet spin in place and never end because of "can't drop" setting: https://www.youtube.com/watch?v=dDSfkmfXgQk (The player disconnects at 00:20, but their Bullet remain in play for the rest of the race)
+Prevents an issue where when someone disconnects while in a Bullet Bill, their Bullet will remain in play, following the course like normal, except that it's unsolid and it has no nametag or minimap icon (Ghost Bullet). When the Bullet ends, the disconnect player will shrink and vanish.
 
 <details>
 <summary>NTSC-U</summary>

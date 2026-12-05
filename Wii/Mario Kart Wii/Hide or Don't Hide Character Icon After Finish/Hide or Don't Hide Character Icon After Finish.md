@@ -6,8 +6,9 @@ Allows you to choose between hiding the character icon of whoever has finished t
 <summary>NTSC-U</summary>
 
 Replace X with:
+
 0: Don't Hide Ghost Icon After Finish
-3: Hide Character Icon After Finish
+3: Hide Character Icon After Finish in Races
 
 ```
 047E1A00 3800000X
@@ -18,8 +19,9 @@ Replace X with:
 <summary>PAL</summary>
 
 Replace X with:
+
 0: Don't Hide Ghost Icon After Finish
-3: Hide Character Icon After Finish
+3: Hide Character Icon After Finish in Races
 
 ```
 047EB2AC 3800000X
@@ -30,8 +32,9 @@ Replace X with:
 <summary>NTSC-J</summary>
 
 Replace X with:
+
 0: Don't Hide Ghost Icon After Finish
-3: Hide Character Icon After Finish
+3: Hide Character Icon After Finish in Races
 
 ```
 047EA918 3800000X
@@ -42,8 +45,9 @@ Replace X with:
 <summary>NTSC-K</summary>
 
 Replace X with:
+
 0: Don't Hide Ghost Icon After Finish
-3: Hide Character Icon After Finish
+3: Hide Character Icon After Finish in Races
 
 ```
 047D966C 3800000X

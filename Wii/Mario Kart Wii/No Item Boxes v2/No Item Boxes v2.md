@@ -1,8 +1,8 @@
 ## No Item Boxes v2
 
-No item boxes will be present. Unlike Anarion's version, this version covers Toad's Factory conveyer belt item boxes and block boxes and disables item boxes the same way the game does in "No Item" mode.
+Item boxes won't be present on the course as if the "No Items" option was set.
 
-Items will still drop from objects, but if you don't want them to, you can just use the Force Specific Item Mode Anywhere code.
+Items will still drop from objects, but if you don't want them to, you can just use the "Force Specific Item Mode Anywhere" code.
 
 <details>
 <summary>NTSC-U</summary>

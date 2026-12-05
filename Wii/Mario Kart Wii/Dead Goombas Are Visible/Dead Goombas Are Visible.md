@@ -1,6 +1,6 @@
 ## Dead Goombas Are Visible
 
-Makes it so dead goombas are visible. When a goomba is dead, it is still moving, and will eventually respawn. With this code, dead goombas are visible and blinking, allowing you to avoid them, since they can respawn in front of you, causing you to hit them.
+Makes it so dead goombas are visible and blinking.
 
 <details>
 <summary>NTSC-U</summary>

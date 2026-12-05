@@ -1,19 +1,15 @@
 ## Infinite Item Wheel
 
-Makes you always have items. You can change what item to have by pressing buttons. The code is customizable to choose what controller and items you want, for all items in the game. You can assign a button to give you "Empty item", which will clear your slot and allow you to obtain normal items from box as if you disabled the code.
+Allows having infinite items and choosing what item to have based on button combinations. Code is customizable for you to choose what controller and buttons to use for what item.
 
-Note that the code is designed to only one controller at a time, so for example, if set to Nunchuk, the code will only work if using Nunchuk. Code will work individually for all players in Multiplayer, as long as they are using the controller that the code is set to (Example: 4P Multiplayer, the players using Nunchuk will be affected).
+It is recommended to build this code from source rather than modifying the assembled code.
 
-Unlike every other Always Have Item/Item Wheel hack, this version doesn't cause Triple Items to "corrupt" and eventually crash when dropped, because it gives items the correct way. 
-
-You can either manually modify the Gecko code by replacing the values below or build it from source (Highly recommended).
-
-If you want, you can use Item Cycler (Debug and Infinite) instead, which cycle through items with D-Pad and works for all controllers by default (Except Wii Wheel).
-
-Or to always have the same item (Infinite), use either Always Have Item (Unique Per Player) or Always Have Item (Local Players).
+I recommend using the "Item Cycler" code over this if you want to be able to use EVERY item with a SIMPLE button combination.
 
 <details>
 <summary>NTSC-U</summary>
+
+Please read this to modify the code (Scroll all the way down: https://mariokartwii.com/showthread.php?tid=2675&highlight=infinite+item+wheel)
 
 ```
 C278E95C 0000002C
@@ -66,6 +62,8 @@ SSTTUUVV WWXXYYZZ
 
 <details>
 <summary>PAL</summary>
+
+Please read this to modify the code (Scroll all the way down: https://mariokartwii.com/showthread.php?tid=2675&highlight=infinite+item+wheel)
 
 ```
 C2797968 0000002C
@@ -120,6 +118,8 @@ SSTTUUVV WWXXYYZZ
 <details>
 <summary>NTSC-J</summary>
 
+Please read this to modify the code (Scroll all the way down: https://mariokartwii.com/showthread.php?tid=2675&highlight=infinite+item+wheel)
+
 ```
 C2796FD4 0000002C
 7CBC2B78 808300C8
@@ -171,6 +171,8 @@ SSTTUUVV WWXXYYZZ
 
 <details>
 <summary>NTSC-K</summary>
+
+Please read this to modify the code (Scroll all the way down: https://mariokartwii.com/showthread.php?tid=2675&highlight=infinite+item+wheel)
 
 ```
 C2785D28 0000002C

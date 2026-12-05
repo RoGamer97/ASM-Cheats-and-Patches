@@ -1,8 +1,6 @@
 ## Skip Mode Select Option Online (Always VS)
 
 Makes it so when selecting Worldwide or Regional, you'll be redirected to the character selection instead of mode select. You'll always be in VS mode.
- 
-Useful for custom distributions that doesn't support Battle mode.
 
 <details>
 <summary>NTSC-U</summary>

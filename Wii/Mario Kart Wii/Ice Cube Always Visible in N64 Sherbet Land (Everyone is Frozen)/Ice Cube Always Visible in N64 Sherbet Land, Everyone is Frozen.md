@@ -1,9 +1,10 @@
 ## Ice Cube Always Visible in N64 Sherbet Land/Everyone is Frozen
 
-Makes the ice cube that appears when respawning in N64 Sherbet Land always visible (only in N64 Sherbet Land), as well as making the character/vehicle frozen color. Checks added to not work outside of N64 Sherbet Land because the game freezes, else, it would be only 3 lines. 
-
+Makes the ice cube shown when respawning always visible on karts in N64 Sherbet Land.
 
 # Local Player Only
+
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -74,6 +75,8 @@ C2683988 00000008
 </details>
 
 # Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

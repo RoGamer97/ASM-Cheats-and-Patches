@@ -8,11 +8,9 @@ Allows cycling through items.
 
 Cycling to "No Item" clears your current item.
 
-There are two versions of the code:
-
 ## Debug
 
-Recreation of the Debug Item Cycler feature from the Mario Kart 8/Deluxe debug build. Press the item use button to give yourself the last item cycled to. No item will be given if you've never cycled or if the last item cycled to is "No Item".
+Recreation of the Debug Item Cycler feature from Mario Kart 8/Deluxe debug builds. Press the item use button to give yourself the last item cycled to. No item will be given if you've never cycled or if the last item cycled to is "No Item".
 
 <details>
 <summary>NTSC-U</summary>

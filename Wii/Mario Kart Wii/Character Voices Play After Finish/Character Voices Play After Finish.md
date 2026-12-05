@@ -1,6 +1,6 @@
 ## Character Voices Play After Finish
 
-Allows character voices after finish, instead of being mute. if you want to hear your own voice, you need to use Sounds Continue After Finish, otherwhise you will only hear other player's voices after finish.
+Allows character voices after finish, instead of being mute. if you want to hear your own voice, you need to use the "Sounds Continue After Finish" code, otherwhise you will only hear other player's voices after finish.
 
 <details>
 <summary>NTSC-U</summary>

@@ -4,7 +4,7 @@ By default, tracks can only run on Moonview Highway slot if they have at least o
 
 This code removes those requirements, allowing any custom track to run on Moonview Highway slot (Anti Freeze).
 
-NOTE: This code may make the game use more memory!
+NOTE: This code may make the game use more memory! Code may be unstable.
 
 <details>
 <summary>NTSC-U</summary>

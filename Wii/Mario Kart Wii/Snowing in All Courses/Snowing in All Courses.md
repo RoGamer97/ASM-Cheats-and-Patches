@@ -1,6 +1,6 @@
 ## Snowing in All Courses
 
-Snow from DK Summit will be present in all tracks - snowing in all courses. To remove snow in DK Summit, change 01 to 00. Can be used with "Display Mushroom Gorge Clouds in Specific Slots" (and modifying it to be every slot) and it looks like a cold snow day
+Snow from DK Summit will be present on every course.
 
 <details>
 <summary>NTSC-U</summary>

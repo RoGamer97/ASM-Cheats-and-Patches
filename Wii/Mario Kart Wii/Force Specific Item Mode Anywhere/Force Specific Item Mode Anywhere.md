@@ -5,7 +5,8 @@ Forces a specific item mode setting anywhere, including online (but only affects
 <details>
 <summary>NTSC-U</summary>
 
-X: Mode
+Replace X with mode:
+
 0 = Balanced
 1 = Aggressive
 2 = Strategic
@@ -33,7 +34,8 @@ X: Mode
 <details>
 <summary>NTSC-J</summary>
 
-X: Mode
+Replace X with mode:
+
 0 = Balanced
 1 = Aggressive
 2 = Strategic
@@ -47,7 +49,8 @@ X: Mode
 <details>
 <summary>NTSC-K</summary>
 
-X: Mode
+Replace X with mode:
+
 0 = Balanced
 1 = Aggressive
 2 = Strategic

@@ -1,8 +1,6 @@
-## No Item Throw Spread / Recoil
+## No Item Throw Spread/Recoil
 
-Normally, throwing Bananas, Fake Item Boxes or Bob-ombs, they will randomly be spread/recoiled rather than always going straight ahead.
-
-This code removes this feature.
+This code disables the random item throw spread/recoil.
 
 <details>
 <summary>NTSC-U</summary>

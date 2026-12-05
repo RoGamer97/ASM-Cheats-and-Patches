@@ -7,8 +7,6 @@ If the value is 0000 (Default), then the item box will have the default respawn 
 
 Will not work on item boxes from other objects (example: Chain Chomps from DS Peach Gardens).
 
-This code is Wingcapman's request: https://mariokartwii.com/showthread.php?tid=2328
-
 <details>
 <summary>NTSC-U</summary>
 

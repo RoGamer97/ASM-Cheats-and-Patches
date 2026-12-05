@@ -1,8 +1,8 @@
 ## Online Pause Menu (Quit Online Races/Battles)
 
-Allows pausing the game when playing online and quitting at any time. Quitting will return you to the main online menu without having to reconnect. Note that you will lose VR/BR when quitting, so use this code with the Don't Lose VR/BR When Disconnecting code (by Bully).
+Allows pausing the game when playing online and quitting at any time. Quitting will return you to the main online menu without having to reconnect. 
 
-Works in Worldwides, Regionals, Friend Rooms and even in Live Views!
+Note that you will lose VR/BR when quitting, so use this code with the "Don't Lose VR/BR When Disconnecting" code (by Bully).
 
 <details>
 <summary>NTSC-U</summary>

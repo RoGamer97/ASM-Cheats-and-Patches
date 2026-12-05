@@ -2,7 +2,7 @@
 
 Makes Wigglers from Maple Treeway angry. Wigglers will have the angry red texture, will be blowing steam/smoke out of their nose and emitting the steam sound effect as well.
 
-This is a visual code and will not modify Wiggler's behavior.
+This is a visual code and does not modify Wiggler's behavior.
 
 <details>
 <summary>NTSC-U</summary>

@@ -1,6 +1,6 @@
 ## No Engine Pitch Sound Limit
 
-Disables the vehicle's engine pitch limit, if driving at max speed normally, no difference can be heard, but if using speed hacks, the pitch different is noticeable and the fastest you are, the highest the pitch is. This code will make the vehicle sound exactly the same when you use speed hacks in MKDS.
+Disables the vehicle's engine pitch limit. When using speed hacks, the engine pitch will get higher and higher like how it is in Mario Kart DS.
 
 <details>
 <summary>NTSC-U</summary>

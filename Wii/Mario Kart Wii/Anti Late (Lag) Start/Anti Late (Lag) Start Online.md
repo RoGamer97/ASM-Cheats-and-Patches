@@ -1,12 +1,6 @@
 ## Anti Late/Lag Start Online
 
-Avoids late lag starts in online races by starting the countdown as soon as all players are ready (When everyone sends the READY event).
-
-Normally, the countdown can only start once the starting camera is finished. So, if you load in late, you'll send the "READY" event before the camera is done. The countdown will start for everyone else, but yours will be delayed until the camera finishes, causing you to start later than everyone else.
-
-This code lets the countdown start as soon as everyone is ready, even if the camera isn’t done yet.
-
-It’s a remake of MrBean's (I believe) code from CTGP-R, and it works exactly the same. The code is safe for legit gameplay and doesn't cause any issues.
+Avoids late lag starts in online races by starting the countdown as soon as all players are ready (When everyone sends the READY event), instead of having the wait the camera pan to end.
 
 <details>
 <summary>NTSC-U</summary>

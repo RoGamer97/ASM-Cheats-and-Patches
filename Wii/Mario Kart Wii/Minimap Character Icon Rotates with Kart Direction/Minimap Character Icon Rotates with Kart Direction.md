@@ -2,15 +2,9 @@
 
 Makes minimap character icons rotate based on the direction the kart is facing, the same way the searchlight rotates.
 
-There are two versions of this code:
+### Local Player Only
 
-* Local players only: Only local player's character icons rotate.
-
-* Everyone: Everyone's character icons rotate
-
-Looks cool when used with Disable Minimap Searchlight code.
-
-### Local players only
+Only affects you, other local players in Multiplayer and the player you're watching in Live View.
 
 <details>
 <summary>NTSC-U</summary>
@@ -74,6 +68,8 @@ EC000028 83FC01C4
 
 
 ### Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

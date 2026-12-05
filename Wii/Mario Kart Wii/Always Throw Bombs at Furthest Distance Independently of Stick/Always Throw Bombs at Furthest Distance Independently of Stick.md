@@ -1,6 +1,6 @@
 ## Always Throw Bombs at Furthest Distance Independently of Stick
 
-Bob-ombs will always be thrown at the furthest distance without having to push the stick (or tilt the Wii Wheel) all the way up.
+Bob-ombs will always be thrown at the furthest distance without having to push the stick (or tilt the Wii Wheel) all the way.
 
 <details>
 <summary>NTSC-U</summary>

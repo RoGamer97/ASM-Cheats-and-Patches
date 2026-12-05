@@ -2,8 +2,6 @@
 
 Restores an unused sound that would when damaging Thwomps.
 
-Someone by the name of "DBlaze" found out that there's an unused sound referred to as "SE_CC_DOSSUN_V_DMG" internally (ID 0x246) that would SUPPOSELY play when a thwomp was hit (star, bomb or anything that hurts them). This code restores this behaviour.
-
 <details>
 <summary>NTSC-U</summary>
 

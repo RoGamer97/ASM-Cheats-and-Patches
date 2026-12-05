@@ -1,6 +1,6 @@
 ## Unmirrored Mirror Mode Online
 
-Makes it so mirror mode effect is disabled in online play - course is not mirrored in mirror mode for you, but it will for other players. It also inverts your kart's sent turning and other kart's receive turning (because turning is inverted in mirror) so you sent and receive the correct turning direction.
+Makes it so mirror is not mirrored online.
 
 <details>
 <summary>NTSC-U</summary>

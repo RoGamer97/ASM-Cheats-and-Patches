@@ -1,6 +1,6 @@
 ## Item Usage Allowed in Any State
 
-Allows you to use items in any state, example, while in cannon, damage, out of bounds, battle respawn/disconnect shrink or any other states that prevents item usage..
+Allows you to use items in any state, example, while in cannon, damage, out of bounds, battle respawn/disconnect shrink or any other states that prevents item usage.
 
 <details>
 <summary>NTSC-U</summary>

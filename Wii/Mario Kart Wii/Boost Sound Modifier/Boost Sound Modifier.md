@@ -7,7 +7,9 @@ Most kart sound effects can be replaced with this code.
 <details>
 <summary>NTSC-U</summary>
 
-XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). Example: 0110 is Star Hit Barrier
+XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). 
+
+Example: 0110 is Star Hit Barrier
 
 ```
 C2701950 00000003
@@ -20,7 +22,9 @@ C2701950 00000003
 <details>
 <summary>PAL</summary>
 
-XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). Example: 0110 is Star Hit Barrier
+XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). 
+
+Example: 0110 is Star Hit Barrier
 
 ```
 C27082F4 00000003
@@ -33,7 +37,9 @@ C27082F4 00000003
 <details>
 <summary>NTSC-J</summary>
 
-XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). Example: 0110 is Star Hit Barrier
+XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). 
+
+Example: 0110 is Star Hit Barrier
 
 ```
 C2707960 00000003
@@ -46,7 +52,9 @@ C2707960 00000003
 <details>
 <summary>NTSC-K</summary>
 
-XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). Example: 0110 is Star Hit Barrier
+XXXX: Revo Sound Index ID (in Hex. Look in revo_kart.brsar with BrawlBox/Crate). 
+
+Example: 0110 is Star Hit Barrier
 
 ```
 C26F669C 00000003

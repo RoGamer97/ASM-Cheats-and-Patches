@@ -1,6 +1,6 @@
 ## Force Specific Player Amount Coin Count 
 
-Forces the amount of coins of specific player count. For example, in Funky Stadium, coin count is 21 when 2 players are battling and 71 when 12 players are battling. This code allows you to force a speicifc player count for coin count, for example, forcing 12 player count will make 71 coins appear in 2, 3, 4, 5 etc player battles.
+Forces the amount of coins of specific player count. For example, in Funky Stadium, coin count is 21 when 2 players are battling and 71 when 12 players are battling.
 
 <details>
 <summary>NTSC-U</summary>

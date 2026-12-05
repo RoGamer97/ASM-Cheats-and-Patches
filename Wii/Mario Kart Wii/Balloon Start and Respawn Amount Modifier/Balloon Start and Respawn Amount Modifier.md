@@ -5,6 +5,8 @@ Allows you to modify the amount of balloons players start and respawn with.
 <details>
 <summary>NTSC-U</summary>
 
+Replace X and Y with the amount.
+
 X: Start Amount
 Y: Respawn Amount
 
@@ -18,6 +20,8 @@ Max is 5
 
 <details>
 <summary>PAL</summary>
+
+Replace X and Y with the amount.
 
 X: Start Amount
 Y: Respawn Amount
@@ -33,6 +37,8 @@ Max is 5
 <details>
 <summary>NTSC-J</summary>
 
+Replace X and Y with the amount.
+
 X: Start Amount
 Y: Respawn Amount
 
@@ -46,6 +52,8 @@ Max is 5
 
 <details>
 <summary>NTSC-K</summary>
+
+Replace X and Y with the amount.
 
 X: Start Amount
 Y: Respawn Amount

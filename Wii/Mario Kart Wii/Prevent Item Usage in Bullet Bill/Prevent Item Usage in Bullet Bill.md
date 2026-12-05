@@ -1,16 +1,10 @@
 ## Prevent Item Usage in Bullet Bill
 
-Prevents using items in Bullet Bill. It's useful because in most packs, "No Bullet Icon" is present, allowing you to get items in Bullet, however, there are two problems with this:
-* It may be unfair at times and out of place. By preventing the usage, you can get items, but you cannot use them until the Bullet ends.
-* Using status items will just waste them, for example: Using a Star or a Mushroom will just do nothing and you'll lose your item. This is the main reason why I made this code
-
-There are two versions of this code:
-* Every Item
-* Use/Non Throw Items Only (Mushroom, Triple Mushroom, Lightning, Star, Golden Mushroom, Mega Mushroom, Blooper, POW and Bullet Bill)
-
-Source code can be modified to add/remove items.
+Prevents using items in Bullet Bill.
 
 # Every Item
+
+Can't use any item in Bullet.
 
 <details>
 <summary>NTSC-U</summary>
@@ -45,6 +39,11 @@ Source code can be modified to add/remove items.
 </details>
 
 # Use/Non Throw Items Only
+
+Cannot use activation items in Bullet:
+* Mushrooms/Goldens
+* Star/Mega Mushroom/Bullet
+* POW/Blooper/Lightning
 
 <details>
 <summary>NTSC-U</summary>

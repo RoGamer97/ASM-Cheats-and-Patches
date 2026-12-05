@@ -1,6 +1,6 @@
 ## Can Trick Without Airtime
 
-Makes it so you can trick without airtime (on the ground), as long as you're on a trickable surface or using Trick Anywhere code
+Makes it so you can trick without airtime (on the ground), as long as you're on a trickable surface or using Trick Anywhere code.
 
 <details>
 <summary>NTSC-U</summary>

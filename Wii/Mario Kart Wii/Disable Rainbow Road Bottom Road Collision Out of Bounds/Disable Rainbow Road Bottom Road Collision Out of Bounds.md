@@ -1,6 +1,6 @@
-## Disable Rainbow Road's Bottom Road Respawn and Bullet Bill Cancel
+## Disable Rainbow Road Bottom Road Collision Out of Bounds
 
-Disables the respawn and Bullet Bill cancel when touching the bottom of Rainbow Road's road.
+Disables getting counted out of bounds and canceling Bullet when touching the bottom coliision of roads on Rainbow Road slot.
 
 <details>
 <summary>NTSC-U</summary>

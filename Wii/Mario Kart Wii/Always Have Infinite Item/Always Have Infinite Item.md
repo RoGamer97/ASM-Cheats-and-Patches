@@ -182,7 +182,7 @@ A0BC002C 00000000
 
 # Everyone
 
-Affects everyone (local players and CPUs). You can choose what item each player/CPU has, and even choose for that player/CPU to not be affected by the code.
+Affects everyone. You can choose what item each player/CPU has, and even choose for that player/CPU to not be affected by the code.
 
 <details>
 <summary>NTSC-U</summary>

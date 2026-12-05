@@ -1,10 +1,6 @@
 ## Fix Explosion Camera Bug for No Invincibility Frames (No Hit Delay)
 
-Fixes an issue where the explosion camera is stuck even after the explosion damage ends, caused by getting hit by a damage type different than explosion while in explosion damage when using No Invincibility Frames code (aka No Hit Delay).
-
-This happens because the game only clears the explosion camera after the explosion damage ends, however, if getting hit by another damage type replaces the damage, so the explosion damage end never gets to happen, causing the camera to not be cleared.
-
-The fix simply clears the explosion camera after any damage type is cleared. 
+Fixes a bug where the explosion camera stays after an explosion damage ends, caused by getting hit by a damage type different than explosion while in explosion damage when using No Invincibility Frames code (aka No Hit Delay).
 
 <details>
 <summary>NTSC-U</summary>

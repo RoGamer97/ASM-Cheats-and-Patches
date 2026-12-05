@@ -1,6 +1,6 @@
 ## Display Unknown Country Flag for Regions Without Flag
 
-Makes it so if a region has no flag or the player has flag display is disabled, it will display the "Country Unknown" flag instead (Unused flag).
+Makes it so if a region has no flag or the player has flag display is disabled, it will display the unused "Country Unknown" flag instead.
 
 <details>
 <summary>NTSC-U</summary>

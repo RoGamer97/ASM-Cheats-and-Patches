@@ -1,6 +1,6 @@
 ## No Team Invincibility
 
-Removes team invincibility, allowing to hit teammates and yourself, as well as other things like shells targetting, passing TCs and more... Does NOT include point gaining.
+Removes team invincibility, allowing to hit teammates and yourself, as well as other things like shells targetting, passing TCs and more. You will not gain points by hitting teammates.
 
 <details>
 <summary>NTSC-U</summary>

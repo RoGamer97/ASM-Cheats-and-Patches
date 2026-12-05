@@ -5,6 +5,8 @@ Allows you to modify the character opacity on the minimap. You can modify both t
 <details>
 <summary>NTSC-U</summary>
 
+Replace XX and YY with opacities:
+
 XX: Local Players - default is FF (255)
 YY: Other Players - default is A0 (160)
 
@@ -18,6 +20,8 @@ YY: Other Players - default is A0 (160)
 
 <details>
 <summary>PAL</summary>
+
+Replace XX and YY with opacities:
 
 XX: Local Players - default is FF (255)
 YY: Other Players - default is A0 (160)
@@ -33,6 +37,8 @@ YY: Other Players - default is A0 (160)
 <details>
 <summary>NTSC-J</summary>
 
+Replace XX and YY with opacities:
+
 XX: Local Players - default is FF (255)
 YY: Other Players - default is A0 (160)
 
@@ -46,6 +52,8 @@ YY: Other Players - default is A0 (160)
 
 <details>
 <summary>NTSC-K</summary>
+
+Replace XX and YY with opacities:
 
 XX: Local Players - default is FF (255)
 YY: Other Players - default is A0 (160)

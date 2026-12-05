@@ -1,8 +1,10 @@
 ## Moving Road Doesn't Move Kart
 
-When standing in a moving road, it won't move the kart. Moving roads are Toad's Factory conveyor belts, Coconut Mall escalators and both Koopa Cape and DS Yoshi Falls and waterfalls. Be aware that they will still behave as normal (You will gain speed from them). This is actually in the game; when in a star (and mega I suppose), these objects won't move you. Code has a filter to pick who to affect.
+Kart won't be moved when standing on moving roads, such as Toad's Factory conveyor belts, Coconut Mall escalators and both Koopa Cape and DS Yoshi Falls and waterfalls.
 
 # Local Player Only
+
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -66,6 +68,8 @@ C2585BC0 00000003
 </details>
 
 # Everyone
+
+Affects everyone.
 
 <details>
 <summary>NTSC-U</summary>

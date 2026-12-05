@@ -1,6 +1,6 @@
 ## No Toadette Ponytail (Hair)
 
-Removes Toadette hair. Can be used for character replacement without needing to add hair model (which if missing, crashes). Can add hair to other characters by changing compare or making hook for multiple characters, as long as hair model is added.
+Removes Toadette ponytail.
 
 <details>
 <summary>NTSC-U</summary>

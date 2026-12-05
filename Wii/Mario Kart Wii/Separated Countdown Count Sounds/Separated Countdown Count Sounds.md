@@ -1,11 +1,16 @@
 ## Separated Countdown Count Sounds
 
-Separates the countdown count sounds to allow the user to play different sounds (and any) on each count number. This is useful for modders who want to customize their countdown sounds to have a voice saying the number (inspired on the old classic starting music song edit). This will work in Battle as well. The values are the revo_kart.brsar index of the song - adding new entries should work for this. 
+Separates the countdown count sounds to allow the user to play different sounds (and any) on each count number.
 
 <details>
 <summary>NTSC-U</summary>
 
-XXX/YYY/ZZZ: 3, 2, 1 Sound (Revo Index ID)
+
+Replace XXX, YYY and ZZZ with sound's revo index ID:
+
+XXX: 3
+YYY: 2
+ZZZ: 1
 
 ```
 C2835D50 00000004
@@ -19,7 +24,11 @@ C2835D50 00000004
 <details>
 <summary>PAL</summary>
 
-XXX/YYY/ZZZ: 3, 2, 1 Sound (Revo Index ID)
+Replace XXX, YYY and ZZZ with sound's revo index ID:
+
+XXX: 3
+YYY: 2
+ZZZ: 1
 
 ```
 C28577E0 00000004
@@ -33,8 +42,11 @@ C28577E0 00000004
 <details>
 <summary>NTSC-J</summary>
 
-XXX/YYY/ZZZ: 3, 2, 1 Sound (Revo Index ID)
+Replace XXX, YYY and ZZZ with sound's revo index ID:
 
+XXX: 3
+YYY: 2
+ZZZ: 1
 ```
 C2856E4C 00000004
 38800XXX 2C060001
@@ -47,7 +59,11 @@ C2856E4C 00000004
 <details>
 <summary>NTSC-K</summary>
 
-XXX/YYY/ZZZ: 3, 2, 1 Sound (Revo Index ID)
+Replace XXX, YYY and ZZZ with sound's revo index ID:
+
+XXX: 3
+YYY: 2
+ZZZ: 1
 
 ```
 C2845BA0 00000004

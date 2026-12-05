@@ -1,6 +1,6 @@
 ## Skip/Instant Bubble Formation
 
-Skips the bubble animation that shows around the earth and gets in place before showing the players. Useful to be used with "Online Player Bubble Skip Time Modifier" (https://mariokartwii.com/showthread.php?tid=2125).
+Skips the bubble animation that shows around the earth and gets in place before showing the players, saving some time.
 
 <details>
 <summary>NTSC-U</summary>

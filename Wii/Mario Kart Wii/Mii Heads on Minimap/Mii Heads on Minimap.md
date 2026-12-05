@@ -1,6 +1,6 @@
 ## Mii Heads on Minimap
 
-Shows Mii Heads on Minimap instead of the character icon. This version is short and also affects every local player and ghosts. CPUs are not affected.
+Shows Mii Heads on Minimap instead of the character icon. CPUs are not affected.
 
 <details>
 <summary>NTSC-U</summary>

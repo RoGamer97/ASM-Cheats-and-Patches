@@ -1,6 +1,6 @@
 ## Worldwide/Regional Opponent Zoom in Regional/Worldwide
 
-This code allows you to force the Worldwide opponent reveal zoom in Regionals or Regional opponent reveal zoom in Worldwides. For reference: Worldwide zoom is more zoomed out and earth spins when going to next opponent, while Regional zoom is more zoomed in and does not spin when going to next opponent.
+Allows you to force the Worldwide opponent reveal zoom in Regionals or Regional opponent reveal zoom in Worldwides.
 
 <details>
 <summary>NTSC-U</summary>

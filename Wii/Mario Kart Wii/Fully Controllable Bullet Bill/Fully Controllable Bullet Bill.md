@@ -1,5 +1,6 @@
 ## Fully Controllable Bullet Bill
 
+Allows controlling the Bullet Bill as if you weren't in one (driving a kart/bike).
 
 # Normal
 

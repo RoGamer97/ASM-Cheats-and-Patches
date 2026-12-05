@@ -1,13 +1,14 @@
 ## Online Player Bubble Skip Time Modifier
 
-Modifies how long until the bubble skips to the next player when seeing opponents in a Worldwide or Regional. Can be made instant to skip viewing players and going directly to live view/player screen. You can also use the "No "All opponents have been found" Text / Skip" code to skip the wait after all opponents are shown and the "Skip / Instant Bubble Formation" code to skip the bubble animation to get in place before it shows the players.
+Modifies how long until the bubble skips to the next player when seeing opponents in a Worldwide or Regional.
 
 <details>
 <summary>NTSC-U</summary>
 
-Time in Frames:
-XX: How long until bubble skips to next player (original is 0x78)
-YY: How long until bubble skips to next player when pressing A (original is 0x3C)
+Replace XX and YY with seconds (in hex).
+
+XX: How long until bubble skips to next player (original is 0x78 -> 120 frames -> 2 seconds)
+YY: How long until bubble skips to next player when pressing A (original is 0x3C -> 60 frames -> 1 second)
 
 ```
 005E4D73 000000XX
@@ -18,9 +19,10 @@ YY: How long until bubble skips to next player when pressing A (original is 0x3C
 <details>
 <summary>PAL</summary>
 
-Time in Frames:
-XX: How long until bubble skips to next player (original is 0x78)
-YY: How long until bubble skips to next player when pressing A (original is 0x3C)
+Replace XX and YY with seconds (in hex).
+
+XX: How long until bubble skips to next player (original is 0x78 -> 120 frames -> 2 seconds)
+YY: How long until bubble skips to next player when pressing A (original is 0x3C -> 60 frames -> 1 second)
 
 ```
 00609647 000000XX
@@ -31,9 +33,10 @@ YY: How long until bubble skips to next player when pressing A (original is 0x3C
 <details>
 <summary>NTSC-J</summary>
 
-Time in Frames:
-XX: How long until bubble skips to next player (original is 0x78)
-YY: How long until bubble skips to next player when pressing A (original is 0x3C)
+Replace XX and YY with seconds (in hex).
+
+XX: How long until bubble skips to next player (original is 0x78 -> 120 frames -> 2 seconds)
+YY: How long until bubble skips to next player when pressing A (original is 0x3C -> 60 frames -> 1 second)
 
 ```
 00608DBB 000000XX
@@ -44,9 +47,10 @@ YY: How long until bubble skips to next player when pressing A (original is 0x3C
 <details>
 <summary>NTSC-K</summary>
 
-Time in Frames:
-XX: How long until bubble skips to next player (original is 0x78)
-YY: How long until bubble skips to next player when pressing A (original is 0x3C)
+Replace XX and YY with seconds (in hex).
+
+XX: How long until bubble skips to next player (original is 0x78 -> 120 frames -> 2 seconds)
+YY: How long until bubble skips to next player when pressing A (original is 0x3C -> 60 frames -> 1 second)
 
 
 ```

@@ -1,35 +1,12 @@
 ## Show Kart Status Effects on Minimap
 
-Shows kart status effects on the character icon on the minimap, similar to Mario Kart DS, Mario Kart 7, Mario Kart 8/Deluxe and Mario kart World, but in a more expansive way.
+More kart status effects are shown on the minimap, such as being in a Star, Mega Mushroom, Bullet, Inked, Shocked, Squishedand blinking in Battle mode.
 
-This is an update that improves EVERY feature and fixes an issues, plus, now there are two versions of this code; however, before explaining the differences, the things that are the same in both versions will be explained:
+### Fancy
 
-* Icons dynamically scale in real time according to the kart’s size to match it. For example, using a Mega causes the icon to grow, while shrinking from Mega causes the icon to shrink. These same rules apply to any effect that changes kart size, such as Shock (making the icon small), Squish (making the icon flat), or Battle Vanish Shrink (making the icon shrink and vanish). Additionally, when an online player disconnects or a ghost finishes the race in Time Trials, instead of the icon instantly disappearing, you can see the icon actually shrink and vanish.
+Requires custom Race.szs assets, to show Star and Bullet icons, so file modification is necessary. Those assets can be found in the Assets folder.
 
-* When in a Star, the character icon will have an outline with the star's color from the kart, as well as the transparency. That way, you can know if it's ending or not. (NOTE: Transparency may not look perfect if using custom star color. Please refer to source code if this is the case)
-
-* If inked, the character icon turns completely black. When invisible (blink) in Battle mode, the icon becomes fully invisible.
-
-Now, the other things that are different based on the two versions of the code:
-
-Code 1: Uses custom Race.szs assets from Mario Kart 7, so file modification is necessary
-* When in a Star, a star icon will rotate around the character icon.
-* When in a Bullet, the character icon will become a Bullet icon.
-* Unlike Code 2, it supports team mode when in a Star or Bullet.
-The code is longer and requires custom files, but in-game visuals are much nicer.
-
-Code 2: Doesn't use custom Race.szs assets, so no custom files are needed
-* When in a Bullet, the character icon will have a black outline indicating that they are in a Bullet.
-* When in a Star or Bullet, the outline will override the team outline, meaning that you cannot see what team the player is on in these states. 
-* Code 1 shows Star and Bullet icons (thanks to custom assets) with the team outline color, allowing you to know what team they’re on.
-
-So, to shorten things up:
-* Code 1 is fancier because it uses custom assets and allows seeing the player's team when in Star or Bullet, but the code is longer.
-* Code 2 is lighter since it doesn't require custom files and has shorter code, but it's still very nice.
-
-A zip with assets is attached to the original post in MKWii.com (https://mariokartwii.com/showthread.php?tid=2495&pid=18338#pid18338), you can find it at the bottom of the post or using this link (https://mariokartwii.com/attachment.php?aid=55). You need to replace them in to your Race.szs file. Assets for both Kart Status Effects on Minimap and 1st Place Crown on Minimap/Nametag
-
-### Code 1 (Fancier, custom assets - ONLY USE IF YOU'RE USING CUSTOM ASSETS RACE.SZS!!!!!!)
+Also allows seeing the player's team when in Star or Bullet.
 
 <details>
 <summary>NTSC-U</summary>
@@ -488,7 +465,11 @@ C03E0000 00000000
 </details>
 
 
-### Code 2 (Lighter, no custom assets)
+### light
+
+Does not require custom Race.assets assets, but Star and Bullets won't have icons, only outlines.
+
+Doesn't allow seeing the player's team when in Star or Bullet.
 
 <details>
 <summary>NTSC-U</summary>

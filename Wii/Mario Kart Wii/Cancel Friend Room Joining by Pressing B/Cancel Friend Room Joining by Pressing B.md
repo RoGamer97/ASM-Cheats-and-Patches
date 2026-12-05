@@ -1,6 +1,6 @@
 ## Cancel Friend Room Joining by Pressing B
 
-Allows you to cancel a friend room join by pressing B. It will simply give you the "Couldn't meet up with this friend." error. Useful if you accidentally clicked to join a friend room, if the joining is taking too long or if you know the room is no longer open but it is still joining.
+Allows you to cancel a friend room join by pressing B. It will simply give you the "Couldn't meet up with this friend." error.
 
 <details>
 <summary>NTSC-U</summary>
