@@ -2,7 +2,7 @@
 
 Allows pausing the game when playing online and quitting at any time. Quitting will return you to the main online menu without having to reconnect. 
 
-Note that you will lose VR/BR when quitting, so use this code with the "Don't Lose VR/BR When Disconnecting" code (by Bully).
+Note that you will lose VR/BR when quitting, so use this code with the "Don't Lose [VR](https://mariokartwii.com/showthread.php?tid=57)/[BR](https://mariokartwii.com/showthread.php?tid=178&highlight=BR+when+disconnecting) When Disconnecting" code by Bully.
 
 <details>
 <summary>NTSC-U</summary>
