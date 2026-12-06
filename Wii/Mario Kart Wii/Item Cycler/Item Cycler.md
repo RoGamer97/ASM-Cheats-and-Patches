@@ -2,9 +2,11 @@
 
 Allows cycling through items.
 
-* Wii Wheel: Not supported.
-* Nunchuk: Press `D-Pad Left/Right` to cycle through items.
-* Classic Controller/GameCube Controller: Hold `Y` and press `D-Pad Left/Right` to cycle through items.
+Buttons to press for each controller:
+
+* Wii Wheel: Not supported
+* Nunchuk: `D-Pad Left/Right`
+* Classic Controller/GameCube Controller: Hold `Y` and press `D-Pad Left/Right`
 
 Cycling to "No Item" clears your current item.
 

@@ -4,6 +4,8 @@ Allows you to cycle your kart status between infinite shock and infinite crush b
 
 Press the cycle button to set infinite shock. Press the button again to clear shock and set infinite crush. Press the button again to clear crush and kart is now back to normal. Press button again to repeat this cycle.
 
+Buttons to press for each controller:
+
 * Wii Wheel / Nunchuk: B + Minus
 * Classic Controller: ZL + Minus
 * GameCube Controller: Y + R
