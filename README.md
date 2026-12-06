@@ -8,16 +8,6 @@ You'll find a variety of codes, including quality-of-life improvements, gameplay
 
 It only includes codes made by me.
 
-## Consoles
-
-Codes for the following consoles:
-
-- [3DS](./3DS)
-- [DS](./DS)
-- [GameCube](./GameCube)
-- [Switch](./Switch)
-- [Wii](./Wii)
-
 ## Update in Progress
 
 > [!IMPORTANT]
@@ -43,11 +33,18 @@ Source code is only included for codes that use hooks. If a code only has instru
 Games that had their codes updated and source code included after **May 27, 2026**:
 
 - **[GameCube]** Mario Kart: Double Dash!! (Retail & Debug)
+- **[Wii]** Mario Kart Wii
 - **[Wii]** Need for Speed Nitro (Retail & Prototype)
-- **[Switch]** Mario Kart 8 Deluxe (v3.0.5)
+- **[Switch]** Mario Kart 8 Deluxe (v3.0.5 & above)
 - **[Switch]** Splatoon 2
 
 ---
+
+## Report Issues
+
+> [!IMPORTANT]
+> If you find a bug or issue with any code/patch, please [open an issue](https://github.com/RoGamer97/ASM-Cheats-and-Patches/issues) so I can investigate and fix it. Bug reports are greatly appreciated and help me keep the codes and patches working as intended. 
+
 
 Please enjoy these codes as much as I enjoyed making them!
 
