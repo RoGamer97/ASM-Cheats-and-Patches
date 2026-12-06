@@ -9,22 +9,27 @@
 # NTSC-J 80797444
 # NTSC-K 80786198
 
-# Skips code if not local player kart, 
+# Skips the code if not local player kart, 
 # using a Wii Wheel or slot is spinning
 
-# Press D-Pad to cycle through items,
-# if using Classic Controller or
-# GameCube Controller, Y must be held too
+# Press D-Pad Left/Right to cycle through items,
+# if using Classic Controller or GameCube Controller,
+# Y must be held too
 
-# Press the item use button to give the last cycled item, as long as it's
-# not the "No Item", no item is on slot and slot is not spinning
+# Press the item use button to give the last cycled item, 
+# as long as it's not the "No Item", stock is empty and 
+# no item is being dragged/rotating the kart 
 
-# When cycling, increment/decrement the current item index and
-# store to padding, also clear the stock
+# Cycling:
+# Increment/decrement the current cycled item index
+# and store it in a padding byte
+# Wrap it between 0 and the last index of the list
+# Clear stock and destroy spawned items from drop
+# that haven't dropped yet because of drop delay
 
 # Giving item (cycling or item use button):
-# Get the item from the array of items by index and set it to stock, if the item is
-# "No Item", don't set it
+# Get the item from the array of items by index and set it to stock, 
+# if the item is "No Item", don't set it
 
 
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
@@ -72,18 +77,18 @@
 
 .set ITEMTYPE_NONE, 0x10
 
-.set BUTTON_UPPERHALF_DPAD_LEFT, 0x20
-.set BUTTON_UPPERHALF_DPAD_RIGHT, 0x40
+.set ITEMSLOTSTATE_STOPPED, 0
 
-.set BUTTON_Y_GCN, 0x800
-.set BUTTON_Y_CLASSIC, 0x20
+.set BUTTON_UPPERHALF_DPAD_LEFT, 1 << 5  # 0x20
+.set BUTTON_UPPERHALF_DPAD_RIGHT, 1 << 6 # 0x40
+
+.set BUTTON_Y_GCN, 1 << 11 	  # 0x800
+.set BUTTON_Y_CLASSIC, 1 << 5 # 0x20
 
 .set CONTROLLER_WIIWHEEL, 0
 .set CONTROLLER_CLASSIC, 2
 
-.set ITEMSLOT_STATE_STOPPED, 0
-
-.set KARTITEM_FLAGS_USE_BUTTON_TRIG, 0x40
+.set KARTITEM_FLAGS_USE_BUTTON_TRIG, 1 << 6 # 0x40
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
@@ -105,7 +110,7 @@ cmpwi r5, CONTROLLER_WIIWHEEL
 beq end
 
 lwz r0, 0x58 (r29)
-cmpwi r0, ITEMSLOT_STATE_STOPPED
+cmpwi r0, ITEMSLOTSTATE_STOPPED
 bne end
 
 lbz r4, 0xB3 (r29)
@@ -227,19 +232,23 @@ lhz r0, 0xC (r29) # Original instruction
 # NTSC-J 80797444
 # NTSC-K 80786198
 
-# Skips code if not local player kart, 
+# Skips the code if not local player kart, 
 # using a Wii Wheel or slot is spinning
 
-# Press D-Pad to cycle through items,
-# if using Classic Controller or
-# GameCube Controller, Y must be held too
+# Press D-Pad Left/Right to cycle through items,
+# if using Classic Controller or GameCube Controller,
+# Y must be held too
 
-# When cycling, increment/decrement the current item index and
-# store to padding, also clear the stock
+# Cycling:
+# Increment/decrement the current cycled item index
+# and store it in a padding byte
+# Wrap it between 0 and the last index of the list
+# Clear stock and destroy spawned items from drop
+# that haven't dropped yet because of drop delay
 
 # Giving item (Cycling or stock is empty):
-# Get the item from the array of items by index and set it to stock, if the item is
-# "No Item", don't set it
+# Get the item from the array of items by index and set it to stock, 
+# if the item is "No Item", don't set it
 
 
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
@@ -287,18 +296,18 @@ lhz r0, 0xC (r29) # Original instruction
 
 .set ITEMTYPE_NONE, 0x10
 
-.set BUTTON_UPPERHALF_DPAD_LEFT, 0x20
-.set BUTTON_UPPERHALF_DPAD_RIGHT, 0x40
+.set ITEMSLOTSTATE_STOPPED, 0
 
-.set BUTTON_Y_GCN, 0x800
-.set BUTTON_Y_CLASSIC, 0x20
+.set BUTTON_UPPERHALF_DPAD_LEFT, 1 << 5  # 0x20
+.set BUTTON_UPPERHALF_DPAD_RIGHT, 1 << 6 # 0x40
+
+.set BUTTON_Y_GCN, 1 << 11 	  # 0x800
+.set BUTTON_Y_CLASSIC, 1 << 5 # 0x20
 
 .set CONTROLLER_WIIWHEEL, 0
 .set CONTROLLER_CLASSIC, 2
 
-.set ITEMSLOT_STATE_STOPPED, 0
-.set ITEMSLOT_STATE_SPIN, 1
-.set ITEMSLOT_STATE_LAST_SPIN, 2
+.set KARTITEM_FLAGS_USE_BUTTON_TRIG, 1 << 6 # 0x40
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
@@ -319,7 +328,7 @@ cmpwi r5, CONTROLLER_WIIWHEEL
 beq end
 
 lwz r0, 0x58 (r29)
-cmpwi r0, ITEMSLOT_STATE_STOPPED
+cmpwi r0, ITEMSLOTSTATE_STOPPED
 bne end
 
 lbz r4, 0xB3 (r29)
