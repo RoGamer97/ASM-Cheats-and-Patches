@@ -9,57 +9,57 @@ Only affects you and other local players in Multiplayer.
 <details>
 <summary>NTSC-U</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C258B948 00000009
@@ -78,57 +78,57 @@ XXYYZZ00 7C8802A6
 <details>
 <summary>PAL</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C259216C 00000009
@@ -147,57 +147,57 @@ XXYYZZ00 7C8802A6
 <details>
 <summary>NTSC-J</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C2591AEC 00000009
@@ -216,57 +216,57 @@ XXYYZZ00 7C8802A6
 <details>
 <summary>NTSC-K</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C25801C4 00000009
@@ -289,57 +289,57 @@ Affects everyone.
 <details>
 <summary>NTSC-U</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C258B948 00000004
@@ -353,57 +353,57 @@ C258B948 00000004
 <details>
 <summary>PAL</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C259216C 00000004
@@ -417,57 +417,57 @@ C259216C 00000004
 <details>
 <summary>NTSC-J</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C2591AEC 00000004
@@ -481,57 +481,57 @@ C2591AEC 00000004
 <details>
 <summary>NTSC-K</summary>
 
-Replace XXYYZZ00 with character IDs for each weight stat.
+Replace XXYYZZ00 with character IDs for each weight stat.  
 
-XX: Small
-YY: Medium
-ZZ: Heavy
+XX: Small  
+YY: Medium  
+ZZ: Heavy  
 
-00 = Mario
-01 = Baby Peach
-02 = Waluigi
-03 = Bowser
-04 = Baby Daisy
-05 = Dry Bones
-06 = Baby Mario
-07 = Luigi
-08 = Toad
-09 = Donkey Kong
-0A = Yoshi
-0B = Wario
-0C = Baby Luigi
-0D = Toadette
-0E = Koopa
-0F = Daisy
-10 = Peach
-11 = Birdo
-12 = Diddy Kong
-13 = King Boo
-14 = Bowser Jr.
-15 = Dry Bowser
-16 = Funky Kong
-17 = Rosalina
-18 = S Mii AM
-19 = S Mii AF
-1A = S Mii BM
-1B = S Mii BF
-1C = S Mii CM
-1D = S Mii CF
-1E = M Mii AM
-1F = M Mii AF
-20 = M Mii BM
-21 = M Mii BF
-22 = M Mii CM
-23 = M Mii CF
-24 = L Mii AM
-25 = L Mii AF
-26 = L Mii BM
-27 = L Mii BF
-28 = L Mii CM
-29 = L Mii CF
-2A = M Mii
-2B = S Mii
-2C = L Mii
+00 = Mario  
+01 = Baby Peach  
+02 = Waluigi  
+03 = Bowser  
+04 = Baby Daisy  
+05 = Dry Bones  
+06 = Baby Mario  
+07 = Luigi  
+08 = Toad  
+09 = Donkey Kong  
+0A = Yoshi  
+0B = Wario  
+0C = Baby Luigi  
+0D = Toadette  
+0E = Koopa  
+0F = Daisy  
+10 = Peach  
+11 = Birdo  
+12 = Diddy Kong  
+13 = King Boo  
+14 = Bowser Jr.  
+15 = Dry Bowser  
+16 = Funky Kong  
+17 = Rosalina  
+18 = S Mii AM  
+19 = S Mii AF  
+1A = S Mii BM   
+1B = S Mii BF  
+1C = S Mii CM  
+1D = S Mii CF  
+1E = M Mii AM  
+1F = M Mii AF  
+20 = M Mii BM  
+21 = M Mii BF  
+22 = M Mii CM  
+23 = M Mii CF  
+24 = L Mii AM  
+25 = L Mii AF  
+26 = L Mii BM  
+27 = L Mii BF  
+28 = L Mii CM  
+29 = L Mii CF  
+2A = M Mii  
+2B = S Mii  
+2C = L Mii  
 
 ```
 C25801C4 00000004
