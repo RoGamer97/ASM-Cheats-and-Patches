@@ -5,9 +5,9 @@ Fixes an issue where emitted Bob-ombs (dropped from Bushes/Woodboxes) stay on si
 <details>
 <summary>NTSC-U</summary>
 
-XXXX: Time until explosion (In frames)
-Original value: 012C (300 frames -> 5 seconds)
-For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)
+XXXX: Time until explosion (In frames)  
+Original value: 012C (300 frames -> 5 seconds)  
+For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)  
 
 ```
 C279E164 00000004
@@ -21,9 +21,9 @@ C279E164 00000004
 <details>
 <summary>PAL</summary>
 
-XXXX: Time until explosion (In frames)
-Original value: 012C (300 frames -> 5 seconds)
-For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)
+XXXX: Time until explosion (In frames)  
+Original value: 012C (300 frames -> 5 seconds)  
+For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)  
 
 ```
 C27A7170 00000004
@@ -37,9 +37,9 @@ C27A7170 00000004
 <details>
 <summary>NTSC-J</summary>
 
-XXXX: Time until explosion (In frames)
-Original value: 012C (300 frames -> 5 seconds)
-For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)
+XXXX: Time until explosion (In frames)  
+Original value: 012C (300 frames -> 5 seconds)  
+For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)    
 
 ```
 C27A67DC 00000004
@@ -53,9 +53,9 @@ C27A67DC 00000004
 <details>
 <summary>NTSC-K</summary>
 
-XXXX: Time until explosion (In frames)
-Original value: 012C (300 frames -> 5 seconds)
-For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)
+XXXX: Time until explosion (In frames)  
+Original value: 012C (300 frames -> 5 seconds)  
+For reference, backward throw duration value is 005A (90 frames -> 1.5 seconds)  
 
 ```
 C2795530 00000004
