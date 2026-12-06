@@ -2,7 +2,7 @@
 
 Makes every object visible on the minimap as a dot.
 
-MUST use the "Show Battle Map Icons" code by CLF78 (https://mariokartwii.com/showthread.php?tid=1840)
+MUST use the [Show Battle Map Icons](https://mariokartwii.com/showthread.php?tid=1840) code by CLF78.
 
 
 <details>
