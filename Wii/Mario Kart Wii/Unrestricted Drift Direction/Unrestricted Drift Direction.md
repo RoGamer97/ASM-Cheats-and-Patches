@@ -1,10 +1,10 @@
 ## Unrestricted Drift Direction
 
-Allows changing direction while drifting.
+Allows changing direction while drifting. When drifting to the opposite direction of the drift, you'll drift to that direction.
 
 ### Local Player Only
 
-Only affects you and local players in Multiplayer.
+Only affects you and other local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -86,3 +86,5 @@ Affects everyone.
 04568AE8 38600000
 ```
 </details>
+
+[ASM source](source.s)
