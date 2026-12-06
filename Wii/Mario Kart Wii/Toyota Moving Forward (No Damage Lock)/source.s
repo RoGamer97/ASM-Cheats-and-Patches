@@ -73,6 +73,8 @@ beqctrl # Replicate original instruction (but conditional for EQ)
 
 .set KARTSTATUSBIT_DAMAGE, 1 << 0
 
+.set DAMAGETYPE_NONE, -1
+
 
 lwz r0, 8 (r4) # Original instruction
 
@@ -83,7 +85,7 @@ beq end
 lwz r5, 0 (r30)
 lwz r5, 0x2C (r5)
 lwz r5, 0x1C (r5)
-cmpwi r5, -1
+cmpwi r5, DAMAGETYPE_NONE
 beq end
 
 ori r0, r0, KARTSTATUSBIT_DAMAGE
@@ -102,6 +104,8 @@ end:
 
 .set KARTSTATUSBIT_DAMAGE, 1 << 0
 
+.set DAMAGETYPE_NONE, -1
+
 
 lwz r0, 8 (r3) # Original instruction
 
@@ -113,7 +117,7 @@ lwz r3, 0x1C8 (r31)
 lwz r3, 0 (r3)
 lwz r3, 0x2C (r3)
 lwz r3, 0x1C (r3)
-cmpwi r3, -1
+cmpwi r3, DAMAGETYPE_NONE
 beq end
 
 ori r0, r0, KARTSTATUSBIT_DAMAGE
