@@ -1,4 +1,4 @@
-## MKDS Star Character Animation
+## Star Character Animation (Like Mario Kart DS)
 
 Makes the character do the 1st place win animation in star like Mario Kart DS.
 
