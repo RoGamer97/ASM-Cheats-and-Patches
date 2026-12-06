@@ -7,7 +7,26 @@
 # NTSC-J 805547CC
 # NTSC-K 80542EA4
 
-# TODO-EXPLANATION
+# Makes two arrays for buttons for each controller,
+# first array is for button to be held to toggle code
+# and also button to change mode
+# Second array is button to press when button from first
+# array is held, to toggle code, and also button to enter 
+# frame advance mode (and frame advance)
+
+# Hold toggle button and press frame advance button to toggle
+# code on/off. Store toggle bool to padding byte, and set slowmo
+# timer to zero (also stored in padding byte) 
+
+# When pressing frame advance button, set mode to frame advance
+# (Also set when toggling on)
+
+# When pressing mode change button, increment mode by 1 and clamp it
+# between 2x slowmo and 15x slowmo. Set "is paused" bool to true to
+# pause the game at that frame, if in slowmo 15x mode, increment a
+# timer in padding. If in 2x slowmo, and the timer with 1 and move to
+# r3 (is paused bool) to pause the game every other frame, otherwise,
+# set the bool to true if the timer is 0, and false otherwise
 
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
@@ -24,14 +43,21 @@
     .err
 .endif
 
-.set A_WII_WHEEL, 0x800
-.set MINUS_WII_WHEEL, 0x1000
-.set C_NUNCHUK, 0x4000
-.set DPAD_DOWN_NUNCHUK, 4
-.set X_CLASSIC, 8
-.set ZR_CLASSIC, 4
-.set Z_GCN, 0x10
-.set Y_GCN, 0x800
+.set BUTTONBIT_A_WII_WHEEL, 1 << 11       # 0x800
+.set BUTTONBIT_MINUS_WII_WHEEL, 1 << 12   # 0x1000
+.set BUTTONBIT_C_NUNCHUK, 1 << 14         # 0x4000
+.set BUTTONBIT_DPAD_DOWN_NUNCHUK, 1 << 2  # 4
+.set BUTTONBIT_X_CLASSIC, 1 << 3          # 8
+.set BUTTONBIT_ZR_CLASSIC, 1 << 2         # 4
+.set BUTTONBIT_Z_GCN, 1 << 4              # 0x10
+.set BUTTONBIT_Y_GCN, 1 << 11             # 0x800
+
+.set MODE_FRAME_ADVANCE, 0
+.set MODE_SLOWMO_2X, 1
+.set MODE_SLOWMO_15X, 2
+.set MODE_MAX, 3
+
+.set SLOWMO_15X_DELAY, 15
 
 
 mr r4, r3
@@ -46,15 +72,15 @@ lwz r12, sInstance__Q25Input7Manager@l (r12)
 
 bl buttons
 
-.hword A_WII_WHEEL
-.hword C_NUNCHUK
-.hword X_CLASSIC
-.hword Z_GCN
+.hword BUTTONBIT_A_WII_WHEEL
+.hword BUTTONBIT_C_NUNCHUK
+.hword BUTTONBIT_X_CLASSIC
+.hword BUTTONBIT_Z_GCN
 
-.hword MINUS_WII_WHEEL
-.hword DPAD_DOWN_NUNCHUK
-.hword ZR_CLASSIC
-.hword Y_GCN
+.hword BUTTONBIT_MINUS_WII_WHEEL
+.hword BUTTONBIT_DPAD_DOWN_NUNCHUK
+.hword BUTTONBIT_ZR_CLASSIC
+.hword BUTTONBIT_Y_GCN
 
 buttons:
 mflr r5
@@ -87,7 +113,7 @@ beq end
 and. r3, r10, r5
 beq loadMode
 
-li r3, 0
+li r3, MODE_FRAME_ADVANCE
 stb r3, 5 (r4)
 b end
 
@@ -97,23 +123,23 @@ and. r3, r10, r7
 beq checkMode
 
 addi r5, r5, 1
-cmpwi r5, 3
+cmpwi r5, MODE_MAX
 blt storeMode
 
-li r5, 1
+li r5, MODE_SLOWMO_2X
 
 storeMode:
 stb r5, 5 (r4)
 
 checkMode:
 li r3, 1
-cmpwi r5, 0
+cmpwi r5, MODE_FRAME_ADVANCE
 beq end
 
 calcTimer:
 lbz r6, 6 (r4)
 addi r6, r6, 1
-cmpwi r6, 0x1E
+cmpwi r6, SLOWMO_15X_DELAY
 blt storeTimer
 
 li r6, 0
@@ -122,7 +148,7 @@ storeTimer:
 stb r6, 6 (r4)
 
 andi. r3, r6, 1
-cmpwi r5, 1
+cmpwi r5, MODE_SLOWMO_2X
 beq end
 
 cntlzw r3, r6
