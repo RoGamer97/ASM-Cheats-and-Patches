@@ -1,6 +1,6 @@
 ## Replace Cow Walk Animation with Unused Run Animation
 
-Silly and useless code, all it does is it replaces the cow walking animation with the unused running animation, seeing in pre-release videos of the game. Basic string replacement.
+Replaces the cow walking animation with the unused running animation, seeing in pre-release videos of the game.
 
 <details>
 <summary>NTSC-U</summary>
