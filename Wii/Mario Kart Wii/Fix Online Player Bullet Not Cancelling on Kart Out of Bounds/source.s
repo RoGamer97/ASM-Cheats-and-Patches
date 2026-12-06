@@ -26,8 +26,8 @@
     .err
 .endif
 
-.set KARTSTATUSBIT_OUT_OF_BOUNDS, 1 << 4 	 # 0x10
-.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
+.set KARTSTATUSBIT_4_OUT_OF_BOUNDS, 1 << 4 	 # 0x10
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
 lwz r3, 0 (r31)
@@ -37,11 +37,11 @@ bne end # Bike
 
 lwz r4, 4 (r3)
 lwz r5, 4 (r4)
-andi. r5, r5, KARTSTATUSBIT_OUT_OF_BOUNDS
+andi. r5, r5, KARTSTATUSBIT_4_OUT_OF_BOUNDS
 beq end
 
 lwz r4, 0xC (r4)
-andis. r4, r4, KARTSTATUSBIT_UPPERHALF_BULLET
+andis. r4, r4, KARTSTATUSBIT_C_UPPERHALF_BULLET
 beq end
 
 lwz r3, 0x60 (r3)

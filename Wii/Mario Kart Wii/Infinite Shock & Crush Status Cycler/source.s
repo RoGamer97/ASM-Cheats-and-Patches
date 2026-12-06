@@ -47,8 +47,8 @@
 .set BUTTON_Y_GCN, 0x800
 .set BUTTON_R_GCN, 0x20
 .set BUTTON_MINUS, 0x1000
-.set KARTSTATUS_THUNDER, 0x80
-.set KARTSTATUS_PRESS, 0x10000
+.set KARTSTATUS_C_SHOCKED, 0x80
+.set KARTSTATUS_C_SQUISHED, 0x10000
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
@@ -113,8 +113,8 @@ bl offsetsBitsFuncs
 
 .hword 0x018C
 .hword 0x0192
-.long KARTSTATUS_THUNDER
-.long KARTSTATUS_PRESS
+.long KARTSTATUS_C_SHOCKED
+.long KARTSTATUS_C_SQUISHED
 .long KartScale__startThunder
 .long KartScale__startPress
 

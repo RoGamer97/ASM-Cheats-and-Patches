@@ -71,7 +71,7 @@ beqctrl # Replicate original instruction (but conditional for EQ)
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
-.set KARTSTATUSBIT_DAMAGE, 1 << 0
+.set KARTSTATUSBIT_8_DAMAGE, 1 << 0
 
 .set DAMAGETYPE_NONE, -1
 
@@ -88,7 +88,7 @@ lwz r5, 0x1C (r5)
 cmpwi r5, DAMAGETYPE_NONE
 beq end
 
-ori r0, r0, KARTSTATUSBIT_DAMAGE
+ori r0, r0, KARTSTATUSBIT_8_DAMAGE
 
 end:
 
@@ -102,7 +102,7 @@ end:
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
-.set KARTSTATUSBIT_DAMAGE, 1 << 0
+.set KARTSTATUSBIT_8_DAMAGE, 1 << 0
 
 .set DAMAGETYPE_NONE, -1
 
@@ -120,6 +120,6 @@ lwz r3, 0x1C (r3)
 cmpwi r3, DAMAGETYPE_NONE
 beq end
 
-ori r0, r0, KARTSTATUSBIT_DAMAGE
+ori r0, r0, KARTSTATUSBIT_8_DAMAGE
 
 end:

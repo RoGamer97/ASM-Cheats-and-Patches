@@ -152,7 +152,7 @@ end:
 .set ITEMSLOT_STATE_STOPPED, 0
 .set ITEMSLOT_STATE_LAST_SPIN, 2
 
-.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
 stwu sp, -0x80 (sp)
@@ -291,7 +291,7 @@ li r4, ITEMSLOT_NONE
 lwz r3, 0 (r30)
 lwz r3, 4 (r3)
 lwz r3, 0xC (r3)
-andis. r3, r3, KARTSTATUSBIT_UPPERHALF_BULLET
+andis. r3, r3, KARTSTATUSBIT_C_UPPERHALF_BULLET
 beq isSameFakeStockItem
 
 setEmptyDisplayItem:

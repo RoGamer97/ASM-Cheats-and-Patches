@@ -13,7 +13,7 @@
 
 .set CHARACTER_ANIMATION_WIN_1ST, 8
 
-.set KARTSTATUSBIT_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
 
 
 lhz r0, 0xF6 (r31) # Original instruction
@@ -21,7 +21,7 @@ lhz r0, 0xF6 (r31) # Original instruction
 lwz r12, 0 (r31)
 lwz r12, 4 (r12)
 lwz r12, 8 (r12)
-andis. r12, r12, KARTSTATUSBIT_UPPERHALF_STAR
+andis. r12, r12, KARTSTATUSBIT_8_UPPERHALF_STAR
 beq end
 
 li r0, CHARACTER_ANIMATION_WIN_1ST

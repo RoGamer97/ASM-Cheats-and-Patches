@@ -23,7 +23,7 @@
     .err
 .endif
 
-.set KARTSTATUSBIT_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
 lwz r3, 0 (r3) # Original instruction
@@ -32,7 +32,7 @@ stwu sp, -0x80(sp)
 stmw r3, 0x8(sp)
 
 lwz r4, 0xC (r3)
-andis. r4, r4, KARTSTATUSBIT_UPPERHALF_BULLET
+andis. r4, r4, KARTSTATUSBIT_C_UPPERHALF_BULLET
 beq end
 
 mflr r30

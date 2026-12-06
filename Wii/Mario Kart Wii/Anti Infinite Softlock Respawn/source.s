@@ -30,8 +30,8 @@
     .err
 .endif
 
-.set KARTSTATUSBIT_LAKITU_HANG, 1 << 13 # 0x2000
-.set KARTSTATUSBIT_LAKITU_DROP, 1 << 14 # 0x4000
+.set KARTSTATUSBIT_C_LAKITU_HANG, 1 << 13 # 0x2000
+.set KARTSTATUSBIT_C_LAKITU_DROP, 1 << 14 # 0x4000
 
 
 lwz r4, 4 (r27)
@@ -41,7 +41,7 @@ lbz r5, 0x10 (r5)
 
 lwz r4, 4 (r4)
 lwz r4, 0xC (r4)
-andi. r4, r4, (KARTSTATUSBIT_LAKITU_HANG | KARTSTATUSBIT_LAKITU_DROP)
+andi. r4, r4, (KARTSTATUSBIT_C_LAKITU_HANG | KARTSTATUSBIT_C_LAKITU_DROP)
 beq end
 
 lwz r4, sInstance__8Raceinfo@l (r3)
