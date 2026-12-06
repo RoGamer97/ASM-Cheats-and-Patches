@@ -10,7 +10,7 @@ Buttons to press for each controller:
 
 Cycling to "No Item" clears your current item.
 
-## Debug
+### Debug
 
 Recreation of the Debug Item Cycler feature from Mario Kart 8/Deluxe debug builds. Press the item use button to give yourself the last item cycled to. No item will be given if you've never cycled or if the last item cycled to is "No Item".
 
@@ -194,7 +194,7 @@ A01D000C 00000000
 ```
 </details>
 
-## Infinite
+### Infinite
 
 Same as Debug, except cycled items are infinite.
 
