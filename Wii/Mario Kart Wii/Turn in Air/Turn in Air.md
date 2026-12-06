@@ -1,6 +1,12 @@
 ## Turn in Air
 
-# Turn (Local Player Only)
+Alows turning and changing kart direction in the air.
+
+## Turn 
+
+Allows steering/turning your kart in the air, but the kart won't go to the direction you're facing.
+
+### Local Player Only
 
 <details>
 <summary>NTSC-U</summary>
@@ -78,7 +84,7 @@ C25689D8 00000003
 ```
 </details>
 
-# Turn (Everyone)
+### Everyone
 
 <details>
 <summary>NTSC-U</summary>
@@ -120,7 +126,11 @@ C25689D8 00000003
 ```
 </details>
 
-# Direction (Local Player Only)
+## Direction
+
+Kart goes to the direction you're facing in air. Does not allow turning/steering unless if using the "Turn" code.
+
+### Local Player Only
 
 <details>
 <summary>NTSC-U</summary>
@@ -166,7 +176,7 @@ C25682E0 00000003
 ```
 </details>
 
-# Direction (Everyone)
+### Everyone
 
 <details>
 <summary>NTSC-U</summary>
