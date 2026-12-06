@@ -7,7 +7,7 @@ The code can be modified to affect other particles, all you need to do is experi
 <details>
 <summary>NTSC-U</summary>
 
-Replace RRGGBB with the RGB color of your preference:
+Replace RR, GG and BB from 3D80RRGG 618BB000 line with the RGB color of your preference:
 
 RR is Red
 GG is Green
@@ -27,7 +27,7 @@ C2032414 00000004
 <details>
 <summary>PAL</summary>
 
-Replace RRGGBB with the RGB color of your preference:
+Replace RR, GG and BB from 3D80RRGG 618BB000 line with the RGB color of your preference:
 
 RR is Red
 GG is Green
@@ -47,7 +47,7 @@ C20324B4 00000004
 <details>
 <summary>NTSC-J</summary>
 
-Replace RRGGBB with the RGB color of your preference:
+Replace RR, GG and BB from 3D80RRGG 618BB000 line with the RGB color of your preference:
 
 RR is Red
 GG is Green
@@ -67,7 +67,7 @@ C20323D4 00000004
 <details>
 <summary>NTSC-K</summary>
 
-Replace RRGGBB with the RGB color of your preference:
+Replace RR, GG and BB from 3D80RRGG 618BB000 line with the RGB color of your preference:
 
 RR is Red
 GG is Green
