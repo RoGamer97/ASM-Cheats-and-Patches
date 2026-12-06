@@ -15,7 +15,7 @@
 
 
 .set KARTSTATUSBIT_8_OFFROAD_IMMUNITY, 1 << 7 # 0x80
-.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 15 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
 
 
 andi. r11, r0, KARTSTATUSBIT_8_OFFROAD_IMMUNITY # Replicate original instruction

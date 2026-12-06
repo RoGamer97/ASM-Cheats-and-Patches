@@ -13,11 +13,15 @@
 # play the damage animation
 
 
+.set KARTSTATUSBIT_8_DAMAGE, 1 << 0  # 1
+.set KARTSTATUSBIT_8_UPPERHALF_BURNOUT, 1 << 2 # 4 (Upper bit, full bit is checked as 0x40000)
+
+
 lwz r0, 8 (r3) # Original instruction
 
-andis. r12, r0, 4
+andis. r12, r0, KARTSTATUSBIT_8_UPPERHALF_BURNOUT
 beq end
 
-ori r0, r0, 1
+ori r0, r0, KARTSTATUSBIT_8_DAMAGE
 
 end:

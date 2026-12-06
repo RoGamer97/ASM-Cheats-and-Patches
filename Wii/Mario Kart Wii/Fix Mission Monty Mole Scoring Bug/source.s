@@ -15,7 +15,7 @@
 
 .set GAMEMODE_GP, 0
 
-.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 31 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 15 # 0x8000 (Upper bit, full bit is checked as 0x80000000)
 .set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 .set KARTSTATUSBIT_C_MEGA, 1 << 15 # 0x8000
 

@@ -3,12 +3,14 @@
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-# Don't hide character icon when someone disconnects or ghost finishes Time Trials (Both versions)
+# Don't hide character icon when someone disconnects or ghost finishes Time Trials
 # NTSC-U 807E19EC
 # PAL 807EB298
 # NTSC-J 807EA904
 # NTSC-K 807D9658
-b +0x34 -> skip DC and TT ghost checks
+# Replace 'bne 0x807E1A14' with 'b 0x807E1A20' to skip hiding character icon
+# if someone disconnects or ghost finishes Time Trials
+
 
 
 # Force everyone to use local player's minimap code (Fancy version only)
@@ -16,16 +18,27 @@ b +0x34 -> skip DC and TT ghost checks
 # PAL 807EB550
 # NTSC-J 807EABBC
 # NTSC-K 807D9910
-# li r0, 0 -> Force everyone to use local player's minimap code
+# Replace 'lwz r0, 0x38 (r3)' with 'li r0, 0' to override the loaded player
+# type with local player, to force everyone to use local player's minimap
+# code (to calculate searchlight direction for non-locals, for Bullet icon)
 
 
-# Force other players' to use their correct minimap code instead of local player (Fancy version only)
+
+# Force non-local players to use their correct minimap code after using local players' (Fancy version only)
 # NTSC-U 807E1E34
 # PAL 807EB6E0
 # NTSC-J 807EAD4C
 # NTSC-K 807D9AA0
 
-# EXPLANATION-TODO
+# Since non-local players use the local players' minimap
+# code to calculate the searchlight, it'll also have
+# local player elements like the icon being opaque, having
+# searchlight visible etc.
+
+# After calculating searchlight code, branch to non-local
+# player calculation part to restore transparency, hide
+# searchlight etc
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
@@ -41,6 +54,9 @@ b +0x34 -> skip DC and TT ghost checks
         .err
 .endif
 
+.set PLAYERTYPE_LOCAL, 0
+
+
 stfs f0, 0x48 (r3) # Original instruction
 
 lis r5, sInstance__8Racedata@ha
@@ -50,7 +66,7 @@ mulli r12, r12, 0xF0
 add r11, r11, r12
 
 lwz r11, 0x38 (r11)
-cmpwi r11, 0
+cmpwi r11, PLAYERTYPE_LOCAL
 beq end
 
 isWatchedPlayer:
@@ -58,8 +74,6 @@ cmpwi r29, 0
 mflr r12
 addi r12, r12, 0xA4
 mtlr r12
-
-gotoOtherPlayerFunc:
 beqlr
 
 end:
@@ -72,12 +86,22 @@ end:
 # NTSC-J 807EA9F8
 # NTSC-K 807D974C
 
+# ORRs the damage bit with loaded 
+# kart status bits on minimap calc
+# function if kart is burn out, to
+# play the damage animation
+
+
+.set KARTSTATUSBIT_8_DAMAGE, 1 << 0  # 1
+.set KARTSTATUSBIT_8_UPPERHALF_BURNOUT, 1 << 2 # 4 (Upper bit, full bit is checked as 0x40000)
+
+
 lwz r0, 8 (r3) # Original instruction
 
-andis. r12, r0, 4
+andis. r12, r0, KARTSTATUSBIT_8_UPPERHALF_BURNOUT
 beq end
 
-ori r0, r0, 1
+ori r0, r0, KARTSTATUSBIT_8_DAMAGE
 
 end:
 
@@ -89,17 +113,30 @@ end:
 # NTSC-J 807EA81C
 # NTSC-K 807D9570
 
-# Store to star icon Y translate
+# Sets a lower star icon height if the character icon
+# is a Mii, by hooking at the part of the function that
+# sets the Mii icon
+
+
+.set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
+
+.if (region == 'k' || region == 'K' )
+        .set ORIGINAL_UPPERHALF, 0x809B
+.else
+        .set ORIGINAL_UPPERHALF, 0x809C
+.endif
+
+.set STAR_ICON_HEIGHT_MII_UPPERHALF_FLOAT, 0xC020 # 0xC0200000 (-2.5)
 
 lwz r3, 0x1B8 (r30)
-lis r4, 0xC020
+lis r4, STAR_ICON_HEIGHT_MII_UPPERHALF_FLOAT
 stw r4, 0x614 (r3)
 
-lis r4, 0x809C # Original instruction -> 0x809B for NTSC-K
+lis r4, ORIGINAL_UPPERHALF
 
 
 
-# Kart Status Effects on Minimap (Fancy version) - Note that it stores to the custom pane's offsets directly
+# Kart Status Effects on Minimap (Fancy version)
 # NTSC-U 807E2120
 # PAL 807EB9CC
 # NTSC-J 807EB038
@@ -111,26 +148,45 @@ lis r4, 0x809C # Original instruction -> 0x809B for NTSC-K
         .set sInstance__8Racedata, 0x809B8F68
 		.set sInstance__Q24Kart7Manager, 0x809BD110
 		.set sInstance__10SectionMgr, 0x809BD508
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D1C7C
 .elseif (region == 'p' || region == 'P')
         .set sInstance__8Racedata, 0x809BD728
 		.set sInstance__Q24Kart7Manager, 0x809C18F8
 		.set sInstance__10SectionMgr, 0x809C1E38
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E8368
 .elseif (region == 'j' || region == 'J' )
         .set sInstance__8Racedata, 0x809BC788
 		.set sInstance__Q24Kart7Manager, 0x809C0958
 		.set sInstance__10SectionMgr, 0x809C0E98
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805E7C44
 .elseif (region == 'k' || region == 'K' )
         .set sInstance__8Racedata, 0x809ABD68
         .set sInstance__Q24Kart7Manager, 0x809AFF38
 		.set sInstance__10SectionMgr, 0x809B0478
+		.set GetPaneByName__10BaseLayoutCFPCc, 0x805D6504
 .else
         .err
 .endif
 
+.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 15     # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11   # 0x800 (Upper bit, full bit is checked as 0x8000000)
+.set KARTSTATUSBIT_C_UPPERHALF_SQUISHED, 1 << 0  # 1 (Upper bit, full bit is checked as 0x10000) 
+.set KARTSTATUSBIT_C_UPPERHALF_SHRINK, 1 << 2    # 4 (Upper bit, full bit is checked as 0x40000)
+.set KARTSTATUSBIT_C_UPPERHALF_SHRUNK, 1 << 3    # 8 (Upper bit, full bit is checked as 0x80000)
+.set KARTSTATUSBIT_C_UPPERHALF_INKED, 1 << 12    # 0x1000 (Upper bit, full bit is checked as 0x10000000)
+
+.set RGBCOLOR_WHITE, 0xFFFFFFFF
+.set RGBCOLOR_BLACK, 0x00000000
+
+.set STAR_BLUE_COLOR_INCREASE_SPEED, 15
+.set STAR_BLUE_COLOR_DECREASE_SPEED, -15
+
+.set KART_SQUISH_GROWTH_HALF_SCALE_UPPERHALF, 0x4200
 
 .set TEAM_RED, 0
 .set TEAM_BLUE, 1
 .set TEAM_NONE, 2
+
 
 stwu sp, -0x80 (sp)
 stmw r3, 8 (sp)
@@ -189,7 +245,6 @@ add r27, r10, r27
 lwzx r12, r12, r11
 lwz r6, 0 (r12)
 
-
 bl iconValues
 
 .float 0.8 	# Minumum kart X/Y size
@@ -230,7 +285,7 @@ fmr f5, f4
 isVanish:
 lwz r5, 4 (r6)
 lwz r7, 0xC (r5)
-andis. r0, r7, 0xC
+andis. r0, r7, (KARTSTATUSBIT_C_UPPERHALF_SHRINK | KARTSTATUSBIT_C_UPPERHALF_SHRUNK)
 bne isGesso
 
 lfs f4, 0 (r8)
@@ -243,7 +298,7 @@ isKartMinYSize:
 fcmpo cr0, f5, f4
 bge isGesso
 
-andis. r0, r7, 1
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_SQUISHED
 bne squishKartMinYSize
 
 lbz r12, -0x24 (r5)
@@ -251,7 +306,7 @@ cmpwi r12, 0
 beq setKartMinYSize
 
 lhz r12, -0x20 (r5)
-cmpwi r12, 0x4200
+cmpwi r12, KART_SQUISH_GROWTH_HALF_SCALE_UPPERHALF
 bge setKartMinYSize
 
 squishKartMinYSize:
@@ -262,12 +317,12 @@ setKartMinYSize:
 fmr f5, f4
 
 isGesso:
-andis. r0, r7, 0x1000
-li r0, 0xFFFFFFFF
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_INKED
+li r0, RGBCOLOR_WHITE
 beq storeColor
 
 setColorBlack:
-li r0, 0
+li r0, RGBCOLOR_BLACK
 
 storeColor:
 stw r0, 0x149 (r10)
@@ -282,7 +337,7 @@ li r0, 1
 stb r0, 0x80 (r28)
 
 isKiller:
-andis. r0, r7, 0x800
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_BULLET
 li r0, 0
 beq storeKillerVisibility
 
@@ -349,8 +404,8 @@ stb r11, 0x14D (r29)
 stb r11, 0x351 (r29)
 
 isStar:
-lwz r11, 0x8 (r5)
-andis. r0, r11, 0x8000
+lwz r11, 8 (r5)
+andis. r0, r11, KARTSTATUSBIT_8_UPPERHALF_STAR
 li r0, 0
 li r6, 0
 beq resetStarIconRotation
@@ -382,14 +437,14 @@ loadStarIconBlueColor:
 lbz r6, 0x14D (r24)
 
 li r7, 0 # Color limit
-li r9, -0xF # Decrease speed
+li r9, STAR_BLUE_COLOR_DECREASE_SPEED
 
 lbz r11, 0x14E (r24)
 cmpwi r11, 0
 bne isColorLimit
 
 li r7, 0xFF # Color limit
-li r9, 0xF # Increase speed
+li r9, STAR_BLUE_COLOR_INCREASE_SPEED
 
 isColorLimit:
 cmpw r6, r7
@@ -430,7 +485,6 @@ stfs f0, 0x40 (r24)
 stb r0, 0xBB (r24)
 stb r6, 0x14D (r24)
 
-
 lis r12, sInstance__8Racedata@ha
 lwz r12, sInstance__8Racedata@l (r12)
 lwz r12, 0xB90 (r12)
@@ -469,7 +523,8 @@ mr r31, r0
 lfs f1, 0 (r30) # Original instruction
 
 
-# Kart Status Effect on Minimap (Light version)
+
+# Kart Status Effect on Minimap (Lite version)
 # NTSC-U 807E2120
 # PAL 807EB9CC
 # NTSC-J 807EB038
@@ -488,10 +543,26 @@ lfs f1, 0 (r30) # Original instruction
     .set sInstance__Q24Kart7Manager, 0x809C0958
 .elseif (region == 'k' || region == 'K' )
         .set sInstance__8Racedata, 0x809ABD68
-        .set sInstance__8Racedata, 0x809AFF38
+        .set sInstance__Q24Kart7Manager, 0x809AFF38
 .else
         .err
 .endif
+
+.set KARTSTATUSBIT_8_UPPERHALF_STAR, 1 << 15     # 0x8000 (Upper bit, full bit is checked as 0x80000000)
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11   # 0x800 (Upper bit, full bit is checked as 0x8000000)
+.set KARTSTATUSBIT_C_UPPERHALF_SQUISHED, 1 << 0  # 1 (Upper bit, full bit is checked as 0x10000) 
+.set KARTSTATUSBIT_C_UPPERHALF_SHRINK, 1 << 2    # 4 (Upper bit, full bit is checked as 0x40000)
+.set KARTSTATUSBIT_C_UPPERHALF_SHRUNK, 1 << 3    # 8 (Upper bit, full bit is checked as 0x80000)
+.set KARTSTATUSBIT_C_UPPERHALF_INKED, 1 << 12    # 0x1000 (Upper bit, full bit is checked as 0x10000000)
+
+.set RGBCOLOR_WHITE, 0xFFFFFFFF
+.set RGBCOLOR_BLACK, 0x00000000
+
+.set KART_SQUISH_GROWTH_HALF_SCALE_UPPERHALF, 0x4200
+
+
+stwu sp, -0x80 (sp)
+stmw r3, 8 (sp)
 
 lis r12, sInstance__8Racedata@ha
 lwz r10, sInstance__8Racedata@l (r12)
@@ -501,7 +572,6 @@ lbz r11, 0x1B4 (r28)
 mulli r11, r11, 4
 lwzx r12, r12, r11
 lwz r6, 0 (r12)
-
 
 bl iconValues
 
@@ -541,7 +611,7 @@ fmr f5, f4
 isVanish:
 lwz r5, 4 (r6)
 lwz r7, 0xC (r5)
-andis. r0, r7, 0xC
+andis. r0, r7, (KARTSTATUSBIT_C_UPPERHALF_SHRINK | KARTSTATUSBIT_C_UPPERHALF_SHRUNK)
 bne isGesso
 
 lfs f4, 0 (r8)
@@ -554,7 +624,7 @@ isKartMinYSize:
 fcmpo cr0, f5, f4
 bge isGesso
 
-andis. r0, r7, 1
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_SQUISHED
 bne squishKartMinYSize
 
 lbz r12, -0x24 (r5)
@@ -562,7 +632,7 @@ cmpwi r12, 0
 beq setKartMinYSize
 
 lhz r12, -0x20 (r5)
-cmpwi r12, 0x4200
+cmpwi r12, KART_SQUISH_GROWTH_HALF_SCALE_UPPERHALF
 bge setKartMinYSize
 
 squishKartMinYSize:
@@ -573,12 +643,12 @@ setKartMinYSize:
 fmr f5, f4
 
 isGesso:
-andis. r0, r7, 0x1000
-li r0, 0xFFFFFFFF
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_INKED
+li r0, RGBCOLOR_WHITE
 beq storeColor
 
 setColorBlack:
-li r0, 0
+li r0, RGBCOLOR_BLACK
 
 storeColor:
 stw r0, 0x149 (r10)
@@ -630,10 +700,11 @@ stb r11, 0x14D (r29)
 stb r11, 0x351 (r29)
 
 isOutlineState:
-lwz r11, 0x8 (r5)
-andis. r0, r7, 0x800
+lwz r11, 8 (r5)
+andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_BULLET
 bne setOutlineVisible
-andis. r0, r11, 0x8000
+
+andis. r0, r11, KARTSTATUSBIT_8_UPPERHALF_STAR
 beq end
 
 isLocalPlayer:
