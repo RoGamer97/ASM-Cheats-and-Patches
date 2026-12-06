@@ -143,7 +143,7 @@
 .set ITEMSLOT_TRIPLE_BANANA, 0x12
 .set ITEMSLOT_NONE, 0x14
 
-.set ITEMSLOT_STATE_STOPPED, 0
+.set ITEMSLOTSTATE_STOPPED, 0
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
@@ -247,7 +247,7 @@ b loop
 
 loadItem:
 lwz r3, 0x58 (r29)
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 bne end
 
 lbzx r4, r5, r6
@@ -292,7 +292,7 @@ mtctr r12
 bctrl
 
 lwz r3, 0x58 (r29)
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 beq end
 
 addi r3, r29, 0x54

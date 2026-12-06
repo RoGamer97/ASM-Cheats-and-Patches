@@ -56,7 +56,7 @@
 .set ITEMSLOT_TRIPLE_BANANA, 0x12
 .set ITEMSLOT_NONE, 0x14
 
-.set ITEMSLOT_STATE_STOPPED, 0
+.set ITEMSLOTSTATE_STOPPED, 0
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
@@ -76,7 +76,7 @@ cmpwi r3, ITEMSLOT_NONE
 bne end
 
 lwz r3, 0x58 (r29)
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 beq setItem
 
 addi r3, r29, 0x54
@@ -154,7 +154,7 @@ lhz r5, 0x2C (r28) # Original instruction (but r28 instead of r3)
 .set ITEMSLOT_TRIPLE_BANANA, 0x12
 .set ITEMSLOT_NONE, 0x14
 
-.set ITEMSLOT_STATE_STOPPED, 0
+.set ITEMSLOTSTATE_STOPPED, 0
 
 
 mr r28, r3
@@ -195,7 +195,7 @@ mtctr r12
 bctrl
 
 lwz r3, 0x58 (r29)
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 beq end
 
 addi r3, r29, 0x54

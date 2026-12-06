@@ -4,36 +4,58 @@
 
 
 # Remove "LIVE" text by replacing BMG message ID. 
-# Removing the "LIVE message" HUD element from Live View Layout also removes the # "You'll join the next race. Please wait a moment..." text, 
-# so replace "LIVE" BMG ID with empty BMG ID to only remove that part
 # Not a hook!
 # NTSC-U 80842620
 # PAL 807EFA44
 # NTSC-J 807EF0B0
 # NTSC-K 807DDE04
-# Replace li r4, 0x539 with li r4, 0
+# Replace 'li r4, 0x539' (LIVE text BMG ID) with 'li r4, 0' (Empty/invalid text)
+# Removing the "LIVE message" HUD element from Live View Layout also removes the 
+# "You'll join the next race. Please wait a moment..." text, so replace "LIVE" BMG 
+# ID with empty BMG ID to only remove that part
 
 
-# Add Item Window HUD element to VS Live View Layout - Hooking instead of modifying the load directly to 
-# make it compatible with Show Position in Live View code on the go
+
+# Add Item Window HUD element to VS Live View Layout
 # NTSC-U 80602700
 # PAL 806335B4
 # NTSC-J 80632D00
 # NTSC-K 806219AC
 
-ori r3, r3, 0x40 # OR Item Window HUD bitflag to Live View HUD bitflags
-blr
+# ORRs the item window HUD element to VS live view
+# for it to appear
+
+# Hooking instead of modifying the load directly to make
+# it compatible with Show Position in Live View code on the go
 
 
-# Add Item Window HUD element to Battle Live View Layout - Hooking instead of modifying the load directly to 
-# make it compatible with Show Battle Score in Live View code on the go
+.set HUDELEMENTSBIT_ITEM_WINDOW, 1 << 6 # 0x40
+
+
+ori r3, r3, HUDELEMENTSBIT_ITEM_WINDOW
+blr # Original instruction
+
+
+
+# Add Item Window HUD element to Battle Live View Layout
 # NTSC-U 80602670
 # PAL 80633524
 # NTSC-J 80632C70
 # NTSC-K 8062191C
 
-ori r3, r3, 0x40 # OR Item Window HUD bitflag to Live View HUD bitflags
-blr
+# ORRs the item window HUD element to Battle live view
+# for it to appear
+
+# Hooking instead of modifying the load directly to make
+# it compatible with Show Battle Score in Live View code 
+# on the go
+
+
+.set HUDELEMENTSBIT_ITEM_WINDOW, 1 << 6 # 0x40
+
+
+ori r3, r3, HUDELEMENTSBIT_ITEM_WINDOW
+blr # Original instruction
 
 
 
@@ -43,22 +65,35 @@ blr
 # NTSC-J 807EE7C0
 # NTSC-K 807DD514
 
-# There are bugs with the item window HUD
-# One causes the roulette to be "squised" when it ends prematurely/too early because when the roulette starts spinning, it's squished and slowly expands. This can be seen by using item roulette related hacks like Instant Item Receive.
-# The other one causes the roulette to be completely "frozen" when spinning, as if the game froze
+# There are bugs with the item window HUD:
+# One causes the roulette to be "squised" when it ends prematurely/too early
+# because when the roulette starts spinning, it's squished and slowly expands.
 
-# The first issue is caused when the player you're watching has an item rotating and you switch the camera to a player who has a decided item
-# The second issue is caused by the same reason as the first, but a bit differently. This issue is new to me, I've never ever seen this one before and don't understand exactly why this happens
+# This can be seen by using item roulette related hacks like Instant Item Receive.
+# The other one causes the roulette to be completely "frozen" when spinning, as if 
+# the game froze
 
-# The part of the function this code is hooked at only runs if the player has an item in the slot. 
-# No Live View check as these issues will never happen outside of Live View, unless if using item roulette hacks. This code can be used as a fix for these issues since it has no side effects.
+# The first issue is caused when the player you're watching has an item rotating and
+# you switch the camera to a player who has a decided item
+# The second issue is caused by the same reason as the first, but a bit differently.
+
+# Set squishness to zero if it's too squished, to unsquish it.
+# If rotating item window is visible, override the saved item count with 0 to force
+# updating the item window, unfreezing it
+
+# The part of the function this code is hooked at only runs if the player has an item
+# on stock, where normally it is impossible for item window to be that squished
+# or 2nd item window to be visible
+
+
+.set ITEMWINDOW_MAX_SQUISH_FOR_FIX_FLOAT_UPPERHALF, 0x4160
 
 
 lwz r0, 0x19C (r28) # Original instruction
 
 lwz r4, 0xA0 (r28)
 lhz r3, 0x208 (r4)
-cmpwi r3, 0x4160
+cmpwi r3, ITEMWINDOW_MAX_SQUISH_FOR_FIX_FLOAT_UPPERHALF
 blt isSecondItemWindowVisible
 
 li r3, 0
@@ -77,14 +112,49 @@ end:
 
 
 
-
-# Main code - Calculate network player item slot
+# Calculate network player item slot
 # NTSC-U 8065EC1C
 # PAL 8065DF94
 # NTSC-J 8065D600
 # NTSC-K 8064C2AC
 
-# EXPLANATION-TODO EXPLANATIVE MENTION ABOUT REPLACEMENT ITEM (NUM AND REQUEST FAIL)
+# Replicates clientsided item slot and stock for etwork player
+# based on what item and network slot state is received from them.
+# Clientsided item slot and stock is never set for network players
+
+# Skips the code if not in Live View
+
+# Loads received item and state. Replace item with Mushroom if it's
+# "No Item" (for network request fail) or invalid IDs
+
+
+# If network slot state is empty, clear clientsided slot spin (if spinning) and stock (if not empty)
+
+# If network slot state is request or request done, the player's slot is spinning, start a clientsided
+# spin (if it's not spinning), by calling the start spin function, then after the call, replace the
+# item to be decided with the received item, set the current spin time to infinite to never allow the spin 
+# to end and set the item window "screen ID" to -1 to not allow item spin and decide sounds.
+
+# If network slot state is above request done (one of the 3 stocks or request fail), the player has an item.
+# Calculate slot and stock:
+# If clientsided slot is not spinning, calculate stock item count by subtracting 7 with the current 
+# network slot state (4 is for 3 stock items, 5 is for 2 stock items and 6 is for 1 stock item), 
+# 7 - state = amount of items (7 - 6 = 1 | 7 - 5 = 2 | 7 - 4 = 3).
+# If the netowrk slot state is request fail (item limit reached or item denied by a player),
+# the player receives a Mushroom or Triple Mushrooms, but the sent item is the"No Item", which
+# was replaced with Mushroom earlier in the hook. If the clientsided stock item is Triple Mushroom, 
+# skip updating it, as the actual mushroom count is unknown (the state is always 7). Mushrooms won't be seen
+# being used, and the stock will only clear once empty. If it's not, set stock amount to 1.
+# If it's not request fail, check if network stock item and amount is the same as clientsided one, if it isn't,
+# update stock by setting item and new amount
+
+# Also calculate the Bullet's "fake" item. If the kart is in a Bullet, set the "fake" item to Bullet if it's not, 
+# and then set it to "No Item" if not in a Bullet.
+# This is calculated for every network slot state to avoid desyncs in case of lag
+
+# Interesting info: Players that use regular item hacks will send that their request failed, so you'll see a mushroom
+# on their slot
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
@@ -149,8 +219,8 @@ end:
 .set ITEMSLOT_BULLET_BILL, 0xF
 .set ITEMSLOT_NONE, 0x14
 
-.set ITEMSLOT_STATE_STOPPED, 0
-.set ITEMSLOT_STATE_LAST_SPIN, 2
+.set ITEMSLOTSTATE_STOPPED, 0
+.set ITEMSLOTSTATE_LAST_SPIN, 2
 
 .set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
@@ -187,7 +257,7 @@ beq clearSlotAndItem
 cmpwi r31, ITEMSLOT_NET_STATE_REQUEST_DONE
 bgt updateSlotAndStock
 
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 bne calcFakeKillerItem
 
 addi r3, r30, 0x54
@@ -217,7 +287,7 @@ b isSameFakeStockItem
 
 
 clearSlotAndItem:
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 beq isSlotEmpty
 
 clearSlot:
@@ -239,19 +309,18 @@ mtctr r12
 bctrl
 b calcFakeKillerItem
 
-
 updateSlotAndStock:
-cmpwi r3, ITEMSLOT_STATE_STOPPED
+cmpwi r3, ITEMSLOTSTATE_STOPPED
 beq updateStock
 
-cmpwi r3, ITEMSLOT_STATE_LAST_SPIN
+cmpwi r3, ITEMSLOTSTATE_LAST_SPIN
 beq calcFakeKillerItem
 
 lwz r3, 0x74 (r30)
 cmpwi r3, ITEMSLOT_THUNDER_CLOUD
 beq clearSlot
 
-li r3, ITEMSLOT_STATE_LAST_SPIN
+li r3, ITEMSLOTSTATE_LAST_SPIN
 stw r3, 0x58 (r30)
 b calcFakeKillerItem
 

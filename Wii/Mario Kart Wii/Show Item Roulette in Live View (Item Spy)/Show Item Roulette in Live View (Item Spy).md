@@ -2,8 +2,6 @@
 
 Shows the item roulette of the player you're spectating in Live View. It "mirrors" their item roulette, so you can see what's happening on their screen.
 
-When switching the player you're spectating, the roulette will immediately update to that player's roulette.
-
 <details>
 <summary>NTSC-U</summary>
 
