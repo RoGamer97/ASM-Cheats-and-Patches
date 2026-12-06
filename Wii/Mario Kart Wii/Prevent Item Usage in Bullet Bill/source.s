@@ -10,7 +10,9 @@
 
 # Make an array of items that should not be usable
 # in Bullet, loop through it and prevent using item
-# if stock item is in the array
+# if stock item is in the array.
+# Prevents usage by ORRing the Bullet bit to the loaded
+# status bits that prevent item usage
 
 
 .set ITEMSLOT_GREEN_SHELL, 0
@@ -34,6 +36,9 @@
 .set ITEMSLOT_TRIPLE_BANANA, 0x12
 .set ITEMSLOT_NONE, 0x14
 .set END_OF_LIST, 0xFF
+
+.set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
+
 
 lis r3, 0x20C # Original instruction
 
@@ -67,6 +72,6 @@ addi r11, r11, 1
 b loop
 
 found:
-oris r3, r3, 0x800
+oris r3, r3, KARTSTATUSBIT_C_UPPERHALF_BULLET
 
 end:

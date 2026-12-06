@@ -12,6 +12,7 @@
 # no item routes are present, instead of starting
 # the function and activating the Bullet
 
+
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'E' || region == 'e') 
@@ -46,6 +47,7 @@ stwu sp, -0x10 (sp) # Original instruction
 # Replaces the "fake" item that is set to the slot when
 # using a Bullet to "ITEMSLOT_NONE" if no item routes
 # are present
+
 
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
