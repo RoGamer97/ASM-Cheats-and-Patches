@@ -2,22 +2,22 @@
 
 Shows item boxes on minimap as cyan dots.
 
-This code includes CLF78's "Show Battle Map Icons" code in order to work: https://mariokartwii.com/showthread.php?tid=1840
+This code includes CLF78's [Show Battle Map Icons](https://mariokartwii.com/showthread.php?tid=1840) code in order to work.
 
 <details>
 <summary>NTSC-U</summary>
 
-You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):
+You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):  
 
-Icon Color (X Value):
-1: Yellow
-2: Blue
-3: Red
-4: Black
-5: Grey
-6: Dark Blue
-7: Cyan (Current color used)
-8: Pink
+Icon Color (X Value):  
+1: Yellow  
+2: Blue  
+3: Red  
+4: Black  
+5: Grey  
+6: Dark Blue  
+7: Cyan (Current color used)  
+8: Pink  
 
 ```
 00887BC7 00000001
@@ -37,17 +37,17 @@ D5EE0000 7D8802A6
 <details>
 <summary>PAL</summary>
 
-You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):
+You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):  
 
-Icon Color (X Value):
-1: Yellow
-2: Blue
-3: Red
-4: Black
-5: Grey
-6: Dark Blue
-7: Cyan (Current color used)
-8: Pink
+Icon Color (X Value):  
+1: Yellow  
+2: Blue  
+3: Red  
+4: Black  
+5: Grey  
+6: Dark Blue  
+7: Cyan (Current color used)  
+8: Pink  
 
 ```
 0088BFF7 00000001
@@ -67,17 +67,17 @@ D5EE0000 7D8802A6
 <details>
 <summary>NTSC-J</summary>
 
-You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):
+You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):  
 
-Icon Color (X Value):
-1: Yellow
-2: Blue
-3: Red
-4: Black
-5: Grey
-6: Dark Blue
-7: Cyan (Current color used)
-8: Pink
+Icon Color (X Value):  
+1: Yellow  
+2: Blue  
+3: Red  
+4: Black  
+5: Grey  
+6: Dark Blue  
+7: Cyan (Current color used)  
+8: Pink  
 
 ```
 0088B663 00000001
@@ -97,17 +97,17 @@ D5EE0000 7D8802A6
 <details>
 <summary>NTSC-K</summary>
 
-You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):
+You can modify the icon color (Cyan by default) by modifying the source or replacing 39600007 with 3960000X (where X is the color):  
 
-Icon Color (X Value):
-1: Yellow
-2: Blue
-3: Red
-4: Black
-5: Grey
-6: Dark Blue
-7: Cyan (Current color used)
-8: Pink
+Icon Color (X Value):  
+1: Yellow  
+2: Blue  
+3: Red  
+4: Black  
+5: Grey  
+6: Dark Blue  
+7: Cyan (Current color used)  
+8: Pink  
 
 ```
 0087A3B7 00000001
