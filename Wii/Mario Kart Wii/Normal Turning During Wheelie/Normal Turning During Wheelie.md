@@ -2,7 +2,7 @@
 
 When wheeling, you can turn normally as if you weren't wheeling.
 
-## Local Player Only
+### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

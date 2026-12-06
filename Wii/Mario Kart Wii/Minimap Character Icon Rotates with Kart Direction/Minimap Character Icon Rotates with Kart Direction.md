@@ -2,7 +2,7 @@
 
 Makes minimap character icons rotate based on the direction the kart is facing, the same way the searchlight rotates.
 
-### Local Player Only
+#### Local Player Only
 
 Only affects you, other local players in Multiplayer and the player you're watching in Live View.
 

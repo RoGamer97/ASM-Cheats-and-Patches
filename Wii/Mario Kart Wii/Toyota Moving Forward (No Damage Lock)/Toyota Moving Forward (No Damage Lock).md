@@ -2,7 +2,7 @@
 
 Allows driving and using items during damage. You will also not slow down or stop when getting damaged.
 
-### Local Player Only
+#### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

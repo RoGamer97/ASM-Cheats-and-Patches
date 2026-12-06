@@ -4,7 +4,7 @@ Allows choosing an item to always have, infinite.
 
 There are two versions of the code:
 
-### Local Player Only
+#### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

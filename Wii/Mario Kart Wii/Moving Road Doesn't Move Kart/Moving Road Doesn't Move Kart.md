@@ -2,7 +2,7 @@
 
 Kart won't be moved when standing on moving roads, such as Toad's Factory conveyor belts, Coconut Mall escalators and both Koopa Cape and DS Yoshi Falls and waterfalls.
 
-## Local Player Only
+### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

@@ -2,7 +2,7 @@
 
 Forces specific character stats. For example, you can play as any medium weight character with Daisy's stats. You can also play with any character stats regardless of weight, for example, Funky Kong stats on small weight characters. 
 
-### Local Player Only
+#### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

@@ -1,6 +1,6 @@
 ## Turn in Place + Strong Steering
 
-## Local Player Only
+### Local Player Only
 
 <details>
 <summary>NTSC-U</summary>

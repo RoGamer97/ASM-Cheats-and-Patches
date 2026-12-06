@@ -1,8 +1,10 @@
 ## Unrestricted Drift Direction
 
-Allows changing direction while drifting. Very fun code. Designed to only affect you. Recommended to use with "Turn in Place" for stronger turning.
+Allows changing direction while drifting.
 
-## Local Player Only
+### Local Player Only
+
+Only affects you and local players in Multiplayer.
 
 <details>
 <summary>NTSC-U</summary>
@@ -50,8 +52,11 @@ C2568AE8 00000003
 
 ### Everyone
 
+Affects everyone.
+
 <details>
 <summary>NTSC-U</summary>
+
 
 ```
 0457422C 38600000

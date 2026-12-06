@@ -2,7 +2,7 @@
 
 Makes the ice cube shown when respawning always visible on karts in N64 Sherbet Land.
 
-### Local Player Only
+#### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

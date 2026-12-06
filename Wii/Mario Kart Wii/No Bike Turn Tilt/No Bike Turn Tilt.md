@@ -2,7 +2,7 @@
 
 Makes bikes not tilt when turning.
 
-## Local Player Only
+### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 

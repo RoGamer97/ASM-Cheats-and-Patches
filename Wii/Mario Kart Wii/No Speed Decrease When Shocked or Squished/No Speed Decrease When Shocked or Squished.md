@@ -2,7 +2,7 @@
 
 Kart speed won't be slower when shocked or squished.
 
-## Local Player Only
+### Local Player Only
 
 Only affects you and other local players in Multiplayer.
 
