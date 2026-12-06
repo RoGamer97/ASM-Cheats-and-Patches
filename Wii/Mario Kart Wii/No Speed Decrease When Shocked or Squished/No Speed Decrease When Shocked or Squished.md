@@ -50,7 +50,7 @@ C2569E2C 00000003
 ```
 </details>
 
-## Everyone
+### Everyone
 
 Affects everyone.
 

@@ -58,7 +58,7 @@ C2576177 00000005
 ```
 </details>
 
-## Everyone
+### Everyone
 
 Affects everyone.
 

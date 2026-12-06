@@ -48,7 +48,7 @@ C2568AE8 00000003
 ```
 </details>
 
-## Everyone
+### Everyone
 
 <details>
 <summary>NTSC-U</summary>

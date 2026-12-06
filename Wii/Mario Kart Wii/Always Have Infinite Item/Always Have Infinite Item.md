@@ -180,7 +180,7 @@ A0BC002C 00000000
 ```
 </details>
 
-### Everyone
+#### Everyone
 
 Affects everyone. You can choose what item each player/CPU has, and even choose for that player/CPU to not be affected by the code.
 

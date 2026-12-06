@@ -143,7 +143,7 @@ C27D974C 00000006
 </details>
 
 
-## Everyone
+### Everyone
 
 Affects everyone.
 

@@ -46,7 +46,7 @@ C256A7F4 00000003
 ```
 </details>
 
-## Everyone
+### Everyone
 
 <details>
 <summary>NTSC-U</summary>

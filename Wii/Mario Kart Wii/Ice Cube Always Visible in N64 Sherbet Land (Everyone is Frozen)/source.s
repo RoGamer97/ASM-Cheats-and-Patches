@@ -59,7 +59,7 @@ end:
 
 
 
-## Everyone
+### Everyone
 # NTSC-U 80691158
 # PAL 806955E0
 # NTSC-J 80694C4C
