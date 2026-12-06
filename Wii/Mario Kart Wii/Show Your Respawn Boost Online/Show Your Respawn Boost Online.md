@@ -1,6 +1,6 @@
 ## Show Your Respawn Boost Online
 
-Sends a boost to other players when doing a respawn boost.
+Sends a boost to other players when doing a respawn boost to show it.
 
 <details>
 <summary>NTSC-U</summary>
