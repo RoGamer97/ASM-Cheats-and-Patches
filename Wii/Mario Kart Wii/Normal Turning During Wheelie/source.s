@@ -7,6 +7,11 @@
 # NTSC-J 80587ABC
 # NTSC-K 80576194
 
+# Overrides the loaded kart status
+# bits with zero, if local player kart,
+# for wheelie check, to avoid changing
+# turning sensivity when wheeling
+
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
 lwz r4, 0 (r30)
