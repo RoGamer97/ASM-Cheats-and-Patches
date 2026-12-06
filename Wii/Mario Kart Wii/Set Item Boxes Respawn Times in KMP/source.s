@@ -9,7 +9,9 @@
 
 # Load setting 5 value from item box object
 # and use it as respawn timer if value is
-# not 0.
+# not 0 by overriding the loaded respawn
+# time, used for checking against the current
+# timer
 
 # If value is 0xFFFF, overrides item box current
 # timer to 0 to NEVER respawn

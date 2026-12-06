@@ -7,6 +7,8 @@ If the value is 0000 (Default), then the item box will have the default respawn 
 
 Will not work on item boxes from other objects (example: Chain Chomps from DS Peach Gardens).
 
+MUST use the [Show Battle Map Icons](https://mariokartwii.com/showthread.php?tid=1840) code by CLF78.
+
 <details>
 <summary>NTSC-U</summary>
 
