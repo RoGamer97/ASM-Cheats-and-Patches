@@ -1,6 +1,6 @@
 ## Any Track Works on Moonview Highway Slot (Remove Slot Object & Material Requirements)
 
-By default, tracks can only run on Moonview Highway slot if they have at least one instance of the objects kart_truck and car_body, and have materials with specific names in the course model. See the appropriate section for information about these names.
+By default, tracks can only run on Moonview Highway slot if they have at least one instance of the objects kart_truck and car_body, and have materials with specific names in the course model.
 
 This code removes those requirements, allowing any custom track to run on Moonview Highway slot (Anti Freeze).
 
