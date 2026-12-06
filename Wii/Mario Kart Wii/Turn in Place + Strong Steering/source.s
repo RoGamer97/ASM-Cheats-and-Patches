@@ -10,6 +10,11 @@
 # NTSC-J 8057C11C 
 # NTSC-K 8056A7F4
 
+# ORRs the standstill miniturbo bit
+# to loaded kart status bit, if local
+# player kart, to always execute standstill
+# miniturbo turning code
+
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 

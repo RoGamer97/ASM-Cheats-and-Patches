@@ -1,5 +1,7 @@
 ## Turn in Place + Strong Steering
 
+Allows turning in place as if you were doing a standstill miniturbo. As a side effect, the kart steering is stronger with this code.
+
 ### Local Player Only
 
 <details>
