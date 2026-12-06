@@ -1,33 +1,29 @@
 ## Statues/Posters Are Always/Never Mii Heads
 
-Makes it so you can force if statues and posters will always have normal head or mii head.
-
-
-# add hook, remake hook? update SS
-
-
-### All statues and course specific posters
+Allows forcing statues and posters to either always have normal character heads or mii heads.
 
 <details>
 <summary>NTSC-U</summary>
 
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
+Replace SS, LC, XX and MH with desired type:
 
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
+SS: Statues heads (Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza):  
+00: Always normal statue heads  
+01: Always mii heads  
 
-XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):
-00: Always Toad/Wario/Koopa head
-01: Always mii head
+LC (Luigi Circuit face signs):  
+00: Always Luigi head  
+01: Always mii head  
 
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
+XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):  
+00: Always Toad/Wario/Koopa head  
+01: Always mii head  
 
-Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii)
+MH (Moonview Highway billboard poster):  
+00: Always Mario/Peach head  
+01: Always mii head  
+
+Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii).
 
 ```
 045243D0 38A000SS
@@ -40,23 +36,25 @@ Remove line of specific track if you want it to have normal behavior (normal hea
 <details>
 <summary>PAL</summary>
 
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
+Replace SS, LC, XX and MH with desired type:
 
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
+SS: Statues heads (Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza):  
+00: Always normal statue heads  
+01: Always mii heads  
 
-XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):
-00: Always Toad/Wario/Koopa head
-01: Always mii head
+LC (Luigi Circuit face signs):  
+00: Always Luigi head  
+01: Always mii head  
 
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
+XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):  
+00: Always Toad/Wario/Koopa head  
+01: Always mii head  
 
-Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii)
+MH (Moonview Highway billboard poster):  
+00: Always Mario/Peach head  
+01: Always mii head  
+
+Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii).
 
 ```
 04528844 38A000SS
@@ -69,23 +67,25 @@ Remove line of specific track if you want it to have normal behavior (normal hea
 <details>
 <summary>NTSC-J</summary>
 
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
+Replace SS, LC, XX and MH with desired type:
 
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
+SS: Statues heads (Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza):  
+00: Always normal statue heads  
+01: Always mii heads  
 
-XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):
-00: Always Toad/Wario/Koopa head
-01: Always mii head
+LC (Luigi Circuit face signs):  
+00: Always Luigi head  
+01: Always mii head  
 
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
+XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):  
+00: Always Toad/Wario/Koopa head  
+01: Always mii head  
 
-Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii)
+MH (Moonview Highway billboard poster):  
+00: Always Mario/Peach head  
+01: Always mii head  
+
+Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii).
 
 ```
 045281C4 38A000SS
@@ -97,283 +97,31 @@ Remove line of specific track if you want it to have normal behavior (normal hea
 
 <details>
 <summary>NTSC-K</summary>
+  
+Replace SS, LC, XX and MH with desired type:
 
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
+SS: Statues heads (Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza):  
+00: Always normal statue heads  
+01: Always mii heads  
 
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
+LC (Luigi Circuit face signs):  
+00: Always Luigi head  
+01: Always mii head  
 
-XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):
-00: Always Toad/Wario/Koopa head
-01: Always mii head
+XX (Toad Factory, Wario's Gold Mine, Koopa Cape face signs):  
+00: Always Toad/Wario/Koopa head  
+01: Always mii head  
 
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
+MH (Moonview Highway billboard poster):  
+00: Always Mario/Peach head  
+01: Always mii head  
 
-Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii)
+Remove line of specific track if you want it to have normal behavior (normal head when not mii, mii head when mii).
 
 ```
 04516868 38A000SS
 04761D84 380000LC
 04760B78 380000XX
-04761118 380000MH
-```
-</details>
-
-### Course specific
-
-<details>
-<summary>NTSC-U</summary>
-
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
-
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
-
-TF (Toad Factory face sign):
-00: Always Toad head
-01: Always mii head
-
-WG (Wario's Gold Mine face sign):
-00: Always Wario head
-01: Always mii head
-
-KC (Koopa Cape face sign):
-00: Always Koopa head
-01: Always mii head
-
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
-
-If you want specific statues/posters to behave normally (normal head when not mii, mii head when mii), replace these lines:
-Luigi Circuit statue:  2C0C0008 40820008 to  2C0C0008 48000008
-DK Summit statue: 40820008 386000SS to 48000008 386000SS
-Daisy Circuit statues: 2C0C0009 40820008 to  2C0C0009 48000008
-Dry Dry Ruins sphynx: 40820008 386000RS to 48000008 386000RS
-Block Plaza statues:  2C0C0021 40820008 to 2C0C0021 48000008
-Luigi Circuit or Moonview Highway posters: Remove line that ends with LC or MH
-Toad Factory face sign: 2C0C0004 40820008 to  2C0C0004 48000008
-Wario's Gold Mine face sign: 40820008 380000WG to 48000008 380000WG
-Koopa Cape face sign: 2C0C000F 40820008 to  2C0C000F 48000008
-
-```
-C25243D4 0000000A
-8063000C 3D80809C
-818C8F68 818C0B68
-2C0C0008 40820008
-386000LS 2C0C0006
-40820008 386000SS
-2C0C0009 40820008
-386000DS 2C0C000E
-40820008 386000RS
-2C0C0021 40820008
-386000BS 00000000
-0477CA78 380000LC
-C277B86C 00000007
-80030100 3D80809C
-818C8F68 818C0B68
-2C0C0004 40820008
-380000TF 2C0C0007
-40820008 380000WG
-2C0C000F 40820008
-380000KC 00000000
-0477BE0C 380000MH
-```
-</details>
-
-<details>
-<summary>PAL</summary>
-
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
-
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
-
-TF (Toad Factory face sign):
-00: Always Toad head
-01: Always mii head
-
-WG (Wario's Gold Mine face sign):
-00: Always Wario head
-01: Always mii head
-
-KC (Koopa Cape face sign):
-00: Always Koopa head
-01: Always mii head
-
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
-
-If you want specific statues/posters to behave normally (normal head when not mii, mii head when mii), replace these lines:
-Luigi Circuit statue:  2C0C0008 40820008 to  2C0C0008 48000008
-DK Summit statue: 40820008 386000SS to 48000008 386000SS
-Daisy Circuit statues: 2C0C0009 40820008 to  2C0C0009 48000008
-Dry Dry Ruins sphynx: 40820008 386000RS to 48000008 386000RS
-Block Plaza statues:  2C0C0021 40820008 to 2C0C0021 48000008
-Luigi Circuit or Moonview Highway posters: Remove line that ends with LC or MH
-Toad Factory face sign: 2C0C0004 40820008 to  2C0C0004 48000008
-Wario's Gold Mine face sign: 40820008 380000WG to 48000008 380000WG
-Koopa Cape face sign: 2C0C000F 40820008 to  2C0C000F 48000008
-
-```
-C2528848 0000000A
-8063000C 3D80809C
-818CD728 818C0B68
-2C0C0008 40820008
-386000LS 2C0C0006
-40820008 386000SS
-2C0C0009 40820008
-386000DS 2C0C000E
-40820008 386000RS
-2C0C0021 40820008
-386000BS 00000000
-047739C4 380000LC
-C27727B8 00000007
-80030100 3D80809C
-818CD728 818C0B68
-2C0C0004 40820008
-380000TF 2C0C0007
-40820008 380000WG
-2C0C000F 40820008
-380000KC 00000000
-04772D58 380000MH
-```
-</details>
-
-<details>
-<summary>NTSC-J</summary>
-
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
-
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
-
-TF (Toad Factory face sign):
-00: Always Toad head
-01: Always mii head
-
-WG (Wario's Gold Mine face sign):
-00: Always Wario head
-01: Always mii head
-
-KC (Koopa Cape face sign):
-00: Always Koopa head
-01: Always mii head
-
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
-
-If you want specific statues/posters to behave normally (normal head when not mii, mii head when mii), replace these lines:
-Luigi Circuit statue:  2C0C0008 40820008 to  2C0C0008 48000008
-DK Summit statue: 40820008 386000SS to 48000008 386000SS
-Daisy Circuit statues: 2C0C0009 40820008 to  2C0C0009 48000008
-Dry Dry Ruins sphynx: 40820008 386000RS to 48000008 386000RS
-Block Plaza statues:  2C0C0021 40820008 to 2C0C0021 48000008
-Luigi Circuit or Moonview Highway posters: Remove line that ends with LC or MH
-Toad Factory face sign: 2C0C0004 40820008 to  2C0C0004 48000008
-Wario's Gold Mine face sign: 40820008 380000WG to 48000008 380000WG
-Koopa Cape face sign: 2C0C000F 40820008 to  2C0C000F 48000008
-
-```
-C25281C8 0000000A
-8063000C 3D80809C
-818CC788 818C0B68
-2C0C0008 40820008
-386000LS 2C0C0006
-40820008 386000SS
-2C0C0009 40820008
-386000DS 2C0C000E
-40820008 386000RS
-2C0C0021 40820008
-386000BS 00000000
-04773030 380000LC
-C2771E24 00000007
-80030100 3D80809C
-818CC788 818C0B68
-2C0C0004 40820008
-380000TF 2C0C0007
-40820008 380000WG
-2C0C000F 40820008
-380000KC 00000000
-047723C4 380000MH
-```
-</details>
-
-<details>
-<summary>NTSC-K</summary>
-
-SS (Statues heads [Luigi Circuit, DK Summit, Daisy Circuit, Dry Dry Ruins, Block Plaza]):
-00: Always normal statue heads
-01: Always mii heads
-
-LC (Luigi Circuit face signs):
-00: Always Luigi head
-01: Always mii head
-
-TF (Toad Factory face sign):
-00: Always Toad head
-01: Always mii head
-
-WG (Wario's Gold Mine face sign):
-00: Always Wario head
-01: Always mii head
-
-KC (Koopa Cape face sign):
-00: Always Koopa head
-01: Always mii head
-
-MH (Moonview Highway billboard poster):
-00: Always Mario/Peach head
-01: Always mii head
-
-If you want specific statues/posters to behave normally (normal head when not mii, mii head when mii), replace these lines:
-Luigi Circuit statue:  2C0C0008 40820008 to  2C0C0008 48000008
-DK Summit statue: 40820008 386000SS to 48000008 386000SS
-Daisy Circuit statues: 2C0C0009 40820008 to  2C0C0009 48000008
-Dry Dry Ruins sphynx: 40820008 386000RS to 48000008 386000RS
-Block Plaza statues:  2C0C0021 40820008 to 2C0C0021 48000008
-Luigi Circuit or Moonview Highway posters: Remove line that ends with LC or MH
-Toad Factory face sign: 2C0C0004 40820008 to  2C0C0004 48000008
-Wario's Gold Mine face sign: 40820008 380000WG to 48000008 380000WG
-Koopa Cape face sign: 2C0C000F 40820008 to  2C0C000F 48000008
-
-```
-C251686C 0000000A
-8063000C 3D80809B
-818CBD68 818C0B68
-2C0C0008 40820008
-386000LS 2C0C0006
-40820008 386000SS
-2C0C0009 40820008
-386000DS 2C0C000E
-40820008 386000RS
-2C0C0021 40820008
-386000BS 00000000
-04761D84 380000LC
-C2760B78 00000007
-80030100 3D80809B
-818CBD68 818C0B68
-2C0C0004 40820008
-380000TF 2C0C0007
-40820008 380000WG
-2C0C000F 40820008
-380000KC 00000000
 04761118 380000MH
 ```
 </details>
