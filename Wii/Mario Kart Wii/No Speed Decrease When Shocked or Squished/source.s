@@ -2,12 +2,20 @@
 # Code: No Speed Decrease When Shocked or Squished
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
+# Source for local player only 
+
 # NTSC-U 80575570
 # PAL 8057BDD4
 # NTSC-J 8057B754
 # NTSC-K 80569E2C
 
-# EXPLANATION-TODO
+# Overrides f27 (some speed multiplier)
+# with 1.0 if local player kart, to
+# have no speed decrease when shocked
+# or squished
+
+# Placed right after parts of the function
+# that decrease speed when shocked or squished
 
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
