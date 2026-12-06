@@ -7,7 +7,10 @@
 # NTSC-J 805977B8
 # NTSC-K 80585E90
 
-# EXPLANATION-TODO
+# ORRs the star bit to the loaded
+# kart status bits, if local player
+# kart, to skip moving code for
+# waterfall
 
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
@@ -33,7 +36,10 @@ end:
 # NTSC-J 805974E8
 # NTSC-K 80585BC0
 
-# EXPLANATION-TODO
+# ORRs the star bit to the loaded
+# kart status bits, if local player
+# kart, to skip moving code for
+# conveyer belts and escalators
 
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
