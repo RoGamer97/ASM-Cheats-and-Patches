@@ -57,7 +57,7 @@
 .set MODE_SLOWMO_15X, 2
 .set MODE_MAX, 3
 
-.set SLOWMO_15X_DELAY, 15
+.set SLOWMO_15X_DELAY, 30
 
 
 mr r4, r3
