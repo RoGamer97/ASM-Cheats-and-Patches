@@ -7,21 +7,25 @@
 # NTSC-J 80796FD4
 # NTSC-K 80785D28
 
-# Checks if desired controller is the same as being used,
-# and skips the code if not. Same if not local player kart
+# Skips code if not local player kart and if desired
+# controller is not the one being used
 
 # Makes an array of items, and another array of buttons
 # for these items
 
-# Iterate through lists and finds item if button combination
+# Iterate through arrays and finds item if button combination
 # is pressed
 
 # Sets bool for "has ever pressed button" to true so that
 # you only have infinite items if pressing button at least
-# once
+# once, and save it in a padding byte.
+# Also save the item to another padding byte
+
+# When changing item, clear stock and destroy spawned items
+# from drop that haven't dropped yet because of drop delay
 
 # Don't set item to stock if already having that item or
-# slot is not empty
+# item is "No Item"
 
 # If slot is spinning (which can happen if using the item right before collecting an item
 # box, clear the slot to end the spin and have the item
@@ -57,62 +61,62 @@
 .endif
 
 .if (controller == CONTROLLER_WII_WHEEL)
-    .set BUTTON_DPAD_LEFT, 8
-    .set BUTTON_DPAD_RIGHT, 4
-    .set BUTTON_DPAD_DOWN, 1
-    .set BUTTON_DPAD_UP, 2
-    .set BUTTON_PLUS, 0x10
-    .set BUTTON_TWO, 0x100
-    .set BUTTON_ONE, 0x200
-    .set BUTTON_B, 0x400
-    .set BUTTON_A, 0x800
-    .set BUTTON_MINUS, 0x1000
-    .set BUTTON_HOME, 0x8000
+	.set BUTTON_DPAD_LEFT,  1 << 3  # 8
+	.set BUTTON_DPAD_RIGHT, 1 << 2  # 4
+	.set BUTTON_DPAD_DOWN,  1 << 0  # 1
+	.set BUTTON_DPAD_UP,    1 << 1  # 2
+	.set BUTTON_PLUS,       1 << 4  # 0x10
+	.set BUTTON_TWO,        1 << 8  # 0x100
+	.set BUTTON_ONE,        1 << 9  # 0x200
+	.set BUTTON_B,          1 << 10 # 0x400
+	.set BUTTON_A,          1 << 11 # 0x800
+	.set BUTTON_MINUS,      1 << 12 # 0x1000
+	.set BUTTON_HOME,       1 << 15 # 0x8000
 .elseif (controller == CONTROLLER_NUNCHUK)
-    .set BUTTON_DPAD_LEFT, 1
-    .set BUTTON_DPAD_RIGHT, 2
-    .set BUTTON_DPAD_DOWN, 4
-    .set BUTTON_DPAD_UP, 8
-    .set BUTTON_PLUS, 0x10
-    .set BUTTON_TWO, 0x100
-    .set BUTTON_ONE, 0x200
-    .set BUTTON_B, 0x400
-    .set BUTTON_A, 0x800
-    .set BUTTON_MINUS, 0x1000
-    .set BUTTON_Z, 0x2000
-    .set BUTTON_C, 0x4000
-    .set BUTTON_HOME, 0x8000
+	.set BUTTON_DPAD_LEFT,  1 << 0  # 1
+	.set BUTTON_DPAD_RIGHT, 1 << 1  # 2
+	.set BUTTON_DPAD_DOWN,  1 << 2  # 4
+	.set BUTTON_DPAD_UP,    1 << 3  # 8
+	.set BUTTON_PLUS,       1 << 4  # 0x10
+	.set BUTTON_TWO,        1 << 8  # 0x100
+	.set BUTTON_ONE,        1 << 9  # 0x200
+	.set BUTTON_B,          1 << 10 # 0x400
+	.set BUTTON_A,          1 << 11 # 0x800
+	.set BUTTON_MINUS,      1 << 12 # 0x1000
+	.set BUTTON_Z,          1 << 13 # 0x2000
+	.set BUTTON_C,          1 << 14 # 0x4000
+	.set BUTTON_HOME,       1 << 15 # 0x8000
 .elseif (controller == CONTROLLER_CLASSIC)
-    .set BUTTON_DPAD_LEFT, 1
-    .set BUTTON_DPAD_RIGHT, 2
-    .set BUTTON_ZR, 4
-    .set BUTTON_X, 8
-    .set BUTTON_A, 0x10
-    .set BUTTON_Y, 0x20
-    .set BUTTON_B, 0x40
-    .set BUTTON_ZL, 0x80
-    .set BUTTON_R, 0x200
-    .set BUTTON_PLUS, 0x400
-    .set BUTTON_HOME, 0x800
-    .set BUTTON_MINUS, 0x1000
-    .set BUTTON_L, 0x2000
-    .set BUTTON_DPAD_DOWN, 0x4000
-    .set BUTTON_DPAD_RIGHT, 0x8000
+	.set BUTTON_DPAD_LEFT,  1 << 0  # 1
+	.set BUTTON_DPAD_RIGHT, 1 << 1  # 2
+	.set BUTTON_ZR,         1 << 2  # 4
+	.set BUTTON_X,          1 << 3  # 8
+	.set BUTTON_A,          1 << 4  # 0x10
+	.set BUTTON_Y,          1 << 5  # 0x20
+	.set BUTTON_B,          1 << 6  # 0x40
+	.set BUTTON_ZL,         1 << 7  # 0x80
+	.set BUTTON_R,          1 << 9  # 0x200
+	.set BUTTON_PLUS,       1 << 10 # 0x400
+	.set BUTTON_HOME,       1 << 11 # 0x800
+	.set BUTTON_MINUS,      1 << 12 # 0x1000
+	.set BUTTON_L,          1 << 13 # 0x2000
+	.set BUTTON_DPAD_DOWN,  1 << 14 # 0x4000
+	.set BUTTON_DPAD_RIGHT, 1 << 15 # 0x8000
 .elseif (controller == CONTROLLER_GCN)
-    .set BUTTON_DPAD_LEFT, 1
-    .set BUTTON_DPAD_RIGHT, 2
-    .set BUTTON_DPAD_DOWN, 4
-    .set BUTTON_DPAD_UP, 8
-    .set BUTTON_Z, 0x10
-    .set BUTTON_R, 0x20
-    .set BUTTON_L, 0x40
-    .set BUTTON_A, 0x100
-    .set BUTTON_B, 0x200
-    .set BUTTON_X, 0x400
-    .set BUTTON_Y, 0x800
-    .set BUTTON_START, 0x1000
+	.set BUTTON_DPAD_LEFT,  1 << 0  # 1
+	.set BUTTON_DPAD_RIGHT, 1 << 1  # 2
+	.set BUTTON_DPAD_DOWN,  1 << 2  # 4
+	.set BUTTON_DPAD_UP,    1 << 3  # 8
+	.set BUTTON_Z,          1 << 4  # 0x10
+	.set BUTTON_R,          1 << 5  # 0x20
+	.set BUTTON_L,          1 << 6  # 0x40
+	.set BUTTON_A,          1 << 8  # 0x100
+	.set BUTTON_B,          1 << 9  # 0x200
+	.set BUTTON_X,          1 << 10 # 0x400
+	.set BUTTON_Y,          1 << 11 # 0x800
+	.set BUTTON_START,      1 << 12 # 0x1000
 .else
-    .err # Invalid Controller
+    .err
 .endif
 
 .set NO_BUTTON, 0
@@ -143,6 +147,7 @@
 
 .set KARTFLAGS_LOCAL_PLAYER, 1 << 1 # 2
 
+
 mr r28, r5
 
 lwz r4, 0xC8 (r3)
@@ -167,50 +172,50 @@ bl buttonsItemsTable
 
 buttonTable:
 .hword  BUTTON_B + BUTTON_DPAD_RIGHT          # Red Shell
-.hword  BUTTON_B + BUTTON_DPAD_LEFT             # Bullet Bill
-.hword  BUTTON_B + BUTTON_DPAD_UP                # Banana
-.hword  BUTTON_B + BUTTON_DPAD_DOWN         # Fake Item Box
-.hword  BUTTON_Y + BUTTON_DPAD_LEFT         # Blue Shell
-.hword  BUTTON_Y + BUTTON_DPAD_UP           # Blooper
-.hword  BUTTON_Y + BUTTON_DPAD_DOWN         # POW
-.hword  BUTTON_Y + BUTTON_DPAD_RIGHT        # Thunder Cloud
-.hword  BUTTON_X + BUTTON_DPAD_DOWN        # Triple Banana
-.hword  BUTTON_X + BUTTON_DPAD_LEFT         # Triple Red Shell
-.hword  BUTTON_X + BUTTON_DPAD_RIGHT        # Triple Green Shell
-.hword  BUTTON_X + BUTTON_Y + BUTTON_Z             # None (Clear item slot, can get items from item box)
-.hword  BUTTON_X                         # Star
-.hword  BUTTON_Z                         # Triple Mushroom
-.hword  BUTTON_DPAD_DOWN             # Bob-omb
-.hword  BUTTON_DPAD_RIGHT            # Green Shell
-.hword  BUTTON_DPAD_LEFT             # Lightning
-.hword  BUTTON_Y                         # Mega Mushroom
-.hword  BUTTON_DPAD_UP        # Golden Mushroom
-.hword  BUTTON_R + BUTTON_L                   # Mushroom
-.long 0             # End of the table (DO NOT REMOVE)
+.hword  BUTTON_B + BUTTON_DPAD_LEFT           # Bullet Bill
+.hword  BUTTON_B + BUTTON_DPAD_UP             # Banana
+.hword  BUTTON_B + BUTTON_DPAD_DOWN           # Fake Item Box
+.hword  BUTTON_Y + BUTTON_DPAD_LEFT           # Blue Shell
+.hword  BUTTON_Y + BUTTON_DPAD_UP             # Blooper
+.hword  BUTTON_Y + BUTTON_DPAD_DOWN           # POW
+.hword  BUTTON_Y + BUTTON_DPAD_RIGHT          # Thunder Cloud
+.hword  BUTTON_X + BUTTON_DPAD_DOWN           # Triple Banana
+.hword  BUTTON_X + BUTTON_DPAD_LEFT           # Triple Red Shell
+.hword  BUTTON_X + BUTTON_DPAD_RIGHT          # Triple Green Shell
+.hword  BUTTON_X + BUTTON_Y + BUTTON_Z        # None (Clear item slot, can get items from item box)
+.hword  BUTTON_X                               # Star
+.hword  BUTTON_Z                               # Triple Mushroom
+.hword  BUTTON_DPAD_DOWN                       # Bob-omb
+.hword  BUTTON_DPAD_RIGHT                      # Green Shell
+.hword  BUTTON_DPAD_LEFT                       # Lightning
+.hword  BUTTON_Y                               # Mega Mushroom
+.hword  BUTTON_DPAD_UP                         # Golden Mushroom
+.hword  BUTTON_R + BUTTON_L                    # Mushroom
+.long   0                                      # End of the table (DO NOT REMOVE)
 buttonTableEnd:
 
 .set BUTTON_TABLE_SIZE, (buttonTableEnd - buttonTable)
 
-.byte ITEMSLOT_RED_SHELL        # B and D-Pad Right
+.byte ITEMSLOT_RED_SHELL          # B and D-Pad Right
 .byte ITEMSLOT_BULLET_BILL         # B and D-Pad Left
-.byte ITEMSLOT_BANANA         # B and D-Pad Up
-.byte ITEMSLOT_FAKE_ITEM_BOX     # B and D-Pad Down
-.byte ITEMSLOT_BLUE_SHELL         # Y and D-Pad Left
-.byte ITEMSLOT_BLOOPER         # Y and D-Pad Up
-.byte ITEMSLOT_POW         # Y and D-Pad Down
-.byte ITEMSLOT_THUNDER_CLOUD     # Y and D-Pad Right
-.byte ITEMSLOT_TRIPLE_BANANA     # X and D-Pad Down
-.byte ITEMSLOT_TRIPLE_RED_SHELL     # X and D-Pad Left
-.byte ITEMSLOT_TRIPLE_GREEN_SHELL     # X and D-Pad Right
-.byte ITEMSLOT_NONE         # X, Y and Z
-.byte ITEMSLOT_STAR         # X
+.byte ITEMSLOT_BANANA              # B and D-Pad Up
+.byte ITEMSLOT_FAKE_ITEM_BOX       # B and D-Pad Down
+.byte ITEMSLOT_BLUE_SHELL          # Y and D-Pad Left
+.byte ITEMSLOT_BLOOPER              # Y and D-Pad Up
+.byte ITEMSLOT_POW                  # Y and D-Pad Down
+.byte ITEMSLOT_THUNDER_CLOUD       # Y and D-Pad Right
+.byte ITEMSLOT_TRIPLE_BANANA       # X and D-Pad Down
+.byte ITEMSLOT_TRIPLE_RED_SHELL    # X and D-Pad Left
+.byte ITEMSLOT_TRIPLE_GREEN_SHELL  # X and D-Pad Right
+.byte ITEMSLOT_NONE                # X, Y and Z
+.byte ITEMSLOT_STAR                # X
 .byte ITEMSLOT_TRIPLE_MUSHROOM     # Z
-.byte ITEMSLOT_BOBOMB         # D-Pad Down
-.byte ITEMSLOT_GREEN_SHELL        # D-Pad Right
-.byte ITEMSLOT_LIGHTNING         # D-Pad Left
-.byte ITEMSLOT_MEGA_MUSHROOM     # Y
-.byte ITEMSLOT_GOLDEN_MUSHROOM    # D-Pad Up
-.byte ITEMSLOT_MUSHROOM        # R + L
+.byte ITEMSLOT_BOBOMB              # D-Pad Down
+.byte ITEMSLOT_GREEN_SHELL         # D-Pad Right
+.byte ITEMSLOT_LIGHTNING           # D-Pad Left
+.byte ITEMSLOT_MEGA_MUSHROOM       # Y
+.byte ITEMSLOT_GOLDEN_MUSHROOM     # D-Pad Up
+.byte ITEMSLOT_MUSHROOM            # R + L
 
 .balign 4
 
