@@ -6,9 +6,9 @@ Press the cycle button to set infinite shock. Press the button again to clear sh
 
 Buttons to press for each controller:
 
-* Wii Wheel / Nunchuk: B + Minus
-* Classic Controller: ZL + Minus
-* GameCube Controller: Y + R
+* Wii Wheel/Nunchuk: `B + Minus`
+* Classic Controller: `ZL + Minus`
+* GameCube Controller: `Y + R`
 
 <details>
 <summary>NTSC-U</summary>

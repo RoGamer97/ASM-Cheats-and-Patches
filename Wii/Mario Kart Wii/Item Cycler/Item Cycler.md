@@ -4,7 +4,7 @@ Allows cycling through items.
 
 Buttons to press for each controller:
 
-* Wii Wheel: Not supported
+* Wii Wheel: `Not supported`
 * Nunchuk: `D-Pad Left/Right`
 * Classic Controller/GameCube Controller: Hold `Y` and press `D-Pad Left/Right`
 

@@ -4,10 +4,10 @@ Vanishes/poofs all items when a specific button combination is pressed simultane
 
 Buttons to press for each controller:
 
-* Wii Wheel: A and Minus
-* Nunchuk: C and D-Pad Down
-* Classic Controller: ZL and Y
-* GameCube Controller: Y and Z
+* Wii Wheel: `A and Minus`
+* Nunchuk: `C and D-Pad Down`
+* Classic Controller: `ZL and Y`
+* GameCube Controller: `Y and Z``
 
 <details>
 <summary>NTSC-U</summary>
