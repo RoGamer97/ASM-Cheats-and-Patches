@@ -1,6 +1,6 @@
 ## Unmirrored Mirror Mode Online
 
-Makes it so mirror is not mirrored online.
+Makes it so mirror is not mirrored online. Other players will be playing on Mirror and you will be playing a normal unmirrored 150cc race.
 
 <details>
 <summary>NTSC-U</summary>
