@@ -1,6 +1,6 @@
-## Prevent Ghost Bullet Bills Online (End Disconnected Player's Bullet)
+## Fix Ghost Bullet Bills Online (End Disconnected Player's Bullet)
 
-Prevents an issue where when someone disconnects while in a Bullet Bill, their Bullet will remain in play, following the course like normal, except that it's unsolid and it has no nametag or minimap icon (Ghost Bullet). When the Bullet ends, the disconnect player will shrink and vanish.
+Fixes an issue where when someone disconnects while in a Bullet Bill, their Bullet will remain in play, following the course like normal, except that it's unsolid and it has no nametag or minimap icon (Ghost Bullet) until it ends. With this fix, their Bullet will immediately end if they disconenct in one.
 
 <details>
 <summary>NTSC-U</summary>
