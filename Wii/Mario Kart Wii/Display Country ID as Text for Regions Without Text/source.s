@@ -7,7 +7,14 @@
 # NTSC-J 805CD65C
 # NTSC-K 805BBD40
 
-# EXPLANATION-TODO
+# Forces country IDs that have no entries in .bmg
+# to have empty entries, so that it can be recognized
+# for string replacement
+
+# Also force some existing unused country BMG IDs that have 
+# entries but no text to be part of the replacement
+
+# Move BMG ID to r22 to check it in the other hook
 
 
 .set BGMID_FIRST_COUNTRY_STRING, 5600
@@ -70,7 +77,12 @@ end:
 # NTSC-J 805CD6A4
 # NTSC-K 805BBD88
 
-# EXPLANATION-TODO
+# Checks if current BMG ID matches with replaced one
+# in r22, if it does, it's text that should be replaced
+
+# Call swprintf and pass initial country BMG ID - current
+# to get the correct country ID, as then set text to returned
+# string, to replace text with country ID
 
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when Compiling! Lowercase letters can also be used.
