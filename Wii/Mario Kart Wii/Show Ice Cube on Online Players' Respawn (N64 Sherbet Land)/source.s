@@ -7,6 +7,18 @@
 # NTSC-J 80694C50
 # NTSC-K 8068398C
 
+# Sets ice visible bool to true for network players
+# that sent Lakitu drag flag
+
+# Skips the code if not network player
+
+# If player disconnects while frozen, break their
+# ice (avoid ice staying on place they DC'd)
+
+# Ice automatically breaks when network player
+# sends the "landed from Lakitu drop" flag
+
+
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -31,12 +43,10 @@
 
 .set COURSE_N64_SHERBET_LAND, 0x1B
 
-.set KARTFLAGS_NET_RECV, 1 << 3 # 8
+.set KARTFLAGS_NET_RECV, 1 << 3		 # 8
 .set KARTFLAGS_DISCONNECTED, 1 << 12 # 0x1000
 
 .set KARTSTATUSNETBIT_LAKITU_DRAG, 1 << 10 # 0x400
-
-# Note: Ice breaks when player touches the ground or sends the "landed from Lakitu" flag
 
 
 lis r12, sInstance__8Racedata@ha
