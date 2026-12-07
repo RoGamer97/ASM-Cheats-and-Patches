@@ -3,13 +3,14 @@
 # NOTE: Mario Kart Wii has no official symbols. Function names are community names. If a function/address isn't named by the community, I named it myself based on names used in other Mario Kart games.
 
 
-# Don't hide character icon when someone disconnects or ghost finishes Time Trials
+# Don't hide character icon when someone disconnects or ghost finishes Time Trials (Both versions)
 # NTSC-U 807E19EC
 # PAL 807EB298
 # NTSC-J 807EA904
 # NTSC-K 807D9658
 # Replace 'bne 0x807E1A14' with 'b 0x807E1A20' to skip hiding character icon
-# if someone disconnects or ghost finishes Time Trials
+# if someone disconnects or ghost finishes Time Trials.
+# Prevents hiding to see them shrink on the minimap
 
 
 
@@ -141,6 +142,57 @@ lis r4, ORIGINAL_UPPERHALF
 # PAL 807EB9CC
 # NTSC-J 807EB038
 # NTSC-K 807D9D8C
+
+# Skip calculating code if game is paused
+
+# Get new Star and Bullet panes and preserve it in other
+# registers to use through the code. If it's nullptr, pane
+# doesn't exist, skip the code
+
+# Make an array of floats for min/max kart size (To cap icon
+# from being too big or too small) and star icon rotation
+# stuff
+
+# Load kart X and Y size, clamp it to min/max size, except if
+# kart is shrinking, to allow icon to fully shrink and disappear
+
+# For shocked and squished, do some logic to make it icon grow
+# and appear correctly when squished and shocked at the same time
+
+# Set icon color to black if inked, and white if not inked
+
+# If in Bullet, set Bullet icon visible, hide character icon and
+# copy searchlight rotation to Bullet icon. Also force the character
+# icon to always be normal size (Avoid big Bullet icon in Mega).
+# Copy character icon opacity to Bullet icon for transparent Bullet
+# for non-local players
+
+# Multiply kart scale with character icon size to change character
+# icon size based on kart scale
+
+# Disable outline "black" animation, which prevents colors from
+# being applied to it. It'll still be black by default
+
+# Copy the kart's color to the outline color. By default, kart
+# color is black, so outline is black. If in Star, outline will
+# have the star color
+
+# Set star icon visible if in star, and also set outline
+# visible for non-local players. For local player,
+# calculate star "fade" for outline transparency, so when
+# star fades, the outline transparency changes to fade too,
+# not needed for non-local players
+
+# Calculate the star "blue" color for the icon's white flashing
+# anim by increasing and decreasing the color and also flip a
+# bit to determine if it should increment or decrement.
+# Calculate the star icon rotation as well
+
+# If in team mode, make the Star/Bullet shadow outline pane
+# visible and set the color to red or blue based on team
+
+# Also set some pane setting value manually to fix alpha issue
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
@@ -382,7 +434,6 @@ stfs f7, 0x48 (r29)
 stfs f6, 0x48 (r9)
 stfs f6, 0x48 (r4)
 
-disableBlackOutlineAnimation:
 lwz r11, 0x98 (r28)
 lwz r11, 0x44 (r11)
 lwz r11, 0 (r11)
@@ -529,6 +580,38 @@ lfs f1, 0 (r30) # Original instruction
 # PAL 807EB9CC
 # NTSC-J 807EB038
 # NTSC-K 807D9D8C
+
+# Skip calculating code if game is paused
+
+
+# Make an array of floats for min/max kart size (To cap icon
+# from being too big or too small)
+
+# Load kart X and Y size, clamp it to min/max size, except if
+# kart is shrinking, to allow icon to fully shrink and disappear
+
+# For shocked and squished, do some logic to make it icon grow
+# and appear correctly when squished and shocked at the same time
+
+# Set icon color to black if inked, and white if not inked
+
+# Multiply kart scale with character icon size to change character
+# icon size based on kart scale
+
+# Disable outline "black" animation, which prevents colors from
+# being applied to it. It'll still be black by default
+
+# Copy the kart's color to the outline color. By default, kart
+# color is black, so outline is black. If in Star, outline will
+# have the star color
+
+# If in Star or Bullet, set the outline visible. For star, for local player,
+# calculate star "fade" for outline transparency, so when
+# star fades, the outline transparency changes to fade too,
+# not needed for non-local players.
+
+# Disable the team outline if in Star or Bullet
+
 
 .set region, '' #Fill in E, P, J, or K within the quotes for your region when compiling! Lowercase letters can also be used.
 
@@ -678,7 +761,7 @@ stfs f7, 0x48 (r29)
 stfs f6, 0x48 (r9)
 stfs f6, 0x48 (r4)
 
-disableBlackOutlineAnimation:
+
 lwz r11, 0x98 (r28)
 lwz r11, 0x44 (r11)
 lwz r11, 0 (r11)
@@ -699,7 +782,6 @@ stb r10, 0x34F (r29)
 stb r11, 0x14D (r29)
 stb r11, 0x351 (r29)
 
-isOutlineState:
 lwz r11, 8 (r5)
 andis. r0, r7, KARTSTATUSBIT_C_UPPERHALF_BULLET
 bne setOutlineVisible
@@ -707,7 +789,6 @@ bne setOutlineVisible
 andis. r0, r11, KARTSTATUSBIT_8_UPPERHALF_STAR
 beq end
 
-isLocalPlayer:
 lbz r11, 0xBB (r4)
 cmpwi r11, 0
 bne setOutlineVisible
@@ -719,7 +800,6 @@ fctiwz f0, f0
 stfd f0, -8 (sp)
 lwz r9, -4 (sp)
 
-isStarFadeout:
 lbz r11, 0x1E (r12)
 cmpwi r11, 0
 beq storeOutlineTransparency
