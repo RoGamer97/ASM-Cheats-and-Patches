@@ -20,17 +20,17 @@
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
-        .set addr_value30f: 0x8088BEB0
-        .set addr_valueNegative: .word 0x808901AC
+        .set addr_value30f, 0x8088BEB0
+        .set addr_valueNegative, 0x808901AC
 .elseif (region == 'p' || region == 'P')
-        .set addr_value30f: 0x80890428
-        .set addr_valueNegative: .word 0x80896824
+        .set addr_value30f, 0x80890428
+        .set addr_valueNegative, 0x80896824
 .elseif (region == 'j' || region == 'J' )
-        .set addr_value30f: 0x8088FA78
-        .set addr_valueNegative: .word 0x80895E74
+        .set addr_value30f, 0x8088FA78
+        .set addr_valueNegative, 0x80895E74
 .elseif (region == 'k' || region == 'K' )
-        .set addr_value30f: 0x8087E828
-        .set addr_valueNegative: .word 0x8088514C
+        .set addr_value30f, 0x8087E828
+        .set addr_valueNegative, 0x8088514C
 .else
     .err
 .endif
