@@ -100,14 +100,14 @@
 .set ZOOM_CLOSE, 1
 .set ZOOM_MEDIUM, 2
 
-.set BUTTON_START_GCN, 4
-.set BUTTON_Y_Z_GCN, 0x100
-.set BUTTON_MINUS_C, 0x100
-.set BUTTON_HOME, 0x80
-.set BUTTON_DPAD_UP, 8
-.set BUTTON_DPAD_DOWN, 0x10
-.set BUTTON_DPAD_LEFT, 0x20
-.set BUTTON_DPAD_RIGHT, 0x40
+.set BUTTONBIT_START_GCN, 1 << 2  # 4
+.set BUTTONBIT_Y_Z_GCN, 1 << 8    # 0x100
+.set BUTTONBIT_MINUS_C, 1 << 8    # 0x100
+.set BUTTONBIT_HOME, 1 << 7       # 0x80
+.set BUTTONBIT_DPAD_UP, 1 << 3    # 8
+.set BUTTONBIT_DPAD_DOWN, 1 << 4  # 0x10
+.set BUTTONBIT_DPAD_LEFT, 1 << 5  # 0x20
+.set BUTTONBIT_DPAD_RIGHT, 1 << 6 # 0x40
 
 .set CONTROLLER_GAMECUBE, 3
 
@@ -199,12 +199,12 @@ lwz r22, 0x94 (r10)
 
 andc r22, r12, r22
 
-andis. r5, r22, (BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT)
+andis. r5, r22, (BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT)
 beq zoomButtonWiimote
 
 lbz r5, addr_regionID@l (r11)
 
-andis. r4, r22, BUTTON_DPAD_RIGHT
+andis. r4, r22, BUTTONBIT_DPAD_RIGHT
 beq prevRegion
 
 addi r5, r5, 1
@@ -233,13 +233,13 @@ ori r7, r7, ACTION_REGION_ID_CHANGE
 
 
 zoomButtonWiimote:
-lis r4, (BUTTON_MINUS_C | BUTTON_HOME)
+lis r4, (BUTTONBIT_MINUS_C | BUTTONBIT_HOME)
 
 lwz r5, 0xCC (r10)
 cmpwi r5, CONTROLLER_GAMECUBE
 bne isZoomButtonPressed
 
-lis r4, (BUTTON_START_GCN | BUTTON_Y_Z_GCN)
+lis r4, (BUTTONBIT_START_GCN | BUTTONBIT_Y_Z_GCN)
 
 isZoomButtonPressed:
 and. r5, r22, r4
@@ -260,7 +260,7 @@ ori r7, r7, ACTION_FLAG_CHANGE
 calcFlagChange:
 li r4, 0
 
-andis. r3, r12, (BUTTON_DPAD_UP | BUTTON_DPAD_DOWN)
+andis. r3, r12, (BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN)
 beq storeFlagChangeBtnTimer
 
 lbz r3, addr_countryFlag@l (r11)
@@ -279,7 +279,7 @@ blt storeFlagChangeBtnTimer
 li r4, 0x12
 
 isPrevFlag:
-andis. r22, r12, BUTTON_DPAD_UP
+andis. r22, r12, BUTTONBIT_DPAD_UP
 beq decFlag
 
 addi r3, r3, 1

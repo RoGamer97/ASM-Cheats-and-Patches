@@ -79,11 +79,11 @@
 
 .set ITEMSLOTSTATE_STOPPED, 0
 
-.set BUTTON_UPPERHALF_DPAD_LEFT, 1 << 5  # 0x20
-.set BUTTON_UPPERHALF_DPAD_RIGHT, 1 << 6 # 0x40
+.set BUTTONBIT_UPPERHALF_DPAD_LEFT, 1 << 5   # 0x20
+.set BUTTONBIT_UPPERHALF_DPAD_RIGHT, 1 << 6  # 0x40
 
-.set BUTTON_Y_GCN, 1 << 11 	  # 0x800
-.set BUTTON_Y_CLASSIC, 1 << 5 # 0x20
+.set BUTTONBIT_Y_GCN, 1 << 11 # 0x800
+.set BUTTONBIT_Y_CLASSIC, 1 << 5  # 0x20
 
 .set CONTROLLER_WIIWHEEL, 0
 .set CONTROLLER_CLASSIC, 2
@@ -133,10 +133,10 @@ lwz r3, 0x90 (r3)
 cmpwi r5, CONTROLLER_CLASSIC
 blt isCycleBtnTrig 
 
-li r5, BUTTON_Y_CLASSIC
+li r5, BUTTONBIT_Y_CLASSIC
 beq isYHold
 
-li r5, BUTTON_Y_GCN
+li r5, BUTTONBIT_Y_GCN
 
 isYHold:
 and. r5, r0, r5
@@ -144,10 +144,10 @@ beq end
 
 isCycleBtnTrig:
 andc. r0, r0, r3
-andis. r3, r0, (BUTTON_UPPERHALF_DPAD_LEFT | BUTTON_UPPERHALF_DPAD_RIGHT)
+andis. r3, r0, (BUTTONBIT_UPPERHALF_DPAD_LEFT | BUTTONBIT_UPPERHALF_DPAD_RIGHT)
 beq end
 
-andis. r3, r0, BUTTON_UPPERHALF_DPAD_LEFT
+andis. r3, r0, BUTTONBIT_UPPERHALF_DPAD_LEFT
 bne subtractIndex
 
 addi r4, r4, 1
@@ -298,11 +298,11 @@ lhz r0, 0xC (r29) # Original instruction
 
 .set ITEMSLOTSTATE_STOPPED, 0
 
-.set BUTTON_UPPERHALF_DPAD_LEFT, 1 << 5  # 0x20
-.set BUTTON_UPPERHALF_DPAD_RIGHT, 1 << 6 # 0x40
+.set BUTTONBIT_UPPERHALF_DPAD_LEFT, 1 << 5   # 0x20
+.set BUTTONBIT_UPPERHALF_DPAD_RIGHT, 1 << 6  # 0x40
 
-.set BUTTON_Y_GCN, 1 << 11 	  # 0x800
-.set BUTTON_Y_CLASSIC, 1 << 5 # 0x20
+.set BUTTONBIT_Y_GCN, 1 << 11     # 0x800
+.set BUTTONBIT_Y_CLASSIC, 1 << 5  # 0x20
 
 .set CONTROLLER_WIIWHEEL, 0
 .set CONTROLLER_CLASSIC, 2
@@ -338,10 +338,10 @@ lwz r3, 0x90 (r3)
 cmpwi r5, CONTROLLER_CLASSIC
 blt isCycleBtnTrig 
 
-li r5, BUTTON_Y_CLASSIC
+li r5, BUTTONBIT_Y_CLASSIC
 beq isYHold
 
-li r5, BUTTON_Y_GCN
+li r5, BUTTONBIT_Y_GCN
 
 isYHold:
 and. r5, r0, r5
@@ -349,10 +349,10 @@ beq isStockEmpty
 
 isCycleBtnTrig:
 andc. r0, r0, r3
-andis. r3, r0, (BUTTON_UPPERHALF_DPAD_LEFT | BUTTON_UPPERHALF_DPAD_RIGHT)
+andis. r3, r0, (BUTTONBIT_UPPERHALF_DPAD_LEFT | BUTTONBIT_UPPERHALF_DPAD_RIGHT)
 beq isStockEmpty
 
-andis. r3, r0, BUTTON_UPPERHALF_DPAD_LEFT
+andis. r3, r0, BUTTONBIT_UPPERHALF_DPAD_LEFT
 bne subtractIndex
 
 addi r4, r4, 1

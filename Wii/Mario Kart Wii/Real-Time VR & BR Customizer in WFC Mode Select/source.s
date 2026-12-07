@@ -39,9 +39,9 @@
 .err
 .endif
 
-.set BUTTON_DPAD_LEFT, 0x20
-.set BUTTON_DPAD_RIGHT, 0x40
-.set BUTTON_MULTI_MINUS_C_X_Z_ZR, 0x100
+.set BUTTONBIT_DPAD_LEFT, 1 << 5 			# 0x20
+.set BUTTONBIT_DPAD_RIGHT, 1 << 6 			# 0x40
+.set BUTTONBIT_MULTI_MINUS_C_X_Z_ZR, 1 << 8 # 0x100
 
 .set PAGE_WFC_SELECT, 0x8C
 
@@ -96,7 +96,7 @@ lhz r7, -0x6FE8 (r6)
 li r28, 0
 lwz r12, sInstance__Q25Input7Manager@l (r27)
 lwz r10, 0x60 (r12)
-andis. r11, r10, BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT
+andis. r11, r10, BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT
 beq storeRateChangeBtnTimer
 
 lbz r28, 4 (r31)
@@ -110,13 +110,13 @@ blt storeRateChangeBtnTimer
 incDecDefault:
 li r4, 1
 
-andi. r11, r10, BUTTON_MULTI_MINUS_C_X_Z_ZR
+andi. r11, r10, BUTTONBIT_MULTI_MINUS_C_X_Z_ZR
 beq isRateDec
 
 li r4, 0x64
 
 isRateDec:
-andi. r11, r10, BUTTON_DPAD_RIGHT
+andi. r11, r10, BUTTONBIT_DPAD_RIGHT
 beq decRate
 
 add r7, r7, r4

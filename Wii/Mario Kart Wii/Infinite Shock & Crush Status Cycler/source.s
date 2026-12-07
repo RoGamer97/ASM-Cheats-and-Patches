@@ -42,11 +42,11 @@
     .err
 .endif
 
-.set BUTTON_B_WIIMOTE, 1 << 10 		# 0x400
-.set BUTTON_ZL_CLASSIC, 1 << 7		# 0x80
-.set BUTTON_Y_GCN, 1 << 11 			# 0x800
-.set BUTTON_R_GCN, 1 << 5			# 0x20
-.set BUTTON_MINUS, 1 << 12 			# 0x1000
+.set BUTTONBIT_B_WIIMOTE, 1 << 10    # 0x400
+.set BUTTONBIT_ZL_CLASSIC, 1 << 7    # 0x80
+.set BUTTONBIT_Y_GCN, 1 << 11        # 0x800
+.set BUTTONBIT_R_GCN, 1 << 5         # 0x20
+.set BUTTONBIT_MINUS, 1 << 12        # 0x1000
 
 .set KARTSTATUSBIT_C_SHOCKED, 1 << 7   # 0x80
 .set KARTSTATUSBIT_C_SQUISHED, 1 << 16 # 0x10000
@@ -71,10 +71,10 @@ bctrl
 
 bl controllerButtons
 
-.hword BUTTON_B_WIIMOTE | BUTTON_MINUS
-.hword BUTTON_B_WIIMOTE | BUTTON_MINUS
-.hword BUTTON_ZL_CLASSIC | BUTTON_MINUS
-.hword BUTTON_Y_GCN | BUTTON_R_GCN
+.hword BUTTONBIT_B_WIIMOTE | BUTTONBIT_MINUS
+.hword BUTTONBIT_B_WIIMOTE | BUTTONBIT_MINUS
+.hword BUTTONBIT_ZL_CLASSIC | BUTTONBIT_MINUS
+.hword BUTTONBIT_Y_GCN | BUTTONBIT_R_GCN
 
 controllerButtons:
 mflr r4

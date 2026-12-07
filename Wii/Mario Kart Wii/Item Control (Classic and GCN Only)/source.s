@@ -43,12 +43,12 @@
 .set ITEMTYPE_THUNDER_CLOUD, 0xE
 .set ITEMTYPE_BULLET_BILL, 0xD
 
-.set BUTTON_DPAD_LEFT, 1
-.set BUTTON_DPAD_RIGHT, 2
-.set BUTTON_DPAD_UP, 8
-.set BUTTON_DPAD_DOWN, 4 
-.set BUTTON_Y_GCN, 0x800
-.set BUTTON_Y_CLASSIC, 0x20
+.set BUTTONBIT_DPAD_LEFT, 1 << 0   # 1
+.set BUTTONBIT_DPAD_RIGHT, 1 << 1  # 2
+.set BUTTONBIT_DPAD_UP, 1 << 3     # 8
+.set BUTTONBIT_DPAD_DOWN, 1 << 2   # 4
+.set BUTTONBIT_Y_GCN, 1 << 11      # 0x800
+.set BUTTONBIT_Y_CLASSIC, 1 << 5   # 0x20
 
 .set CONTROLLER_CLASSIC, 2
 
@@ -72,10 +72,10 @@ lwz r6, 0x60 (r12)
 lbz r8, 0x1B (r30)
 lbz r9, 0x19 (r30)
 
-li r10, BUTTON_Y_GCN | BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT | BUTTON_DPAD_UP | BUTTON_DPAD_DOWN
+li r10, BUTTONBIT_Y_GCN | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
 bne cr1, isToggleOrChangesPressed
 
-li r10, BUTTON_Y_CLASSIC | BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT | BUTTON_DPAD_UP | BUTTON_DPAD_DOWN
+li r10, BUTTONBIT_Y_CLASSIC | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
 
 isToggleOrChangesPressed:
 and. r7, r6, r10
@@ -85,10 +85,10 @@ lbz r7, 0x18 (r30)
 cmpwi r7, 0
 bne setTeamLight
 
-li r10, BUTTON_Y_GCN
+li r10, BUTTONBIT_Y_GCN
 bne cr1, isToggleStateButton
 
-li r10, BUTTON_Y_CLASSIC
+li r10, BUTTONBIT_Y_CLASSIC
 
 isToggleStateButton:
 and. r7, r6, r10
@@ -98,11 +98,11 @@ xori r8, r8, 1
 stb r8, 0x1B (r30)
 
 isChangeType:
-andi. r7, r6, BUTTON_DPAD_UP | BUTTON_DPAD_DOWN
+andi. r7, r6, BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
 beq isSerialChange
 
 changeType:
-andi. r7, r6, BUTTON_DPAD_DOWN
+andi. r7, r6, BUTTONBIT_DPAD_DOWN
 bne decrementType
 
 addi r9, r9, 1
@@ -125,14 +125,14 @@ stb r5, 0x1A (r30)
 b setPressed
 
 isSerialChange:
-andi. r7, r6, (BUTTON_DPAD_LEFT | BUTTON_DPAD_RIGHT)
+andi. r7, r6, (BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT)
 beq setPressed
 
 cmpw r29, r9
 bne setTeamLight
 
 lbz r5, 0x1A (r30)
-andi. r7, r6, BUTTON_DPAD_LEFT
+andi. r7, r6, BUTTONBIT_DPAD_LEFT
 bne decrementSerial
 
 addi r5, r5, 1
