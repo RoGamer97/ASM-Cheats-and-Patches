@@ -11,7 +11,7 @@
 # NTSC-K 8056A7F4
 
 # ORRs the standstill miniturbo bit
-# to loaded kart status bit, if local
+# to loaded kart status bits, if local
 # player kart, to always execute standstill
 # miniturbo turning code
 

@@ -89,7 +89,7 @@ rlwinm. r0, r11, 0, 12, 12 # Original instruction
 # NTSC-K 805682E0
 
 # ORRs the Bullet bit to the loaded
-# kart status bit for Bullet check,
+# kart status bits for the Bullet check,
 # for local player kart, to allow 
 # going to the direction the kart 
 # is facing while in air, as if kart 
