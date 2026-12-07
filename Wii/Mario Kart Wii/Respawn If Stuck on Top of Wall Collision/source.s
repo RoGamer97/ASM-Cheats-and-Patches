@@ -7,6 +7,16 @@
 # NTSC-J 80573888
 # NTSC-K 80561F60
 
+# Skips the code if kart is not in air or touching a wall
+
+# Makes a timer in padding byte for how long you've been
+# touching a wall while in air, while kart's speed is below
+# 30km/h. After 4 seconds, override the loaded kart's Y
+# coordinate with a negative value and reset the timer,
+# after this hook, the game checks if Y coords is below 0.0
+# and forces out of bounds state if so 
+
+
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
 .if (region == 'e' || region == 'E')
@@ -25,10 +35,10 @@
     .err
 .endif
 
-# EXPLANATION-TODO
-
+.set KARTSTATUSBIT_4_IN_AIR, 1 << 15   # 0x8000
+.set KARTSTATUSBIT_4_WALL1, 1 << 5     # 0x20
+.set KARTSTATUSBIT_4_WALL2, 1 << 6     # 0x40
 .set STUCK_TIMER_UNTIL_RESPAWN, 4 * 60 # 4 seconds
-
 
 
 lfs f1, 4 (r3) # Original instruction
@@ -37,10 +47,10 @@ lwz r3, 4 (r31)
 lwz r5, 8 (r3)
 lwz r6, 4 (r3)
 lwz r6, 4 (r6)
-andi. r7, r6, 0x8000
+andi. r7, r6, KARTSTATUSBIT_4_IN_AIR
 beq end
 
-andi. r6, r6, 0x60
+andi. r6, r6, (KARTSTATUSBIT_4_WALL1 | KARTSTATUSBIT_4_WALL2)
 beq end
 
 lwz r5, 0x90 (r5)
