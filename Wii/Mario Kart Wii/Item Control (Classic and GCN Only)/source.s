@@ -9,7 +9,45 @@
 # NTSC-J 8079E658
 # NTSC-K 8078D3AC
 
-# EXPLANATION-TODO
+# Skips freezing and controlling items not thrown by you,
+# Thunder Clouds or if not using Classic Controller or
+# GameCube controller
+
+# Makes a "is pressed" bool for one frame presses, since this
+# runs for every item, a normal check would run multiple times
+# per frame based on how many items are being calculated.
+# Store it in padding byte
+
+# If the not pressed bool is false when pressing the button to
+# change the item, check if Y is held, if it is, flip the toggle
+# bool to freeze/unfreeze items, otherwise change the item type
+# being controlled or serial of item depending on button
+# Store item type and serial to padding byte and set pressed bool
+
+# Call the set team light function when changing item to update
+# the item team outline when changing what item type or serial is
+# being controleld
+
+# If enabled, cycle through every the current amount of items in
+# play for that item type, if none in play, change the item type
+# to the next item, so that you can only cycle through items
+# that exist in play
+
+# Do the same thing for serial
+
+# Load the controller sticks, multiply it by the move speed and
+# add it to item coordinates (physical and visual) to move it
+
+# If item is dropped and has valid behavior, is not a Red Shell or Blue Shel, has a valid behavior and has landed (touched the ground), clear the 
+# landed bit to allow that item from moving again (landing freezes the 
+# item in place). If the item is a Bob-omb, change the behavior to Bob-omb
+# drop to fix idle bug and change some bool to false, to allow Bob-omb from
+# falling too
+
+# Store controlled bool to padding byte and cap item's maximum timer to 3
+# to avoid some issues if the timer is below that
+# Make function return 0 at the start to avoid calculating the item's physics
+
 
 .set region, '' # Fill in E (NTSC-U), P (PAL), J (NTSC-K), or K (NTSC-K) within the quotes for your region when compiling. Lowercase letters can also be used.
 
@@ -51,6 +89,12 @@
 .set BUTTONBIT_Y_CLASSIC, 1 << 5   # 0x20
 
 .set CONTROLLER_CLASSIC, 2
+.set CONTROLLER_GAMECUBE, 3
+
+.set MAX_ITEM_TIMER, 3
+
+.set ITEMSTATUSBIT_LANDED, 1 3	    # 8
+.set ITEMSTATUSBIT_DROPPED, 1 << 15 # 0x8000
 
 
 lis r10, sInstance__8Racedata@ha
@@ -72,10 +116,10 @@ lwz r6, 0x60 (r12)
 lbz r8, 0x1B (r30)
 lbz r9, 0x19 (r30)
 
-li r10, BUTTONBIT_Y_GCN | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
+li r10, (BUTTONBIT_Y_GCN | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN)
 bne cr1, isToggleOrChangesPressed
 
-li r10, BUTTONBIT_Y_CLASSIC | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
+li r10, (BUTTONBIT_Y_CLASSIC | BUTTONBIT_DPAD_LEFT | BUTTONBIT_DPAD_RIGHT | BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN)
 
 isToggleOrChangesPressed:
 and. r7, r6, r10
@@ -98,7 +142,7 @@ xori r8, r8, 1
 stb r8, 0x1B (r30)
 
 isChangeType:
-andi. r7, r6, BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN
+andi. r7, r6, (BUTTONBIT_DPAD_UP | BUTTONBIT_DPAD_DOWN)
 beq isSerialChange
 
 changeType:
@@ -211,7 +255,7 @@ fadds f1, f1, f5
 stfs f1, 0x90 (r3)
 
 lwz r12, 0xCC (r12)
-cmpwi r12, 3
+cmpwi r12, CONTROLLER_GAMECUBE
 beq loadMultiplyRightStickXY
 
 addi r6, r6, 0x64
@@ -237,7 +281,7 @@ stfs f2, 0x8C (r3)
 stfs f3, 0x94 (r3)
 
 lwz r7, 0x78 (r3)
-andi. r6, r7, 0x8000 # Dropped flag
+andi. r6, r7, ITEMSTATUSBIT_DROPPED
 bne isBehaviorNull
 
 cmpwi r29, ITEMTYPE_RED_SHELL
@@ -251,7 +295,7 @@ lwz r6, 0x170 (r3)
 cmpwi r6, 0
 beq setBeingControlled
 
-andi. r6, r7, 8 # Landed flag
+andi. r6, r7, ITEMSTATUSBIT_LANDED
 beq setBeingControlled
 
 rlwinm r7, r7, 0, 29, 27
@@ -276,10 +320,10 @@ storeBeingControlled:
 stb r7, 0xF (r3)
 
 lwz r7, 0x160 (r3)
-cmpwi r7, 3
+cmpwi r7, MAX_ITEM_TIMER
 bge return
 
-li r7, 3
+li r7, MAX_ITEM_TIMER
 
 storeTimer:
 stw r7, 0x160 (r3)

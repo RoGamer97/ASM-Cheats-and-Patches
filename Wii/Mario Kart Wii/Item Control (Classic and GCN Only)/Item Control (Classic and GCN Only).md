@@ -16,15 +16,6 @@ Press `Y` again, items are now unfrozen and will behave as normal. Timer millise
 
 You can also throw items while items are frozen, and they'll be frozen too and can be controlled.
 
-Other important notes:
-* I was able to make the team item light appear on Bob-ombs and Blue Shells but trying it on other items would cause in a crash and I couldn't figure it out, so you don't have a visual representation of what item you're moving
-* Normally in the game, when items land, their physics are disabled, so if they are moved to the air, they stay frozen. Fortunately, I was able to find a solution to this and they now fall again.
-* Items like Bananas are solid to players when controlled before they land, but if they ever, they will only be solid to players that were close to it when they were frozen. So, they are unsolid while being controlled but solid again when unfrozen. However, I did notice that other items like Mushrooms lose their collision forever, I am unsure why, it isn't status flags, it doesn't seem to be coordinates or behavior, so be aware. It's weird though, if there is someone close to it when it's frozen, they can be hit, but they can't hit players that are far.
-
-This code is configurable, you can configure it to only freeze and control items thrown by you or freeze and control items thrown by anyone.
-
-This code is designed for offline play but it can be used online. If used online, others will not see the existing items being moved, however, you can throw frozen items, move them and once unfrozen, other players will see all the items spawn on the location they were moved to.
-
 <details>
 <summary>NTSC-U</summary>
 
