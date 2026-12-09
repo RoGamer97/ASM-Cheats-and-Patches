@@ -13,6 +13,8 @@
 # NTSC-K 8000B028
 # b 0x5C
 
+
+
 # This line is made by Vega. It makes the game use the globe latitude from the static globe location address 
 # rather than the default one from that region ID
 # Original description by Vega: Jump from 2nd instruction of SetLatitude Func to first instruction of Func that 
@@ -23,6 +25,8 @@
 # NTSC-K 8000B098
 # b 0x9C
 
+
+
 # This line is made by Vega. It makes the game use the globe latitude from the static globe location address rather 
 # than the default one from that region ID
 # Original description by Vega: Jump from 2nd instruction of SetLongitude Func to first instruction of Func that will
@@ -32,6 +36,7 @@
 # NTSC-J 8000AFC4
 # NTSC-K 8000B14C
 # b 0x9C
+
 
 
 # Main control code
@@ -90,11 +95,11 @@
 .endif
 
 .set ACTION_NONE, 0
-.set ACTION_MOVE, 1
-.set ACTION_FLAG_CHANGE, 2
-.set ACTION_OVERRIDE_PLAYER_MESSAGE, 4
-.set ACTION_REGION_ID_CHANGE, 8
-.set ACTION_ZOOM_TYPE_CHANGE, 0x10
+.set ACTION_MOVE, 1 << 0                    # 1
+.set ACTION_FLAG_CHANGE, 1 << 1				# 2
+.set ACTION_OVERRIDE_PLAYER_MESSAGE, 1 << 2 # 4
+.set ACTION_REGIONID_CHANGE, 1 << 3 		# 8
+.set ACTION_ZOOM_TYPE_CHANGE, 1 << 4        # 0x10
 
 .set ZOOM_FAR, 0
 .set ZOOM_CLOSE, 1
@@ -111,14 +116,15 @@
 
 .set CONTROLLER_GAMECUBE, 3
 
-.set REGION_JAPAN, 0
-.set REGION_KOREA, 5
+.set REGIONID_JAPAN, 0
+.set REGIONID_KOREA, 5
 
 .set GLOBE_LATIDUDE_MIN_FULL, 0xFFFFC001
 .set GLOBE_LATIDUDE_MIN_UPHALF, 0xC001
 .set GLOBE_LATIDUDE_MAX_UPHALF, 0x3FFF
 
 .set SOUND_MENU_NAVIGATE, 7
+
 
 lwz r3, 0x358 (r30)
 lbz r3, 0x140 (r3)
@@ -144,7 +150,7 @@ lwz r10, sInstance__Q25Input7Manager@l (r27)
 bl speeds
 
 .float 400 # Far zoom speed
-.float 50 # Close zoom speed
+.float 50  # Close zoom speed
 .float 200 # Medium zoom speed
 
 speeds:
@@ -214,22 +220,22 @@ prevRegion:
 subi r5, r5, 1
 
 isValidRegID:
-cmpwi r5, REGION_JAPAN
+cmpwi r5, REGIONID_JAPAN
 bge isAboveMax
 
-li r5, REGION_KOREA
+li r5, REGIONID_KOREA
 
 isAboveMax:
-cmpwi r5, REGION_KOREA
+cmpwi r5, REGIONID_KOREA
 ble storeRegID
 
-li r5, REGION_JAPAN
+li r5, REGIONID_JAPAN
 
 storeRegID:
 stb r5, addr_regionID@l (r11)
 stb r5, 0xC5 (r6)
 
-ori r7, r7, ACTION_REGION_ID_CHANGE
+ori r7, r7, ACTION_REGIONID_CHANGE
 
 
 zoomButtonWiimote:
@@ -300,7 +306,7 @@ stb r4, 0x54D (r21)
 cmpwi r7, ACTION_NONE
 beq end
 
-andi. r0, r7, (ACTION_FLAG_CHANGE | ACTION_REGION_ID_CHANGE)
+andi. r0, r7, (ACTION_FLAG_CHANGE | ACTION_REGIONID_CHANGE)
 beq isMyPromptedMessage
 
 stwu sp, -0x80 (sp)
@@ -339,6 +345,7 @@ blr
 
 end:
 cmpwi r17, 0 # Original instruction
+
 
 
 # Avoid resetting message timer if actions are being performed (so actions don't interfer with message sending afterward) and set zoom type to Close
@@ -416,7 +423,7 @@ stwu sp, -0x30(sp) # Original instruction
     .err
 .endif
 
-.set REGION_TAIWAN, 4
+.set REGIONID_TAIWAN, 4
 
 .set ACTION_NONE, 0
 
@@ -472,7 +479,7 @@ lbz r5, addr_regionID@l (r5)
 lis r4, addr_lineColors@h
 ori r4, r4, addr_lineColors@l
 
-cmpwi cr1, r5, REGION_TAIWAN
+cmpwi cr1, r5, REGIONID_TAIWAN
 bne cr1, isPink
 
 addi r4, r4, 8
@@ -505,11 +512,8 @@ mr r3, r29
 # NTSC-K 805D3E60
 
 .set ACTION_NONE, 0
-.set ACTION_MOVE, 1
-.set ACTION_FLAG_CHANGE, 2
-.set ACTION_OVERRIDE_PLAYER_MESSAGE, 4
-.set ACTION_REGION_ID_CHANGE, 8
-.set ACTION_ZOOM_TYPE_CHANGE, 0x10
+.set ACTION_FLAG_CHANGE, 1 >> 1 # 2
+
 
 mflr r11
 mr r22, r3
@@ -566,11 +570,10 @@ end:
 # NTSC-K 805D3F54
 
 .set ACTION_NONE, 0
-.set ACTION_MOVE, 1
-.set ACTION_FLAG_CHANGE, 2
-.set ACTION_OVERRIDE_PLAYER_MESSAGE, 4
-.set ACTION_REGION_ID_CHANGE, 8
-.set ACTION_ZOOM_TYPE_CHANGE, 0x10
+.set ACTION_FLAG_CHANGE, 1 << 1				# 2
+.set ACTION_OVERRIDE_PLAYER_MESSAGE, 1 << 2 # 4
+.set ACTION_REGIONID_CHANGE, 1 << 3 		# 8
+.set ACTION_ZOOM_TYPE_CHANGE, 1 << 4        # 0x10
 
 .set MIISTATE_WORLDWIDE_OPPONENT_REVEAL, 2
 .set MIISTATE_MESSAGE_SEND, 0xA
@@ -585,7 +588,7 @@ beq end
 
 li r30, MIISTATE_WORLDWIDE_OPPONENT_REVEAL
 
-andi. r0, r12, (ACTION_FLAG_CHANGE | ACTION_OVERRIDE_PLAYER_MESSAGE | ACTION_REGION_ID_CHANGE | ACTION_ZOOM_TYPE_CHANGE)
+andi. r0, r12, (ACTION_FLAG_CHANGE | ACTION_OVERRIDE_PLAYER_MESSAGE | ACTION_REGIONID_CHANGE | ACTION_ZOOM_TYPE_CHANGE)
 bne forceMiiVisible
 
 lwz r0, 0x33C (r28)
@@ -612,6 +615,7 @@ blr
 
 end: 
 addi r4, r28, 0x340 # Original instruction
+
 
 
 # Replace mii state store register (Not a hook)
