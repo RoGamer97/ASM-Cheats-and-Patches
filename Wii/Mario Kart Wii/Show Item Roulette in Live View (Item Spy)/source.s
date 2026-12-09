@@ -132,8 +132,8 @@ end:
 
 # If network slot state is request or request done, the player's slot is spinning, start a clientsided
 # spin (if it's not spinning), by calling the start spin function, then after the call, replace the
-# item to be decided with the received item, set the current spin time to infinite to never allow the spin 
-# to end and set the item window "screen ID" to -1 to not allow item spin and decide sounds.
+# item to be decided with the received item, set the current spin time to infinite (negative) to never allow 
+# the spin to end and set the item window "screen ID" to -1 to not allow item spin and decide sounds.
 
 # If network slot state is above request done (one of the 3 stocks or request fail), the player has an item.
 # Calculate slot and stock:
@@ -222,6 +222,10 @@ end:
 .set ITEMSLOTSTATE_STOPPED, 0
 .set ITEMSLOTSTATE_LAST_SPIN, 2
 
+.set ITEMSLOT_INITIAL_ROTATE_TIMER, 32768
+
+.set INVALID_WINDOW_SCREEN_ID, -1
+
 .set KARTSTATUSBIT_C_UPPERHALF_BULLET, 1 << 11 # 0x800 (Upper bit, full bit is checked as 0x8000000)
 
 
@@ -276,10 +280,10 @@ bctrl
 
 stw r28, 0x74 (r30)
 
-lis r3, 0x8000
+lis r3, ITEMSLOT_INITIAL_ROTATE_TIMER
 stw r3, 0x5C (r30)
 
-li r3, -1
+li r3, INVALID_WINDOW_SCREEN_ID
 stw r3, 0x234 (r30)
 
 li r4, ITEMSLOT_NONE
