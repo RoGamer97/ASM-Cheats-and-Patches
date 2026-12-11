@@ -9,7 +9,7 @@
 # NTSC-J 80573480
 # NTSC-K 80561B58
 
-# Clears the out of bound cameras and
+# Clears the out of bounds cameras and
 # returns from out of bounds function
 # for local player kart, to avoid
 # starting out of bounds
@@ -46,9 +46,13 @@ stwu sp, -0x20 (sp) # Original instruction
 # NTSC-K 80561B58
 
 
-# Clears the out of bound cameras and
+# Clears the out of bounds cameras and
 # returns from out of bounds function
 # to avoid starting out of bounds
+
+# Doesn't clear out of bounds camera
+# if camera is nullptr (not local
+# player kart)
 
 
 .set KARTCAMERAFLAGS_OOB1, 1 << 3 # 8
