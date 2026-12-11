@@ -59,7 +59,9 @@
 
 # Increment/decrement region ID if D-Pad Left/Right is triggered,
 # wrap it between valid IDs and store it to the static region ID 
-# address and set the region ID change action bit
+# address and set the region ID change action bit.
+# Also store the new region ID to USER packet to update it for other
+# players
 
 # Load the zoom button for each controller and change zoom type if
 # button is triggered, store new zoom type to EVA and set the zoom 
@@ -71,6 +73,8 @@
 # flag every 5 frames if held (only after first 18 frames)
 # Store it to the static country flag address and set the flag change
 # action bit. Also store the held timer
+# Also store the new country flag ID to USER packet to update it for other
+# players
 
 # If no action is set, skip the code
 
