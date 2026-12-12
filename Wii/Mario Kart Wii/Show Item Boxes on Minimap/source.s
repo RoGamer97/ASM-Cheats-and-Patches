@@ -9,8 +9,22 @@
 # NTSC-J 8088B794
 # NTSC-K 8087A4E8
 
+# Load icon color in r11 to override
+# it with cyan for item boxes,
+# later in the function, r11 will be
+# moved to correct register to use
+# that color
+
+# Make an array of item box object IDs,
+# if current minimap object matches
+# one of the IDs, it's an item box object,
+# set icon color to cyan and make r5 and r8
+# the same for check of "objects that
+# have icons", to make item boxes appear
+
+
 .set OBJECT_ITEMBOX, 0x65
-.set OBJECT_MOVING_SITEMBOX, 0x75
+.set OBJECT_MOVING_SITEMBOX, 0x76
 .set OBJECT_MOVING_FITEMBOX, 0xC9
 .set OBJECT_MOVING_WITEMBOX, 0xD4
 .set OBJECT_MOVING_WITEMBOXLINE, 0xD5
@@ -25,11 +39,12 @@ lbz r11, 0xF (r7)
 # Table containing all item boxes objects IDs
 bl objectsTable
 
-.hword OBJECT_ITEMBOX
-.hword OBJECT_MOVING_SINITEMBOX
-.hword OBJECT_MOVING_FITEMBOX
-.hword OBJECT_MOVING_WITEMBOX
-.hword OBJECT_MOVING_WITEMBOXLINE
+.byte OBJECT_ITEMBOX
+.byte OBJECT_MOVING_SITEMBOX
+.byte OBJECT_MOVING_FITEMBOX
+.byte OBJECT_MOVING_WITEMBOX
+.byte OBJECT_MOVING_WITEMBOXLINE
+.byte OBJECT_MOVING_SINITEMBOX
 .balign 4
 
 objectsTable:

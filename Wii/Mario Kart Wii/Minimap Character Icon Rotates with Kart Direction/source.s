@@ -44,6 +44,8 @@
         .err
 .endif
 
+.set PLAYERTYPE_LOCAL, 0
+
 
 stfs f0, 0x34 (sp) # Original instruction
 
@@ -65,7 +67,7 @@ mulli r12, r12, 0xF0
 add r11, r11, r12
 
 lwz r11, 0x38 (r11)
-cmpwi r11, 0
+cmpwi r11, PLAYERTYPE_LOCAL
 beq end
 
 cmpwi r29, 0
@@ -88,7 +90,7 @@ end:
 # character icon and shadow
 
 # Reset rotation back to 0.0 if searchlight
-# is not active, to fix an issue where
+# is not visible, to fix an issue where
 # when switching players in Live VIew,
 # the icon of the player you were spectating
 # gets stuck at specific rotation - setting
