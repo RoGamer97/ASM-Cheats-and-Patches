@@ -114,7 +114,7 @@ RET
 
 .set REPLAY_KART, 2
 
-CMP W8, #REPLAY_KART
+CMP W8, #REPLAY_KART //; Original instruction
 BNE end
 
 LDR X0, [X19, #8]
