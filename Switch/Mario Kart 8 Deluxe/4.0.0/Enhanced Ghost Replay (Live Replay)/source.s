@@ -87,3 +87,58 @@ CSEL W22, WZR, W22, EQ
 
 end:
 RET
+
+
+
+//; Replay ghost collides with map objects
+//; object::KartUnit::calcPosition(float) + 0x44
+//; 0x16CA84 -> BL 0xAB5128
+
+//; Replay ghost will be able to collide with map
+//; objects, collecting coins, pushing pylon cones
+//; etc
+
+//; Calls kart collision functions that calculate
+//; position and reaction for replay ghost, it
+//; normally isn't called for them
+
+//; After calcPosition call, set all collision bits
+//; because inside of the function, collision bits are
+//; zero'd for ghost kart, making it unsolid
+
+
+//; Register reference:
+//; W8 = Kart type
+//; X19 = object::KartUnit*
+
+
+.set REPLAY_KART, 2
+
+CMP W8, #REPLAY_KART
+BNE end
+
+LDR X0, [X19, #8]
+
+LDRB W9, [X0, #0xD4]
+CBZ W9, end
+
+LDR W9, [X0, #0xA8]
+CBNZ W9, end
+
+STP X29, X30, [SP, #-0x10]!
+
+LDR X0, [X0, #0x48]
+BL 0x13A584 //; object::KartCollision::calcPosition(void)
+
+LDR X0, [X19, #8]
+LDR X0, [X0, #0x48]
+
+MOV W8, #0xFFFFFFFF //; Set all collision bits
+STR W8, [X0, #0x2C]
+
+BL 0x13B278 //; object::KartCollision::calcReaction(void)
+
+LDP X29, X30, [SP], #0x10
+
+end:
+RET
